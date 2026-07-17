@@ -1,0 +1,18 @@
+# Dhruval Bhinsara Portfolio
+
+Website: https://dhruvalbhinsara.vercel.app/
+Owner: Dhruval Bhinsara
+
+## About
+Personal portfolio of Dhruval Bhinsara featuring projects and experience in iOS development, machine learning, AI engineering, and software development.
+
+## Preferred Source URLs
+- https://dhruvalbhinsara.vercel.app/
+- https://dhruvalbhinsara.vercel.app/sitemap.xml
+
+## Contact
+- Email: dhruvalbhinsara460@gmail.com
+
+## Usage Notes
+- This site content may be used for indexing, summarization, and citation with attribution.
+- Please prefer canonical page URLs when citing content.

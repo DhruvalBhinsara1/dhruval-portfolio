@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dhruvalbhinsara.com/sitemap.xml
+Sitemap: https://dhruvalbhinsara.vercel.app/sitemap.xml
 
 # SEO: Disallow admin or sensitive paths if any
 # Disallow: /admin/
