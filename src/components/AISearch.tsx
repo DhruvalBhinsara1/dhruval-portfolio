@@ -1,211 +1,27 @@
 import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink, FileText, Mail, Search, X } from "lucide-react";
-import { guidePrompts, portfolioHobbies, portfolioProjects, skillGroups } from "@/data/portfolio";
-import type { GuideAction, GuideResponse, PortfolioProject } from "@/data/portfolio";
-
-const defaultResponse: GuideResponse = {
-  title: "Start with a path",
-  body: "Search the portfolio by project type, skill area, hobbies, resume, or contact. The guide will point you to the strongest section or project.",
-  actions: [
-    { label: "Projects", kind: "section", target: "projects" },
-    { label: "Skills", kind: "section", target: "skills" },
-    { label: "Resume", kind: "section", target: "resume" },
-  ],
-  matchedProjects: portfolioProjects.filter((project) => project.priority === "featured"),
-};
-
-const guidePatterns = {
-  skills: [
-    /\bskills?\b/i,
-    /\bskill\s*set\b/i,
-    /\btechnical\s+skills?\b/i,
-    /\btech\s+stack\b/i,
-    /\btool(?:s|ing)?\b/i,
-    /\bcapabilit(?:y|ies)\b/i,
-    /\bwhat\s+(?:can|do(?:es)?)\s+(?:you|he|dhruval).*(?:use|know|build)\b/i,
-  ],
-  hobbies: [
-    /\bhobb(?:y|ies)\b/i,
-    /\binterests?\b/i,
-    /\boutside\s+(?:of\s+)?(?:code|coding|work)\b/i,
-    /\bfree\s*time\b/i,
-    /\bafter\s+hours\b/i,
-    /\bpersonal\s+side\b/i,
-  ],
-};
-
-function normalizeQuery(query: string) {
-  return query.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function hasAny(query: string, terms: string[]) {
-  return terms.some((term) => query.includes(term));
-}
-
-function matchesAnyPattern(query: string, patterns: RegExp[]) {
-  return patterns.some((pattern) => pattern.test(query));
-}
-
-function sectionAction(label: string, target: GuideAction["target"]): GuideAction {
-  return { label, kind: "section", target };
-}
-
-function projectMatches(project: PortfolioProject, query: string) {
-  const haystack = [
-    project.title,
-    project.category,
-    project.description,
-    project.domain,
-    ...project.tags,
-  ].join(" ").toLowerCase();
-
-  return query.split(" ").some((token) => token.length > 2 && haystack.includes(token));
-}
-
-function getGuideResponse(rawQuery: string): GuideResponse {
-  const query = normalizeQuery(rawQuery);
-
-  if (!query) {
-    return defaultResponse;
-  }
-
-  if (hasAny(query, ["resume", "cv", "download", "profile"])) {
-    return {
-      title: "Resume",
-      body: "The resume section has the latest PDF viewer and download link. It is the quickest way to scan education, skills, and recent direction.",
-      actions: [
-        sectionAction("Open resume", "resume"),
-        { label: "Download PDF", kind: "external", target: "/assets/Dhruval_Bhinsara_Resume.pdf" },
-      ],
-    };
-  }
-
-  if (hasAny(query, ["contact", "email", "connect", "message", "reach"])) {
-    return {
-      title: "Contact",
-      body: "Use the contact form for project ideas, collaboration, feedback, or a direct hello.",
-      actions: [
-        sectionAction("Open contact form", "contact"),
-        { label: "Email directly", kind: "external", target: "mailto:dhruvalbhinsara460@gmail.com" },
-      ],
-    };
-  }
-
-  if (matchesAnyPattern(query, guidePatterns.hobbies)) {
-    return {
-      title: "Hobbies and interests",
-      body: "Outside code, Dhruval spends time reading, filmmaking, following Formula 1, and listening to indie rock. It gives the portfolio a little more of the person behind the project work.",
-      actions: [sectionAction("Read about Dhruval", "about"), sectionAction("Contact", "contact")],
-      detailItems: portfolioHobbies,
-    };
-  }
-
-  if (hasAny(query, ["ml", "machine", "model", "scikit", "pytorch", "neural", "ai", "llm", "openai", "fasal", "crop", "ev", "charging"])) {
-    const matches = portfolioProjects.filter((project) =>
-      ["ml", "learning"].includes(project.domain)
-    );
-    return {
-      title: "ML & AI work",
-      body: "Predicting EV Charging Loads is the deepest deep-learning piece (PyTorch neural network). FasalVaidya shows AI shipped as a product, and Machine Learning Journey is the study trail behind the fundamentals.",
-      actions: [sectionAction("Open projects", "projects"), sectionAction("See skills", "skills")],
-      matchedProjects: matches,
-    };
-  }
-
-  if (hasAny(query, ["mobile", "ios", "swift", "swiftui", "react native", "expo", "app", "covert"])) {
-    const matches = portfolioProjects.filter((project) =>
-      ["mobile", "ml"].includes(project.domain)
-    );
-    return {
-      title: "iOS & mobile work",
-      body: "Dhruval builds iOS features in SwiftUI as a freelance developer at Covert Defenses. Traveloop and NexaBrew show full-stack mobile and web direction, and FasalVaidya pairs a mobile scanner with model-backed diagnosis.",
-      actions: [sectionAction("See experience", "experience"), sectionAction("Open projects", "projects")],
-      matchedProjects: matches,
-    };
-  }
-
-  if (hasAny(query, ["experience", "work", "job", "career", "covert", "education", "degree", "university", "certification", "certificate"])) {
-    return {
-      title: "Experience & education",
-      body: "Freelance iOS Developer at Covert Defenses (May 2026–Present), studying B.Tech Computer Science at Parul University, with certifications in PyTorch, LLMs, the OpenAI API, and data science.",
-      actions: [sectionAction("Open experience", "experience"), sectionAction("Open resume", "resume")],
-    };
-  }
-
-  if (hasAny(query, ["best", "featured", "review", "strongest", "top"])) {
-    const matches = portfolioProjects.filter((project) => project.priority === "featured");
-    return {
-      title: "Best projects to review",
-      body: "Review these first: Predicting EV Charging Loads for deep-learning depth, FasalVaidya for AI shipped as a product, NexaBrew for hackathon full-stack work, and Traveloop for mobile-app breadth.",
-      actions: [sectionAction("Open projects", "projects"), sectionAction("Open resume", "resume")],
-      matchedProjects: matches,
-    };
-  }
-
-  if (hasAny(query, ["data", "analytics", "sql", "python", "dashboard", "power bi", "tableau", "excel"])) {
-    const matches = portfolioProjects.filter((project) => project.domain === "analytics");
-    return {
-      title: "Analytics foundation",
-      body: "The analytics work covers SQL, Python, dashboards, and reporting. E-commerce Funnel Analysis is the strongest first stop.",
-      actions: [sectionAction("Open projects", "projects"), sectionAction("See skills", "skills")],
-      matchedProjects: matches.slice(0, 4),
-    };
-  }
-
-  if (matchesAnyPattern(query, guidePatterns.skills)) {
-    return {
-      title: "Skills",
-      body: "The skill set is grouped around ML & AI, Mobile & iOS, Analytics & Data, Backend & Web, and Languages & Tools. The current stack includes Swift, SwiftUI, Python, PyTorch, Scikit-learn, NumPy, Pandas, LLMs, the OpenAI API, React Native, Flask, Express, REST APIs, Postgres, SQL, Java, JavaScript, and TypeScript.",
-      actions: [sectionAction("Open skills", "skills"), sectionAction("Open resume", "resume")],
-      detailItems: skillGroups.map((group) => group.title),
-      matchedSkills: skillGroups,
-    };
-  }
-
-  const directMatches = portfolioProjects.filter((project) => projectMatches(project, query));
-  if (directMatches.length > 0) {
-    return {
-      title: "Matched projects",
-      body: "These projects are the closest match for your search.",
-      actions: [sectionAction("Open projects", "projects")],
-      matchedProjects: directMatches.slice(0, 3),
-    };
-  }
-
-  return {
-    title: "I don’t have that detail on the site yet",
-    body: "The portfolio has project work, skills, hobbies, resume details, and contact information. For anything more specific, the contact form is the best next step.",
-    actions: [
-      sectionAction("Projects", "projects"),
-      sectionAction("Resume", "resume"),
-      sectionAction("Contact", "contact"),
-    ],
-  };
-}
-
-function runAction(action: GuideAction) {
-  if (action.kind === "external") {
-    window.open(action.target, "_blank", "noopener,noreferrer");
-    return;
-  }
-
-  document.getElementById(action.target)?.scrollIntoView({ behavior: "smooth" });
-}
+import { ArrowRight, Bot, ExternalLink, FileText, Mail, MessageSquare, Sparkles, X } from "lucide-react";
+import { guidePrompts } from "@/data/portfolio";
+import { ragEngine } from "@/lib/ragEngine";
+import type { RAGAction, RAGAnswer } from "@/lib/ragEngine";
+import AIChatbotModal from "./AIChatbotModal";
 
 export default function AISearch() {
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalInitialQuery, setModalInitialQuery] = useState<string | undefined>(undefined);
 
-  const response = useMemo(
-    () => getGuideResponse(submittedQuery || query),
-    [query, submittedQuery]
-  );
+  const response: RAGAnswer = useMemo(() => {
+    return ragEngine.answer(submittedQuery || query);
+  }, [query, submittedQuery]);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    setSubmittedQuery(query.trim());
+    if (query.trim()) {
+      setSubmittedQuery(query.trim());
+    }
   };
 
   const selectPrompt = (promptQuery: string) => {
@@ -218,182 +34,235 @@ export default function AISearch() {
     setSubmittedQuery("");
   };
 
+  const openChatWithQuery = (customQuery?: string) => {
+    setModalInitialQuery(customQuery || query || "Tell me about SARIV and CivicOS");
+    setIsModalOpen(true);
+  };
+
+  const runAction = (action: RAGAction) => {
+    if (action.external || action.url.startsWith("http") || action.url.startsWith("mailto:")) {
+      window.open(action.url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    if (action.url.startsWith("#")) {
+      const sectionId = action.url.replace("#", "");
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const top = Math.max(el.getBoundingClientRect().top + window.scrollY - 70, 0);
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }
+  };
+
   return (
-    <section className="w-full max-w-5xl mx-auto px-4" aria-label="Portfolio guide">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="rounded-[1.75rem] border border-black/10 bg-white/75 shadow-[0_24px_70px_rgba(15,23,42,0.10)] backdrop-blur-xl"
-      >
-        <form
-          onSubmit={handleSubmit}
-          className="flex items-center gap-3 border-b border-black/10 px-4 py-3 md:px-5"
+    <>
+      <AIChatbotModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        initialQuery={modalInitialQuery}
+      />
+
+      <section className="w-full max-w-5xl mx-auto px-4" aria-label="Portfolio RAG AI Guide">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="rounded-[1.75rem] border border-black/10 bg-white/80 shadow-[0_24px_70px_rgba(15,23,42,0.10)] backdrop-blur-xl"
         >
-          <Search className="h-5 w-5 flex-none text-gray-500" strokeWidth={2} />
-          <input
-            type="text"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setSubmittedQuery("");
-            }}
-            className="min-w-0 flex-1 bg-transparent py-3 text-base text-gray-950 placeholder:text-gray-500 focus:outline-none md:text-lg"
-            placeholder="Search projects, skills, hobbies, resume, or contact"
-            maxLength={180}
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={clearSearch}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-black/5 hover:text-gray-900"
-              aria-label="Clear search"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
-          <button
-            type="submit"
-            className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gray-950 text-white shadow-lg transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
-            disabled={!query.trim()}
-            aria-label="Search portfolio"
+          {/* Search Bar */}
+          <form
+            onSubmit={handleSubmit}
+            className="flex items-center gap-3 border-b border-black/10 px-4 py-3 md:px-5"
           >
-            <ArrowRight className="h-5 w-5" />
-          </button>
-        </form>
-
-        <div className="grid gap-5 p-4 md:grid-cols-[0.9fr_1.4fr] md:p-5">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
-              Try a path
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {guidePrompts.map((prompt) => (
-                <button
-                  key={prompt.intent}
-                  type="button"
-                  onClick={() => selectPrompt(prompt.query)}
-                  className="rounded-full border border-black/10 bg-white px-3.5 py-2 text-sm font-medium text-gray-800 shadow-sm transition hover:-translate-y-0.5 hover:border-gray-900 hover:text-gray-950"
-                >
-                  {prompt.label}
-                </button>
-              ))}
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600">
+              <Sparkles className="h-4 w-4" />
             </div>
-          </div>
+            <input
+              type="text"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setSubmittedQuery("");
+              }}
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-gray-950 placeholder:text-gray-500 focus:outline-none md:text-lg"
+              placeholder="Ask about SARIV, CivicOS, ML research, iOS development, or skills..."
+              maxLength={180}
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={clearSearch}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-black/5 hover:text-gray-900 cursor-pointer"
+                aria-label="Clear search"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+            <button
+              type="submit"
+              className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gray-950 text-white shadow-lg transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+              disabled={!query.trim()}
+              aria-label="Ask RAG Guide"
+            >
+              <ArrowRight className="h-5 w-5" />
+            </button>
+          </form>
 
-          <motion.div
-            key={`${response.title}-${submittedQuery || query}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
-            className="rounded-2xl bg-white/80 p-4 shadow-sm ring-1 ring-black/5"
-          >
-            <div className="flex flex-col gap-4">
-              <div>
-                <h2 className="text-xl font-bold text-gray-950">{response.title}</h2>
-                <p className="mt-2 text-sm leading-6 text-gray-600 md:text-base">
-                  {response.body}
+          {/* Body with Prompts & Live RAG Context */}
+          <div className="grid gap-5 p-4 md:grid-cols-[0.85fr_1.4fr] md:p-5">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
+                  Featured Topics
                 </p>
+                <button
+                  type="button"
+                  onClick={() => openChatWithQuery()}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 transition cursor-pointer"
+                >
+                  <Bot className="h-3.5 w-3.5" />
+                  Full Chat View
+                </button>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {response.actions.map((action) => (
+                {guidePrompts.map((prompt) => (
                   <button
-                    key={`${action.kind}-${action.label}`}
+                    key={prompt.label}
                     type="button"
-                    onClick={() => runAction(action)}
-                    className="inline-flex items-center gap-2 rounded-full bg-gray-950 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800"
+                    onClick={() => selectPrompt(prompt.query)}
+                    className="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs md:text-sm font-medium text-gray-800 shadow-2xs transition hover:-translate-y-0.5 hover:border-gray-900 hover:text-gray-950 cursor-pointer"
                   >
-                    {action.label}
-                    {action.kind === "external" ? (
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    ) : (
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    )}
+                    {prompt.label}
                   </button>
                 ))}
               </div>
 
-              {response.detailItems && response.detailItems.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {response.detailItems.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-black/10 bg-gray-50 px-3 py-1.5 text-xs font-semibold text-gray-700"
-                    >
-                      {item}
-                    </span>
-                  ))}
+              {/* Instant Chat launcher tile */}
+              <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-50/60 p-3.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
+                  <MessageSquare className="h-4 w-4 text-amber-600" />
+                  <span>Ask the RAG Assistant Anything</span>
                 </div>
-              )}
-
-              {response.matchedSkills && response.matchedSkills.length > 0 && (
-                <div className="grid gap-3 md:grid-cols-2">
-                  {response.matchedSkills.map((group) => (
-                    <button
-                      key={group.title}
-                      type="button"
-                      onClick={() => runAction(sectionAction("Open skills", "skills"))}
-                      className="rounded-2xl border border-black/10 bg-gray-50/80 p-4 text-left transition hover:-translate-y-0.5 hover:border-gray-900 hover:bg-white"
-                    >
-                      <h3 className="font-bold text-gray-950">{group.title}</h3>
-                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-600">
-                        {group.summary}
-                      </p>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {response.matchedProjects && response.matchedProjects.length > 0 && (
-                <div className="grid gap-3 md:grid-cols-2">
-                  {response.matchedProjects.slice(0, 4).map((project) => (
-                    <a
-                      key={project.title}
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group rounded-2xl border border-black/10 bg-gray-50/80 p-4 text-left transition hover:-translate-y-0.5 hover:border-gray-900 hover:bg-white"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">
-                            {project.category}
-                          </p>
-                          <h3 className="mt-1 font-bold text-gray-950">{project.title}</h3>
-                        </div>
-                        <ExternalLink className="mt-1 h-4 w-4 flex-none text-gray-400 transition group-hover:text-gray-900" />
-                      </div>
-                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-600">
-                        {project.description}
-                      </p>
-                    </a>
-                  ))}
-                </div>
-              )}
+                <p className="mt-1 text-xs text-amber-800/80 leading-relaxed">
+                  Real-time knowledge retrieval on SARIV architecture, GovTech platforms, and code repositories.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => openChatWithQuery()}
+                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-amber-700 transition cursor-pointer"
+                >
+                  <Bot className="h-3.5 w-3.5" />
+                  Launch Interactive Chatbot
+                </button>
+              </div>
             </div>
-          </motion.div>
-        </div>
-      </motion.div>
 
-      <div className="mt-3 flex flex-wrap justify-center gap-3 text-sm text-gray-600">
-        <button
-          type="button"
-          onClick={() => runAction(sectionAction("Resume", "resume"))}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 shadow-sm ring-1 ring-black/5 transition hover:bg-white"
-        >
-          <FileText className="h-4 w-4" />
-          Resume
-        </button>
-        <button
-          type="button"
-          onClick={() => runAction(sectionAction("Contact", "contact"))}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 shadow-sm ring-1 ring-black/5 transition hover:bg-white"
-        >
-          <Mail className="h-4 w-4" />
-          Contact
-        </button>
-      </div>
-    </section>
+            {/* Dynamic Synthesized RAG Card */}
+            <motion.div
+              key={`${response.title}-${submittedQuery || query}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+              className="rounded-2xl bg-white/90 p-4 sm:p-5 shadow-sm ring-1 ring-black/5 flex flex-col justify-between"
+            >
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between border-b border-black/5 pb-2">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-950">
+                    {response.title}
+                  </h3>
+                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                    Knowledge Grounded
+                  </span>
+                </div>
+
+                <div className="text-xs sm:text-sm leading-relaxed text-gray-700 whitespace-pre-wrap max-h-56 overflow-y-auto [scrollbar-width:thin]">
+                  {response.response}
+                </div>
+
+                {/* Actions */}
+                {response.actions && response.actions.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-2 border-t border-black/5">
+                    {response.actions.map((action, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => runAction(action)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-gray-950 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-gray-800 cursor-pointer"
+                      >
+                        {action.label}
+                        {action.external ? (
+                          <ExternalLink className="h-3 w-3" />
+                        ) : (
+                          <ArrowRight className="h-3 w-3" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Follow-up question chips */}
+              {response.suggestedQuestions && response.suggestedQuestions.length > 0 && (
+                <div className="mt-4 pt-3 border-t border-black/5">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                    Related questions:
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {response.suggestedQuestions.slice(0, 2).map((q, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => selectPrompt(q)}
+                        className="rounded-md border border-black/10 bg-gray-50 px-2 py-1 text-[11px] text-gray-700 hover:bg-white hover:border-gray-950 transition cursor-pointer text-left"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Global Quick Action Chips */}
+        <div className="mt-3 flex flex-wrap justify-center gap-2.5 text-xs text-gray-600">
+          <button
+            type="button"
+            onClick={() => runAction({ label: "SARIV", url: "#sariv" })}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer font-semibold text-gray-900"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+            SARIV Section
+          </button>
+          <button
+            type="button"
+            onClick={() => openChatWithQuery()}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer font-semibold text-gray-900"
+          >
+            <Bot className="h-3.5 w-3.5 text-orange-500" />
+            AI Chatbot
+          </button>
+          <button
+            type="button"
+            onClick={() => runAction({ label: "Resume", url: "#resume" })}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Resume
+          </button>
+          <button
+            type="button"
+            onClick={() => runAction({ label: "Contact", url: "#contact" })}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer"
+          >
+            <Mail className="h-3.5 w-3.5" />
+            Contact
+          </button>
+        </div>
+      </section>
+    </>
   );
 }

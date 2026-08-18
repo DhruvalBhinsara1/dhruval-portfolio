@@ -1,17 +1,20 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 const AboutCard: React.FC = () => {
   return (
     <section id="about" className="py-16 md:py-24 px-6 md:px-12 bg-transparent">
       <div className="max-w-6xl mx-auto flex flex-col items-center">
-        <h2 className="text-3xl md:text-5xl font-bold mb-8 text-center tracking-tight">About</h2>
+        <h2 className="text-3xl md:text-5xl font-bold mb-8 text-center tracking-tight text-gray-950">
+          About
+        </h2>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
           viewport={{ once: true }}
-          className="w-full rounded-[1.75rem] border border-black/10 bg-white/70 p-8 shadow-[0_24px_70px_rgba(15,23,42,0.10)] backdrop-blur-xl md:p-12 lg:p-16"
+          className="w-full rounded-[1.75rem] border border-black/10 bg-white/75 p-8 shadow-[0_24px_70px_rgba(15,23,42,0.10)] backdrop-blur-xl md:p-12 lg:p-16"
         >
           <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
             {/* Avatar Section */}
@@ -36,24 +39,35 @@ const AboutCard: React.FC = () => {
 
             {/* Content Section */}
             <div className="flex-1">
-              <motion.h2
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.3 }}
                 viewport={{ once: true }}
-                className="text-3xl md:text-4xl font-bold mb-2 text-black"
+                className="flex flex-wrap items-center justify-between gap-3 mb-2"
               >
-                Dhruval Bhinsara
-              </motion.h2>
+                <h3 className="text-3xl md:text-4xl font-bold text-black">
+                  Dhruval Bhinsara
+                </h3>
+
+                <a
+                  href="#sariv"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 text-xs font-bold text-amber-800 transition hover:bg-amber-500/20"
+                >
+                  <Sparkles className="h-3 w-3 text-amber-600" />
+                  Founder @ SARIV
+                  <ArrowUpRight className="h-3 w-3 text-amber-600" />
+                </a>
+              </motion.div>
               
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.4 }}
                 viewport={{ once: true }}
-                className="text-gray-600 mb-6"
+                className="text-gray-600 mb-6 font-medium"
               >
-                Surat, Gujarat, India
+                Surat, Gujarat, India · B.Tech CSE @ Parul University
               </motion.p>
 
               <motion.div
@@ -64,15 +78,15 @@ const AboutCard: React.FC = () => {
                 className="mb-6"
               >
                 <p className="text-lg leading-relaxed text-black mb-4">
-                  I'm a <strong>Computer Science undergrad</strong> with hands-on experience in <strong>iOS development</strong>, <strong>machine learning</strong>, and <strong>AI engineering</strong>. I like work where the path from raw data to a useful product is visible.
+                  I'm a <strong>Computer Science undergrad</strong>, <strong>iOS developer</strong>, and <strong>AI Systems Engineer</strong>. As the founder of <strong>SARIV</strong>, I build intelligent municipal operating systems like <strong>CivicOS</strong> that connect multimodal AI, PostGIS spatial computing, and zero-knowledge cryptography to real-world governance.
                 </p>
 
                 {/* Skills Tags */}
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {['Swift', 'SwiftUI', 'Python', 'PyTorch', 'React Native', 'Flask', 'SQL'].map((skill) => (
+                  {['Swift', 'SwiftUI', 'Python', 'PyTorch', 'FastAPI', 'PostGIS', 'Gemini 2.5', 'Next.js 15', 'React Native', 'SQL'].map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full bg-black px-4 py-2 text-sm font-medium text-white"
+                      className="rounded-full bg-black px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white shadow-xs"
                     >
                       {skill}
                     </span>
@@ -88,15 +102,15 @@ const AboutCard: React.FC = () => {
                 className="space-y-4 text-base leading-relaxed text-gray-700"
               >
                 <p>
-                  I'm <span className="font-medium text-black">Dhruval Bhinsara</span>, based in <span className="font-medium text-black">Surat, Gujarat, India</span>. My first serious projects were in <span className="font-medium text-blue-600">data analytics</span>: SQL, Python, Excel, Power BI, and Tableau work that made messy datasets easier to reason about.
+                  My engineering journey started in <span className="font-medium text-blue-600">data analytics</span>: SQL, Python, Excel, Power BI, and Tableau work that made massive datasets actionable.
                 </p>
 
                 <p>
-                  More recently, that has grown into ML, AI, and mobile work. I build iOS features with SwiftUI as a freelance developer at <span className="font-medium text-black">Covert Defenses</span>, train PyTorch models like an EV charging-load predictor, and ship AI products such as FasalVaidya for crop diagnosis.
+                  That foundation evolved into building production AI architectures and native mobile platforms. Through <a href="#sariv" className="font-semibold text-amber-700 hover:underline">SARIV</a>, I lead the development of <span className="font-medium text-black">CivicOS</span> for automated municipal governance. Concurrently, I build secure iOS features with SwiftUI as a freelance developer at <span className="font-medium text-black">Covert Defenses</span> and train deep learning models such as PyTorch EV charging predictors.
                 </p>
 
                 <p>
-                  Away from code, I spend time reading, filmmaking, following <span className="font-medium text-red-600">Formula 1</span>, and listening to indie rock.
+                  Away from the terminal, I spend time exploring <span className="font-medium text-red-600">Formula 1</span> telemetry and race craft, filmmaking and cinematography, reading sci-fi and systems architecture papers, and listening to indie rock.
                 </p>
               </motion.div>
             </div>

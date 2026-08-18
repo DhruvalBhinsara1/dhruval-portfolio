@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { FileText, Github, Linkedin, Mail } from "lucide-react";
+import { Bot, FileText, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import MemojiScreen from "./MemojiScreen";
+import AIChatbotModal from "./AIChatbotModal";
 
 const navLinks = [
   { name: "Home", id: "home" },
   { name: "About", id: "about" },
+  { name: "SARIV", id: "sariv", isHighlight: true },
   { name: "Music", id: "playlists" },
   { name: "Experience", id: "experience" },
   { name: "Projects", id: "projects" },
@@ -66,6 +68,7 @@ function MenuClock() {
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [memojiOpen, setMemojiOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const navScrollerRef = useRef<HTMLDivElement>(null);
   const navButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -125,97 +128,115 @@ export default function Navbar() {
 
   return (
     <>
-    <MemojiScreen open={memojiOpen} onClose={() => setMemojiOpen(false)} />
-    <header className="fixed inset-x-0 top-0 z-50 h-8 bg-black/55 text-white backdrop-blur-2xl">
-      <div className="flex h-full items-center justify-between gap-3 px-2 text-[13px] sm:px-3">
-        {/* Left: Apple logo + brand + section menus */}
-        <div className="flex min-w-0 flex-1 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setMemojiOpen(true)}
-            aria-label="Open memoji"
-            className="grid h-6 w-7 place-items-center rounded transition-colors hover:bg-white/15"
-          >
-            <AppleLogo />
-          </button>
+      <MemojiScreen open={memojiOpen} onClose={() => setMemojiOpen(false)} />
+      <AIChatbotModal isOpen={chatOpen} onClose={() => setChatOpen(false)} />
 
-          <button
-            type="button"
-            onClick={() => scrollToSection("home")}
-            className="rounded px-2 py-0.5 font-semibold transition-colors hover:bg-white/15"
-          >
-            Dhruval
-          </button>
+      <header className="fixed inset-x-0 top-0 z-50 h-8 bg-black/60 text-white backdrop-blur-2xl border-b border-white/10">
+        <div className="flex h-full items-center justify-between gap-3 px-2 text-[13px] sm:px-3">
+          {/* Left: Apple logo + brand + section menus */}
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMemojiOpen(true)}
+              aria-label="Open memoji"
+              className="grid h-6 w-7 place-items-center rounded transition-colors hover:bg-white/15 cursor-pointer"
+            >
+              <AppleLogo />
+            </button>
 
-          <div
-            ref={navScrollerRef}
-            className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <ul className="flex items-center gap-1.5">
-              {navLinks.slice(1).map((link) => {
-                const isActive = activeSection === link.id;
-                return (
-                  <li key={link.id}>
-                    <button
-                      ref={(node) => {
-                        navButtonRefs.current[link.id] = node;
-                      }}
-                      type="button"
-                      onClick={() => scrollToSection(link.id)}
-                      className={`whitespace-nowrap rounded px-2 py-0.5 transition-colors ${
-                        isActive ? "bg-white/20 font-medium" : "text-white/85 hover:bg-white/15 hover:text-white"
-                      }`}
-                    >
-                      {link.name}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            <button
+              type="button"
+              onClick={() => scrollToSection("home")}
+              className="rounded px-2 py-0.5 font-semibold transition-colors hover:bg-white/15 cursor-pointer"
+            >
+              Dhruval
+            </button>
+
+            <div
+              ref={navScrollerRef}
+              className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <ul className="flex items-center gap-1">
+                {navLinks.slice(1).map((link) => {
+                  const isActive = activeSection === link.id;
+                  const isHighlight = link.isHighlight;
+                  return (
+                    <li key={link.id}>
+                      <button
+                        ref={(node) => {
+                          navButtonRefs.current[link.id] = node;
+                        }}
+                        type="button"
+                        onClick={() => scrollToSection(link.id)}
+                        className={`flex items-center gap-1 whitespace-nowrap rounded px-2 py-0.5 transition-colors cursor-pointer ${
+                          isActive
+                            ? "bg-white/25 font-medium text-white"
+                            : isHighlight
+                            ? "text-amber-300 font-semibold hover:bg-amber-500/20"
+                            : "text-white/85 hover:bg-white/15 hover:text-white"
+                        }`}
+                      >
+                        {isHighlight && <Sparkles className="h-3 w-3 text-amber-400" />}
+                        {link.name}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+
+          {/* Right: status icons + AI Chat trigger + clock */}
+          <div className="flex flex-none items-center gap-1 text-white/90">
+            <button
+              type="button"
+              onClick={() => setChatOpen(true)}
+              aria-label="Open AI Assistant"
+              className="flex items-center gap-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-2 py-0.5 text-xs font-semibold text-amber-300 transition cursor-pointer"
+            >
+              <Bot className="h-3.5 w-3.5 text-amber-400" />
+              <span className="hidden sm:inline">AI Chat</span>
+            </button>
+
+            <a
+              href="/assets/Dhruval_Bhinsara_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open resume PDF"
+              className="hidden h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15 sm:flex"
+            >
+              <FileText className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="mailto:dhruvalbhinsara460@gmail.com"
+              aria-label="Email Dhruval"
+              className="hidden h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15 sm:flex"
+            >
+              <Mail className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://github.com/DhruvalBhinsara1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15"
+            >
+              <Github className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/dhruvalbhinsara"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15"
+            >
+              <Linkedin className="h-3.5 w-3.5" />
+            </a>
+            <div className="mx-1 hidden h-3.5 w-px bg-white/20 lg:block" />
+            <MenuClock />
           </div>
         </div>
-
-        {/* Right: status icons + clock (the menu bar extras) */}
-        <div className="flex flex-none items-center gap-1 text-white/90">
-          <a
-            href="/assets/Dhruval_Bhinsara_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open resume PDF"
-            className="hidden h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15 sm:flex"
-          >
-            <FileText className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href="mailto:dhruvalbhinsara460@gmail.com"
-            aria-label="Email Dhruval"
-            className="hidden h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15 sm:flex"
-          >
-            <Mail className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href="https://github.com/DhruvalBhinsara1"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15"
-          >
-            <Github className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/dhruvalbhinsara"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15"
-          >
-            <Linkedin className="h-3.5 w-3.5" />
-          </a>
-          <div className="mx-1 hidden h-3.5 w-px bg-white/20 lg:block" />
-          <MenuClock />
-        </div>
-      </div>
-    </header>
+      </header>
     </>
   );
 }

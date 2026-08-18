@@ -8,6 +8,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import {
+  Bot,
   Briefcase,
   FileText,
   FolderGit2,
@@ -17,12 +18,13 @@ import {
   Linkedin,
   Mail,
   Music,
+  Sparkles,
   User,
 } from "lucide-react";
+import AIChatbotModal from "./AIChatbotModal";
 
 // macOS-style magnifying dock — a reliable framer-motion build of the
-// "Apple Dock Navigation" Framer component (which needs the Framer runtime).
-// Tiles are colorful and can be dragged to reorder; the order is persisted.
+// "Apple Dock Navigation" Framer component.
 function scrollToSection(id: string) {
   let attempts = 0;
   const scroll = () => {
@@ -44,16 +46,22 @@ type DockEntry = {
   key: string;
   label: string;
   icon: ReactNode;
-  /** CSS gradient for the icon's base layer (brand-accurate where it matters). */
+  /** CSS gradient for the icon's base layer */
   gradient: string;
-} & ({ kind: "section"; id: string } | { kind: "link"; href: string });
+} & (
+  | { kind: "section"; id: string }
+  | { kind: "link"; href: string }
+  | { kind: "action"; action: "open_chat" }
+);
 
-// Order mirrors how the sections appear on the page (links come last).
-const sectionIds = ["home", "about", "playlists", "experience", "projects", "skills", "resume", "contact"];
+// Order mirrors how the sections appear on the page
+const sectionIds = ["home", "about", "sariv", "playlists", "experience", "projects", "skills", "resume", "contact"];
 
 const entries: DockEntry[] = [
   { key: "home", kind: "section", id: "home", label: "Home", icon: <Home />, gradient: "linear-gradient(145deg,#5aa6ff 0%,#1f74f0 55%,#0a55d8 100%)" },
   { key: "about", kind: "section", id: "about", label: "About", icon: <User />, gradient: "linear-gradient(145deg,#c08bff 0%,#8b46f0 55%,#6d28d9 100%)" },
+  { key: "sariv", kind: "section", id: "sariv", label: "SARIV", icon: <Sparkles />, gradient: "linear-gradient(145deg,#fbbf24 0%,#f59e0b 55%,#d97706 100%)" },
+  { key: "ai_chat", kind: "action", action: "open_chat", label: "AI Chatbot", icon: <Bot />, gradient: "linear-gradient(145deg,#c084fc 0%,#9333ea 55%,#6366f1 100%)" },
   { key: "music", kind: "section", id: "playlists", label: "Music", icon: <Music />, gradient: "linear-gradient(145deg,#fb5c74 0%,#fa233b 55%,#e21b32 100%)" },
   { key: "experience", kind: "section", id: "experience", label: "Experience", icon: <Briefcase />, gradient: "linear-gradient(145deg,#ffc46b 0%,#ff921f 55%,#f56a00 100%)" },
   { key: "projects", kind: "section", id: "projects", label: "Projects", icon: <FolderGit2 />, gradient: "linear-gradient(145deg,#4ee3a6 0%,#13bd86 55%,#059669 100%)" },
@@ -66,14 +74,13 @@ const entries: DockEntry[] = [
 
 const entryByKey = Object.fromEntries(entries.map((e) => [e.key, e]));
 const DEFAULT_ORDER = entries.map((e) => e.key);
-const STORAGE_KEY = "dockOrder";
+const STORAGE_KEY = "dockOrder_v2";
 
 function loadOrder(): string[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_ORDER;
     const parsed = JSON.parse(raw) as string[];
-    // Only trust a saved order that still matches the current entry set.
     const valid =
       Array.isArray(parsed) &&
       parsed.length === DEFAULT_ORDER.length &&
@@ -88,10 +95,12 @@ function DockItem({
   value,
   mouseX,
   active,
+  onOpenChat,
 }: {
   value: string;
   mouseX: MotionValue<number>;
   active: boolean;
+  onOpenChat: () => void;
 }) {
   const entry = entryByKey[value];
   const ref = useRef<HTMLDivElement>(null);
@@ -107,12 +116,17 @@ function DockItem({
   const iconSize = useSpring(iconTransform, { mass: 0.1, stiffness: 170, damping: 14 });
 
   const handleActivate = () => {
+    if (!entry) return;
     if (entry.kind === "section") {
       scrollToSection(entry.id);
-    } else {
+    } else if (entry.kind === "action" && entry.action === "open_chat") {
+      onOpenChat();
+    } else if (entry.kind === "link") {
       window.open(entry.href, "_blank", "noopener,noreferrer");
     }
   };
+
+  if (!entry) return null;
 
   return (
     <Reorder.Item
@@ -188,8 +202,9 @@ export default function AppleDock() {
   const mouseX = useMotionValue(Infinity);
   const [active, setActive] = useState("home");
   const [order, setOrder] = useState<string[]>(DEFAULT_ORDER);
+  const [chatOpen, setChatOpen] = useState(false);
 
-  // Load persisted order after mount (avoids SSR/storage access during render).
+  // Load persisted order after mount
   useEffect(() => {
     setOrder(loadOrder());
   }, []);
@@ -230,25 +245,34 @@ export default function AppleDock() {
     };
   }, []);
 
-  // Map the active section id back to its entry key (Music -> playlists).
   const activeKey = entries.find((e) => e.kind === "section" && e.id === active)?.key;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 hidden justify-center md:flex">
-      <Reorder.Group
-        as="div"
-        axis="x"
-        values={order}
-        onReorder={handleReorder}
-        onMouseMove={(e) => mouseX.set(e.clientX)}
-        onMouseLeave={() => mouseX.set(Infinity)}
-        className="pointer-events-auto flex h-[68px] items-end gap-3 rounded-[1.5rem] border border-black/10 bg-white/65 px-4 pb-3 shadow-[0_18px_55px_rgba(15,23,42,0.18)] backdrop-blur-2xl"
-        aria-label="Dock navigation"
-      >
-        {order.map((key) => (
-          <DockItem key={key} value={key} mouseX={mouseX} active={key === activeKey} />
-        ))}
-      </Reorder.Group>
-    </div>
+    <>
+      <AIChatbotModal isOpen={chatOpen} onClose={() => setChatOpen(false)} />
+
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 hidden justify-center md:flex">
+        <Reorder.Group
+          as="div"
+          axis="x"
+          values={order}
+          onReorder={handleReorder}
+          onMouseMove={(e) => mouseX.set(e.clientX)}
+          onMouseLeave={() => mouseX.set(Infinity)}
+          className="pointer-events-auto flex h-[68px] items-end gap-2.5 rounded-[1.5rem] border border-black/10 bg-white/70 px-4 pb-3 shadow-[0_18px_55px_rgba(15,23,42,0.18)] backdrop-blur-2xl"
+          aria-label="Dock navigation"
+        >
+          {order.map((key) => (
+            <DockItem
+              key={key}
+              value={key}
+              mouseX={mouseX}
+              active={key === activeKey}
+              onOpenChat={() => setChatOpen(true)}
+            />
+          ))}
+        </Reorder.Group>
+      </div>
+    </>
   );
 }

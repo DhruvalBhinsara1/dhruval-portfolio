@@ -1,6 +1,8 @@
 export type SectionId =
   | "home"
   | "about"
+  | "sariv"
+  | "playlists"
   | "experience"
   | "projects"
   | "skills"
@@ -10,7 +12,7 @@ export type SectionId =
 export interface GuidePrompt {
   label: string;
   query: string;
-  intent: "ml" | "mobile" | "featured" | "skills" | "hobbies" | "resume";
+  intent: "sariv" | "civicos" | "ml" | "mobile" | "featured" | "skills" | "hobbies" | "resume";
 }
 
 export interface GuideAction {
@@ -70,15 +72,25 @@ export interface GuideResponse {
 }
 
 export const guidePrompts: GuidePrompt[] = [
-  { label: "Show ML & AI work", query: "Show ML and AI work", intent: "ml" },
-  { label: "iOS & mobile", query: "iOS and mobile apps", intent: "mobile" },
-  { label: "Best project to review", query: "Best project to review", intent: "featured" },
-  { label: "Skills", query: "skills", intent: "skills" },
-  { label: "Hobbies", query: "hobbies", intent: "hobbies" },
-  { label: "Open resume", query: "Open resume", intent: "resume" },
+  { label: "✨ SARIV & CivicOS", query: "Tell me about SARIV and CivicOS", intent: "sariv" },
+  { label: "Deep Learning & AI", query: "Show ML and AI work", intent: "ml" },
+  { label: "iOS & Mobile", query: "iOS and mobile apps", intent: "mobile" },
+  { label: "Best Project to Review", query: "Best project to review", intent: "featured" },
+  { label: "Skills & Stack", query: "skills", intent: "skills" },
+  { label: "Open Resume", query: "Open resume", intent: "resume" },
 ];
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    title: "CivicOS by SARIV",
+    category: "Municipal AI · GovTech OS",
+    description:
+      "Autonomous Municipal Operating System empowering city administrations to receive, verify, spatial-route, and resolve citizen issues. Features Google Gemini 2.5 multimodal triage, GeoAlchemy PostGIS spatial routing, and DPDP Act 2023 zero-knowledge Aadhaar verification.",
+    tags: ["FastAPI", "Next.js 15", "PostGIS", "Gemini 2.5", "React Native", "DPDP 2023"],
+    url: "https://github.com/DhruvalBhinsara1/CivicOS",
+    priority: "featured",
+    domain: "ml",
+  },
   {
     title: "Predicting EV Charging Loads",
     category: "Deep learning",
@@ -203,6 +215,18 @@ export const portfolioProjects: PortfolioProject[] = [
 
 export const experienceItems: ExperienceItem[] = [
   {
+    role: "Founder & Chief Systems Architect",
+    company: "SARIV",
+    location: "India · Global",
+    employment: "Enterprise & Venture",
+    period: "2025 – Present",
+    points: [
+      "Architect and lead development of CivicOS — an autonomous urban governance operating system with PostGIS and Gemini 2.5.",
+      "Design zero-knowledge resident verification systems compliant with UIDAI standards and India's DPDP Act 2023.",
+      "Direct technical strategy, AI agent orchestration pipelines, and public infrastructure APIs (officialsariv@gmail.com).",
+    ],
+  },
+  {
     role: "Freelance iOS Developer",
     company: "Covert Defenses",
     location: "USA · Remote",
@@ -223,7 +247,7 @@ export const educationItems: EducationItem[] = [
     location: "Vadodara, Gujarat",
     period: "2024 – 2028",
     detail:
-      "CGPA 7.82. Coursework: Data Structures & Algorithms, DBMS, Object-Oriented Programming, Machine Learning Fundamentals.",
+      "CGPA 7.82. Coursework: Data Structures & Algorithms, DBMS, Object-Oriented Programming, Machine Learning Fundamentals, Computer Networks.",
   },
 ];
 
@@ -239,38 +263,38 @@ export const certifications: Certification[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "ML & AI",
+    title: "ML & AI Systems",
     icon: "ml",
-    summary: "Training, evaluating, and shipping models — plus working with LLMs and the OpenAI API.",
-    skills: ["PyTorch", "Scikit-learn", "Neural Networks", "Feature Engineering", "LLMs", "OpenAI API"],
+    summary: "Training neural networks, evaluating deep learning models, and building agentic RAG systems with Gemini & OpenAI.",
+    skills: ["PyTorch", "Scikit-learn", "Neural Networks", "Google Gemini API", "LLMs", "RAG Systems", "Feature Engineering", "OpenAI API"],
     domain: "ml",
   },
   {
-    title: "Mobile & iOS",
+    title: "Mobile & iOS Engineering",
     icon: "mobile",
-    summary: "Building native and cross-platform mobile experiences with SwiftUI and React Native.",
-    skills: ["Swift", "SwiftUI", "Xcode", "iOS Development", "React Native", "Expo"],
+    summary: "Building native iOS experiences with SwiftUI and cross-platform apps with React Native & Expo.",
+    skills: ["Swift", "SwiftUI", "Xcode", "Combine", "React Native", "Expo SDK", "iOS Architecture"],
     domain: "mobile",
   },
   {
-    title: "Analytics & Data",
-    icon: "analytics",
-    summary: "Finding structure in messy data and turning it into readable decisions.",
-    skills: ["Python", "SQL", "Pandas", "NumPy", "Data Analysis", "Power BI", "Tableau", "Excel"],
-    domain: "analytics",
-  },
-  {
-    title: "Backend & Web",
+    title: "Backend, Cloud & Spatial GIS",
     icon: "backend",
-    summary: "Connecting app experiences to APIs, databases, and persisted state.",
-    skills: ["Flask", "Express", "REST APIs", "Postgres", "HTML", "CSS", "JavaScript"],
+    summary: "High-performance asynchronous backends, PostGIS spatial computation, and robust REST APIs.",
+    skills: ["FastAPI", "Python", "PostgreSQL", "PostGIS / GeoAlchemy", "Next.js 15", "Express", "Supabase", "Redis", "Docker"],
     domain: "backend",
   },
   {
-    title: "Languages & Tools",
+    title: "Analytics & Data Modeling",
+    icon: "analytics",
+    summary: "Finding structure in complex data, statistical modeling, and executive KPI reporting.",
+    skills: ["SQL", "Pandas", "NumPy", "Power BI (DAX)", "Tableau", "Excel", "Data Analysis", "EDA"],
+    domain: "analytics",
+  },
+  {
+    title: "Languages & Developer Tooling",
     icon: "tools",
-    summary: "The core languages and working stack I use to build, debug, and ship projects.",
-    skills: ["Java", "TypeScript", "Git", "GitHub", "Jupyter", "VS Code"],
+    summary: "Core programming languages and engineering tooling used to build, test, and ship high-impact software.",
+    skills: ["Python", "Swift", "TypeScript", "JavaScript", "Java", "Git", "GitHub", "Jupyter", "VS Code"],
     domain: "tools",
   },
 ];
@@ -284,9 +308,6 @@ export interface MusicPlaylist {
   appleMusicUrl: string;
 }
 
-// Apple Music playlists embedded on the site. Paste the public share link of
-// any playlist (Apple Music -> playlist -> Share -> Copy Link). Add or remove
-// entries freely; an empty array hides the section.
 export const musicPlaylists: MusicPlaylist[] = [
   {
     title: "Indie Mix",

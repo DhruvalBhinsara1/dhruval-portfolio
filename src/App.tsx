@@ -14,6 +14,7 @@ import {
 
 const ProjectsGrid = lazy(() => import('./components/ProjectsGrid'));
 const AboutCard = lazy(() => import('./components/AboutCard'));
+const SarivSection = lazy(() => import('./components/SarivSection'));
 const ExperienceSection = lazy(() => import('./components/ExperienceSection'));
 const Playlists = lazy(() => import('./components/Playlists'));
 const SkillsSection = lazy(() => import('./components/SkillsSection'));
@@ -45,6 +46,11 @@ function App() {
         <Suspense fallback={<AboutSkeleton />}>
           <AboutCard />
         </Suspense>
+        <div className="h-px bg-gradient-to-r from-transparent via-amber-500/20 to-transparent" />
+        <Suspense fallback={null}>
+          <SarivSection />
+        </Suspense>
+        <div className="h-px bg-gradient-to-r from-transparent via-gray-200/50 to-transparent" />
         <Suspense fallback={null}>
           <Playlists />
         </Suspense>
