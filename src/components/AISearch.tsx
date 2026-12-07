@@ -1,42 +1,135 @@
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Bot, ExternalLink, FileText, Mail, MessageSquare, Sparkles, X } from "lucide-react";
+import {
+  ArrowRight,
+  Bot,
+  ExternalLink,
+  LoaderCircle,
+  RotateCcw,
+  X,
+} from "lucide-react";
 import { guidePrompts } from "@/data/portfolio";
+import { askPortfolioAI } from "@/lib/aiClient";
+import type { ConversationTurn } from "@/lib/aiClient";
 import { ragEngine } from "@/lib/ragEngine";
-import type { RAGAction, RAGAnswer } from "@/lib/ragEngine";
-import AIChatbotModal from "./AIChatbotModal";
+import type { RAGAction } from "@/lib/ragEngine";
+import { renderSimpleMarkdown } from "@/lib/simpleMarkdown";
+import { Bezel } from "./ui";
+
+interface EmbeddedMessage {
+  id: string;
+  role: "user" | "assistant";
+  title?: string;
+  content: string;
+  actions?: RAGAction[];
+  suggestedQuestions?: string[];
+  poweredBy?: "ai" | "local";
+}
 
 export default function AISearch() {
   const [query, setQuery] = useState("");
-  const [submittedQuery, setSubmittedQuery] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalInitialQuery, setModalInitialQuery] = useState<string | undefined>(undefined);
+  const [messages, setMessages] = useState<EmbeddedMessage[]>(() => {
+    const initial = ragEngine.answer("");
+    return [
+      {
+        id: "initial",
+        role: "assistant",
+        title: initial.title,
+        content: initial.response,
+        actions: initial.actions,
+        suggestedQuestions: initial.suggestedQuestions,
+        poweredBy: "local",
+      },
+    ];
+  });
+  const [isLoading, setIsLoading] = useState(false);
 
-  const response: RAGAnswer = useMemo(() => {
-    return ragEngine.answer(submittedQuery || query);
-  }, [query, submittedQuery]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+  const requestIdRef = useRef(0);
+
+  useEffect(() => {
+    const handleFocusAI = () => {
+      const homeEl = document.getElementById("home");
+      if (homeEl) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      window.setTimeout(() => {
+        inputRef.current?.focus();
+      }, 250);
+    };
+
+    window.addEventListener("focus-portfolio-ai", handleFocusAI);
+    return () => window.removeEventListener("focus-portfolio-ai", handleFocusAI);
+  }, []);
+
+  useEffect(() => {
+    const el = threadRef.current;
+    if (el && messages.length > 1) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [messages.length, isLoading]);
+
+  const sendQuery = async (rawText: string) => {
+    const trimmed = rawText.trim();
+    if (!trimmed || isLoading) return;
+
+    const reqId = ++requestIdRef.current;
+    const history: ConversationTurn[] = messages
+      .filter((m) => m.id !== "initial")
+      .slice(-6)
+      .map((m) => ({ role: m.role, content: m.content }));
+
+    const userMsg: EmbeddedMessage = {
+      id: `user-${Date.now()}`,
+      role: "user",
+      content: trimmed,
+    };
+
+    setMessages((prev) =>
+      prev.length === 1 && prev[0].id === "initial" ? [userMsg] : [...prev, userMsg]
+    );
+    setQuery("");
+    setIsLoading(true);
+
+    const result = await askPortfolioAI(trimmed, history);
+    if (reqId !== requestIdRef.current) return;
+
+    const assistantMsg: EmbeddedMessage = {
+      id: `assistant-${Date.now()}`,
+      role: "assistant",
+      title: result.title,
+      content: result.response,
+      actions: result.actions,
+      suggestedQuestions: result.suggestedQuestions,
+      poweredBy: result.poweredBy,
+    };
+
+    setMessages((prev) => [...prev, assistantMsg]);
+    setIsLoading(false);
+  };
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    if (query.trim()) {
-      setSubmittedQuery(query.trim());
-    }
+    void sendQuery(query);
   };
 
-  const selectPrompt = (promptQuery: string) => {
-    setQuery(promptQuery);
-    setSubmittedQuery(promptQuery);
-  };
-
-  const clearSearch = () => {
+  const resetThread = () => {
+    requestIdRef.current += 1;
+    const initial = ragEngine.answer("");
+    setMessages([
+      {
+        id: "initial",
+        role: "assistant",
+        title: initial.title,
+        content: initial.response,
+        actions: initial.actions,
+        suggestedQuestions: initial.suggestedQuestions,
+        poweredBy: "local",
+      },
+    ]);
     setQuery("");
-    setSubmittedQuery("");
-  };
-
-  const openChatWithQuery = (customQuery?: string) => {
-    setModalInitialQuery(customQuery || query || "Tell me about SARIV and CivicOS");
-    setIsModalOpen(true);
+    setIsLoading(false);
   };
 
   const runAction = (action: RAGAction) => {
@@ -49,81 +142,76 @@ export default function AISearch() {
       const sectionId = action.url.replace("#", "");
       const el = document.getElementById(sectionId);
       if (el) {
-        const top = Math.max(el.getBoundingClientRect().top + window.scrollY - 70, 0);
+        const top = Math.max(el.getBoundingClientRect().top + window.scrollY - 64, 0);
         window.scrollTo({ top, behavior: "smooth" });
       }
     }
   };
 
+  const hasConversation = messages.some((m) => m.id !== "initial");
+
   return (
-    <>
-      <AIChatbotModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        initialQuery={modalInitialQuery}
-      />
-
-      <section className="w-full max-w-5xl mx-auto px-4" aria-label="Portfolio RAG AI Guide">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-          className="rounded-[1.75rem] border border-black/10 bg-white/80 shadow-[0_24px_70px_rgba(15,23,42,0.10)] backdrop-blur-xl"
+    <section className="w-full" aria-label="Portfolio AI Assistant">
+      <Bezel innerClassName="overflow-hidden">
+        {/* Input Bar */}
+        <form
+          onSubmit={handleSubmit}
+          className="flex items-center gap-3 border-b border-line px-5 py-3"
         >
-          {/* Search Bar */}
-          <form
-            onSubmit={handleSubmit}
-            className="flex items-center gap-3 border-b border-black/10 px-4 py-3 md:px-5"
-          >
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <input
-              type="text"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setSubmittedQuery("");
-              }}
-              className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-gray-950 placeholder:text-gray-500 focus:outline-none md:text-lg"
-              placeholder="Ask about SARIV, CivicOS, ML research, iOS development, or skills..."
-              maxLength={180}
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={clearSearch}
-                className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-black/5 hover:text-gray-900 cursor-pointer"
-                aria-label="Clear search"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
+          <Bot className="h-5 w-5 flex-none text-accent" strokeWidth={1.5} />
+          <input
+            id="portfolio-ai-input"
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            className="min-w-0 flex-1 bg-transparent py-1.5 text-[16px] md:text-[17px] text-ink placeholder:text-mute focus:outline-none "
+            placeholder="Ask about a project, a stack, or a role"
+            maxLength={240}
+          />
+          {query && (
             <button
-              type="submit"
-              className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gray-950 text-white shadow-lg transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-              disabled={!query.trim()}
-              aria-label="Ask RAG Guide"
+              type="button"
+              onClick={() => setQuery("")}
+              className="grid h-8 w-8 flex-none place-items-center rounded-full text-mute hover:bg-paper-2 hover:text-ink transition cursor-pointer"
+              aria-label="Clear input"
             >
-              <ArrowRight className="h-5 w-5" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
-          </form>
+          )}
+          <button
+            type="submit"
+            disabled={!query.trim() || isLoading}
+            className="grid h-9 w-9 flex-none place-items-center rounded-full bg-accent hover:bg-accent-hover text-white disabled:opacity-30 disabled:cursor-not-allowed transition apple-press cursor-pointer"
+            aria-label="Ask AI"
+          >
+            {isLoading ? (
+              <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+            ) : (
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            )}
+          </button>
+        </form>
 
-          {/* Body with Prompts & Live RAG Context */}
-          <div className="grid gap-5 p-4 md:grid-cols-[0.85fr_1.4fr] md:p-5">
+        {/* Body */}
+        <div className="grid gap-5 p-5 md:grid-cols-[0.85fr_1.35fr]">
+          {/* Left: Topic Prompts */}
+          <div className="flex flex-col justify-between gap-4">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">
-                  Featured Topics
+                <p className="text-[12px] font-mono font-medium uppercase tracking-[0.2em] text-mute">
+                  Try asking
                 </p>
-                <button
-                  type="button"
-                  onClick={() => openChatWithQuery()}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800 transition cursor-pointer"
-                >
-                  <Bot className="h-3.5 w-3.5" />
-                  Full Chat View
-                </button>
+                {hasConversation && (
+                  <button
+                    type="button"
+                    onClick={resetThread}
+                    className="inline-flex items-center gap-1 text-[12px] text-accent hover:underline cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" strokeWidth={1.5} />
+                    Reset
+                  </button>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -131,138 +219,99 @@ export default function AISearch() {
                   <button
                     key={prompt.label}
                     type="button"
-                    onClick={() => selectPrompt(prompt.query)}
-                    className="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs md:text-sm font-medium text-gray-800 shadow-2xs transition hover:-translate-y-0.5 hover:border-gray-900 hover:text-gray-950 cursor-pointer"
+                    disabled={isLoading}
+                    onClick={() => void sendQuery(prompt.query)}
+                    className="rounded-full border border-line bg-paper hover:border-accent/50 hover:bg-paper-2 px-3.5 py-1.5 text-[13px] text-ink transition apple-press disabled:opacity-50 cursor-pointer"
                   >
                     {prompt.label}
                   </button>
                 ))}
               </div>
-
-              {/* Instant Chat launcher tile */}
-              <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-50/60 p-3.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
-                  <MessageSquare className="h-4 w-4 text-amber-600" />
-                  <span>Ask the RAG Assistant Anything</span>
-                </div>
-                <p className="mt-1 text-xs text-amber-800/80 leading-relaxed">
-                  Real-time knowledge retrieval on SARIV architecture, GovTech platforms, and code repositories.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => openChatWithQuery()}
-                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-amber-700 transition cursor-pointer"
-                >
-                  <Bot className="h-3.5 w-3.5" />
-                  Launch Interactive Chatbot
-                </button>
-              </div>
             </div>
-
-            {/* Dynamic Synthesized RAG Card */}
-            <motion.div
-              key={`${response.title}-${submittedQuery || query}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="rounded-2xl bg-white/90 p-4 sm:p-5 shadow-sm ring-1 ring-black/5 flex flex-col justify-between"
-            >
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between border-b border-black/5 pb-2">
-                  <h3 className="text-base sm:text-lg font-bold text-gray-950">
-                    {response.title}
-                  </h3>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                    Knowledge Grounded
-                  </span>
-                </div>
-
-                <div className="text-xs sm:text-sm leading-relaxed text-gray-700 whitespace-pre-wrap max-h-56 overflow-y-auto [scrollbar-width:thin]">
-                  {response.response}
-                </div>
-
-                {/* Actions */}
-                {response.actions && response.actions.length > 0 && (
-                  <div className="flex flex-wrap gap-2 pt-2 border-t border-black/5">
-                    {response.actions.map((action, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => runAction(action)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-gray-950 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-gray-800 cursor-pointer"
-                      >
-                        {action.label}
-                        {action.external ? (
-                          <ExternalLink className="h-3 w-3" />
-                        ) : (
-                          <ArrowRight className="h-3 w-3" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Follow-up question chips */}
-              {response.suggestedQuestions && response.suggestedQuestions.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-black/5">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
-                    Related questions:
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {response.suggestedQuestions.slice(0, 2).map((q, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => selectPrompt(q)}
-                        className="rounded-md border border-black/10 bg-gray-50 px-2 py-1 text-[11px] text-gray-700 hover:bg-white hover:border-gray-950 transition cursor-pointer text-left"
-                      >
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </motion.div>
           </div>
-        </motion.div>
 
-        {/* Global Quick Action Chips */}
-        <div className="mt-3 flex flex-wrap justify-center gap-2.5 text-xs text-gray-600">
-          <button
-            type="button"
-            onClick={() => runAction({ label: "SARIV", url: "#sariv" })}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer font-semibold text-gray-900"
+          {/* Right: Embedded Multi-turn AI Thread (non-bouncing scroll) */}
+          <div
+            ref={threadRef}
+            className="max-h-[320px] space-y-5 overflow-y-auto overscroll-contain md:border-l md:border-line md:pl-5 [scrollbar-width:thin]"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            SARIV Section
-          </button>
-          <button
-            type="button"
-            onClick={() => openChatWithQuery()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer font-semibold text-gray-900"
-          >
-            <Bot className="h-3.5 w-3.5 text-orange-500" />
-            AI Chatbot
-          </button>
-          <button
-            type="button"
-            onClick={() => runAction({ label: "Resume", url: "#resume" })}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            Resume
-          </button>
-          <button
-            type="button"
-            onClick={() => runAction({ label: "Contact", url: "#contact" })}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 shadow-2xs ring-1 ring-black/5 transition hover:bg-white cursor-pointer"
-          >
-            <Mail className="h-3.5 w-3.5" />
-            Contact
-          </button>
+            {messages.map((msg) => {
+              if (msg.role === "user") {
+                return (
+                  <div key={msg.id} className="flex justify-end">
+                    <div className="max-w-[85%] rounded-[1.25rem] rounded-br-[4px] bg-accent px-3.5 py-2 text-[13px] leading-[1.45] text-white">
+                      {msg.content}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={msg.id}
+                  className="py-1"
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-line pb-2 mb-2.5">
+                    <h3 className="text-[15px] font-semibold text-ink ">
+                      {msg.title || "Assistant"}
+                    </h3>
+                    <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-medium text-mute">
+                      {msg.poweredBy === "ai" ? "AI" : "Instant"}
+                    </span>
+                  </div>
+
+                  <div
+                    className="text-[14px] leading-[1.5] text-ink-2 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:list-inside [&_p+p]:mt-2 [&_li]:leading-[1.5]"
+                    dangerouslySetInnerHTML={{ __html: renderSimpleMarkdown(msg.content) }}
+                  />
+
+                  {msg.actions && msg.actions.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-3 mt-3 border-t border-line">
+                      {msg.actions.map((action, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => runAction(action)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-accent hover:bg-accent-hover text-white px-3 py-1 text-[12px] font-normal  transition apple-press cursor-pointer"
+                        >
+                          {action.label}
+                          {action.external ? (
+                            <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
+                          ) : (
+                            <ArrowRight className="h-3 w-3" strokeWidth={1.5} />
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {msg.suggestedQuestions && msg.suggestedQuestions.length > 0 && !isLoading && (
+                    <div className="flex flex-wrap gap-1.5 pt-2.5 mt-2.5 border-t border-line">
+                      {msg.suggestedQuestions.slice(0, 2).map((q) => (
+                        <button
+                          key={q}
+                          type="button"
+                          onClick={() => void sendQuery(q)}
+                          className="rounded-full border border-line bg-paper hover:border-accent/50 px-2.5 py-1 text-[11px] text-ink-2 transition cursor-pointer"
+                        >
+                          {q}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {isLoading && (
+              <div className="flex items-center gap-2 text-[13px] text-mute">
+                <LoaderCircle className="h-4 w-4 animate-spin text-accent" strokeWidth={1.5} />
+                <span>Thinking</span>
+              </div>
+            )}
+          </div>
         </div>
-      </section>
-    </>
+      </Bezel>
+    </section>
   );
 }

@@ -13,19 +13,19 @@ export default function Playlists() {
   return (
     <section
       id="playlists"
-      className="bg-transparent px-6 py-16 md:px-12 md:py-24"
+      className="bg-[#f5f5f7] border-t border-[#e0e0e0] px-6 py-20 md:px-12 md:py-24"
       aria-label="Apple Music playlists"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-3xl space-y-4 md:mb-14">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gray-500">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-10 max-w-2xl space-y-2 md:mb-12">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#7a7a7a]">
             Listening
           </p>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-950 md:text-5xl">
+          <h2 className="text-[32px] md:text-[40px] font-semibold tracking-[-0.28px] leading-[1.1] text-[#1d1d1f]">
             On rotation.
           </h2>
-          <p className="text-base leading-7 text-gray-600">
-            A couple of playlists I keep coming back to on Apple Music. Press play right here.
+          <p className="text-[17px] leading-[1.47] tracking-[-0.224px] text-[#7a7a7a]">
+            A couple of playlists I keep coming back to on Apple Music.
           </p>
         </div>
 
@@ -33,9 +33,9 @@ export default function Playlists() {
           {musicPlaylists.map((playlist) => (
             <motion.div
               key={playlist.appleMusicUrl}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
               viewport={{ once: true }}
             >
               <iframe
@@ -44,7 +44,7 @@ export default function Playlists() {
                 loading="lazy"
                 allow="autoplay *; encrypted-media *; clipboard-write"
                 sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-                className="h-[450px] w-full rounded-2xl border border-black/10 bg-white/70 shadow-sm"
+                className="h-[450px] w-full rounded-[18px] border border-[#e0e0e0] bg-[#ffffff]"
               />
             </motion.div>
           ))}

@@ -28,18 +28,20 @@ const STOP_WORDS = new Set([
 
 // Domain-specific synonym & boost mapping
 const SYNONYM_MAP: Record<string, string[]> = {
-  sariv: ["sariv", "company", "venture", "startup", "platform", "civicos", "officialsariv", "founder"],
-  civicos: ["civicos", "sariv", "municipal", "governance", "postgis", "gemini", "fastapi", "aadhaar", "triage", "pothole"],
+  sariv: ["sariv", "company", "studio", "venture", "startup", "platform", "officialsariv", "founder", "services"],
+  civicos: ["civicos", "municipal", "governance", "postgis", "gemini", "fastapi", "aadhaar", "triage", "pothole", "complaint"],
+  freeflow: ["freeflow", "screen", "recording", "demo", "macos", "zoom", "video"],
+  nexabrew: ["nexabrew", "pos", "cafe", "restaurant", "order", "terminal"],
   ai: ["ai", "ml", "machine", "learning", "neural", "deep", "pytorch", "llm", "openai", "gemini", "rag"],
-  ml: ["ml", "machine", "learning", "scikit-learn", "pytorch", "neural", "regression", "classification", "clustering"],
+  ml: ["ml", "machine", "learning", "scikit-learn", "pytorch", "neural", "regression", "classification", "clustering", "models"],
   ev: ["ev", "electric", "vehicle", "charging", "load", "norway", "demand", "traffic", "regression", "deep learning"],
-  ios: ["ios", "swift", "swiftui", "xcode", "mobile", "apple", "app", "covert", "defenses"],
+  ios: ["ios", "swift", "swiftui", "xcode", "mobile", "apple", "app", "core", "defenses"],
   mobile: ["mobile", "ios", "swiftui", "react native", "expo", "app", "fasalvaidya", "traveloop"],
   crop: ["crop", "agriculture", "fasalvaidya", "leaf", "disease", "npk", "farmer", "plant"],
   resume: ["resume", "cv", "pdf", "education", "experience", "degree", "qualification"],
   contact: ["contact", "email", "reach", "hire", "collaborate", "message", "touch", "talk", "gmail", "linkedin"],
   education: ["education", "university", "parul", "btech", "degree", "cgpa", "college", "school"],
-  experience: ["experience", "work", "job", "career", "covert", "defenses", "freelance", "role", "company"],
+  experience: ["experience", "work", "job", "career", "core", "defenses", "shivaiverse", "freelance", "role", "company"],
   skills: ["skills", "stack", "tech", "languages", "tools", "frameworks", "python", "swift", "react", "typescript"],
   hobbies: ["hobbies", "interests", "formula 1", "f1", "music", "indie", "rock", "filmmaking", "reading"]
 };
@@ -104,16 +106,18 @@ function calculateChunkScore(queryTokens: string[], chunk: KnowledgeChunk): numb
   });
 
   // Specific high-intent boosting
-  if (tokenSet.has("sariv") && chunk.category === "sariv") score += 30;
-  if (tokenSet.has("civicos") && (chunk.category === "civicos" || chunk.id === "civicos-architecture")) score += 30;
-  if ((tokenSet.has("ev") || tokenSet.has("charging")) && chunk.id === "ml-ev-charging") score += 30;
-  if ((tokenSet.has("fasalvaidya") || tokenSet.has("crop")) && chunk.id === "ml-fasalvaidya") score += 30;
-  if ((tokenSet.has("covert") || tokenSet.has("swiftui") || tokenSet.has("ios")) && chunk.id === "mobile-covert") score += 25;
+  if (tokenSet.has("freeflow") && chunk.id === "freeflow-overview") score += 50;
+  if (tokenSet.has("civicos") && (chunk.id === "civicos-architecture" || chunk.category === "civicos")) score += 45;
+  if (tokenSet.has("nexabrew") && chunk.id === "web-nexabrew") score += 45;
+  if ((tokenSet.has("sariv") || tokenSet.has("studio")) && !tokenSet.has("freeflow") && !tokenSet.has("civicos") && !tokenSet.has("nexabrew") && chunk.id === "sariv-overview") score += 45;
+  if ((tokenSet.has("ev") || tokenSet.has("charging")) && chunk.id === "ml-ev-charging") score += 40;
+  if ((tokenSet.has("fasalvaidya") || tokenSet.has("crop")) && chunk.id === "ml-fasalvaidya") score += 40;
+  if ((tokenSet.has("covert") || tokenSet.has("swiftui") || tokenSet.has("ios") || tokenSet.has("defenses")) && chunk.id === "mobile-covert") score += 35;
   if (tokenSet.has("contact") || tokenSet.has("email") || tokenSet.has("hire")) {
-    if (chunk.category === "contact") score += 30;
+    if (chunk.category === "contact") score += 35;
   }
   if (tokenSet.has("resume") || tokenSet.has("cv")) {
-    if (chunk.category === "education" || chunk.category === "experience") score += 20;
+    if (chunk.category === "education" || chunk.category === "experience") score += 25;
   }
 
   return score;
@@ -153,27 +157,24 @@ export class RAGEngine {
     if (!trimmed) {
       return {
         query: "",
-        title: "How can I help you explore Dhruval's portfolio?",
-        response: `Welcome! I am **Dhruval's AI Assistant & SARIV Knowledge Guide**. 
-
-You can ask me anything about:
-- **SARIV & CivicOS**: Municipal AI operating systems, GovTech architecture, and vision.
-- **Deep Learning & ML**: Predicting EV Charging Loads (PyTorch), FasalVaidya crop diagnostics.
-- **iOS & Mobile**: SwiftUI freelance development at Covert Defenses, Traveloop, NexaBrew.
-- **Technical Stack**: Swift, Python, PyTorch, React, Next.js, FastAPI, PostGIS, SQL.
-- **Contact & Inquiries**: Emailing Dhruval or reaching out to official SARIV channels.`,
+        title: "What would you like to know?",
+        response: `Ask about Dhruval's work, projects, or background:
+- **ML & Data Science** — hotel cancellation classifier, EV load prediction, funnel analytics
+- **AI & Full-Stack** — CivicOS (FastAPI + PostGIS + Gemini), FasalVaidya, NexaBrew
+- **Experience** — AI/ML Engineer Intern at ShivAIverse, iOS engineering at Core Defenses
+- **Education & Stack** — B.Tech CSE (Parul University, 2028), Python, PyTorch, Swift, SQL`,
         matchedChunks: [],
         actions: [
-          { label: "Explore SARIV", url: "#sariv" },
+          { label: "Experience", url: "#experience" },
           { label: "View Projects", url: "#projects" },
           { label: "Open Resume", url: "#resume" },
-          { label: "Contact Dhruval", url: "#contact" }
+          { label: "Contact", url: "#contact" }
         ],
         suggestedQuestions: [
-          "Tell me about SARIV and CivicOS",
-          "What is the EV charging load prediction project?",
-          "What iOS development work has Dhruval done?",
-          "How can I get in touch with Dhruval or SARIV?"
+          "What are Dhruval's PyTorch and ML projects?",
+          "Tell me about ShivAIverse and Core Defenses",
+          "What is the E-commerce Funnel Analysis project?",
+          "How can I contact Dhruval?"
         ],
         confidence: 1.0
       };
@@ -200,22 +201,20 @@ You can ask me anything about:
     if (!topResult || topResult.score < 3) {
       return {
         query: trimmed,
-        title: "I couldn't find an exact match",
-        response: `I searched across Dhruval's background, SARIV projects, deep learning research, and iOS experience, but couldn't find a direct record for "${trimmed}".
-
-You can explore the key sections below or send a message directly using the contact form or email.`,
+        title: "No exact match",
+        response: `Couldn't find anything specific for "${trimmed}". Try asking about ML projects, ShivAIverse, Core Defenses, iOS work, or contact info.`,
         matchedChunks: [],
         actions: [
-          { label: "SARIV Platform", url: "#sariv" },
+          { label: "Experience", url: "#experience" },
           { label: "View All Projects", url: "#projects" },
           { label: "Contact Form", url: "#contact" },
           { label: "Email Directly", url: "mailto:dhruvalbhinsara460@gmail.com", external: true }
         ],
         suggestedQuestions: [
-          "What is SARIV?",
-          "Tell me about CivicOS",
           "What are Dhruval's strongest ML projects?",
-          "What is Dhruval's tech stack?"
+          "Tell me about ShivAIverse and Core Defenses",
+          "What is Dhruval's tech stack?",
+          "How can I contact Dhruval?"
         ],
         confidence: 0.2
       };
@@ -250,44 +249,44 @@ You can explore the key sections below or send a message directly using the cont
       case "sariv":
       case "civicos":
         return [
-          "How does CivicOS use PostGIS & Gemini 2.5?",
-          "What is the zero-knowledge Aadhaar verification in CivicOS?",
-          "How can I contact SARIV for enterprise inquiries?",
-          "What other ML and mobile projects has Dhruval built?"
+          "Tell me about CivicOS architecture",
+          "What are Dhruval's PyTorch projects?",
+          "Tell me about ShivAIverse and Core Defenses",
+          "What is Dhruval's tech stack?"
         ];
       case "ml_projects":
         return [
-          "How did the EV Charging model achieve a 5.5% error reduction?",
+          "How did the Hotel Booking model achieve 83.9% accuracy?",
+          "How did the EV Charging model reduce test MSE?",
           "Tell me about FasalVaidya AI crop health detection",
-          "What is SARIV and CivicOS?",
-          "What is Dhruval's experience with PyTorch and LLMs?"
+          "What is Dhruval's experience at ShivAIverse?"
         ];
       case "mobile_projects":
       case "experience":
         return [
-          "Tell me about Dhruval's work at Covert Defenses",
+          "Tell me about Dhruval's work at Core Defenses",
+          "What did Dhruval build at ShivAIverse?",
           "What mobile apps has Dhruval shipped?",
-          "Tell me about SARIV and CivicOS",
           "Where can I view Dhruval's resume?"
         ];
       case "analytics":
         return [
-          "What datasets were analyzed in the E-commerce Funnel project?",
-          "What are Dhruval's SQL and Power BI skills?",
-          "Tell me about SARIV",
+          "What was analyzed in the E-commerce Funnel project?",
+          "What are Dhruval's SQL and Python skills?",
+          "What PyTorch models has Dhruval built?",
           "How can I contact Dhruval?"
         ];
       case "contact":
         return [
-          "What is the official SARIV email address?",
           "Where is Dhruval located and what roles is he open to?",
-          "Tell me about CivicOS",
+          "What are Dhruval's featured ML projects?",
+          "Tell me about Dhruval's education and CGPA",
           "Download Dhruval's resume"
         ];
       default:
         return [
-          "Tell me about SARIV & CivicOS",
           "What are Dhruval's featured projects?",
+          "Tell me about ShivAIverse and Core Defenses",
           "What is Dhruval's tech stack?",
           "How can I reach out to Dhruval?"
         ];

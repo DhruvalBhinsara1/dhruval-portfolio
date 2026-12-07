@@ -8,12 +8,12 @@ import {
   ExternalLink,
   RefreshCw,
   Send,
-  Sparkles,
   User,
   X,
 } from "lucide-react";
-import { ragEngine } from "@/lib/ragEngine";
+import { askPortfolioAI } from "@/lib/aiClient";
 import type { RAGAction } from "@/lib/ragEngine";
+import { renderSimpleMarkdown } from "@/lib/simpleMarkdown";
 
 export interface ChatMessage {
   id: string;
@@ -32,12 +32,12 @@ interface AIChatbotModalProps {
 }
 
 const STARTER_PROMPTS = [
-  { label: "✨ Tell me about SARIV & CivicOS", query: "Tell me about SARIV and CivicOS" },
-  { label: "⚡ PyTorch EV Charging Model", query: "How does the EV charging load prediction model work?" },
-  { label: "📱 iOS Experience & SwiftUI", query: "What is Dhruval's experience with iOS and Covert Defenses?" },
-  { label: "🌿 FasalVaidya Crop AI", query: "Tell me about FasalVaidya AI crop diagnostics" },
-  { label: "🛠️ Full Tech Stack", query: "What is Dhruval's complete tech stack and skills?" },
-  { label: "📬 Contact Dhruval & SARIV", query: "How can I contact Dhruval or SARIV?" },
+  { label: "SARIV & CivicOS", query: "Tell me about SARIV and CivicOS" },
+  { label: "EV Charging PyTorch Model", query: "How does the EV charging load prediction model work?" },
+  { label: "iOS & SwiftUI Development", query: "What is Dhruval's experience with iOS and Core Defenses?" },
+  { label: "FasalVaidya Crop AI", query: "Tell me about FasalVaidya AI crop diagnostics" },
+  { label: "Technical Stack", query: "What is Dhruval's complete tech stack and skills?" },
+  { label: "Contact & Inquiries", query: "How can I contact Dhruval or SARIV?" },
 ];
 
 export default function AIChatbotModal({ isOpen, onClose, initialQuery }: AIChatbotModalProps) {
@@ -46,16 +46,14 @@ export default function AIChatbotModal({ isOpen, onClose, initialQuery }: AIChat
     {
       id: "welcome-msg",
       role: "assistant",
-      title: "Dhruval AI & SARIV Knowledge Assistant",
-      content: `Hello! I am **Dhruval's AI Assistant**, powered by real-time RAG (Retrieval-Augmented Generation).
+      title: "Assistant",
+      content: `Hey! I can answer questions about Dhruval's background, his studio **SARIV** (FreeFlow, CivicOS), ML projects like the **EV charging load model**, and **iOS development** work.
 
-I have full context on Dhruval's engineering background, **SARIV**, **CivicOS**, machine learning research, iOS projects, education at Parul University, and technical skills.
-
-Feel free to ask any question or select a topic below!`,
+What would you like to explore?`,
       actions: [
-        { label: "Explore SARIV", url: "#sariv" },
-        { label: "View Projects", url: "#projects" },
-        { label: "Open Resume", url: "#resume" },
+        { label: "SARIV Studio", url: "#sariv" },
+        { label: "Projects", url: "#projects" },
+        { label: "Resume", url: "#resume" },
       ],
       suggestedQuestions: [
         "What is SARIV and what does it build?",
@@ -83,45 +81,44 @@ Feel free to ask any question or select a topic below!`,
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
 
+    const history = messages
+      .filter((m) => m.id !== "welcome-msg")
+      .slice(-6)
+      .map((m) => ({ role: m.role, content: m.content }));
+
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setIsTyping(true);
 
-    // Simulate natural AI thinking & RAG retrieval synthesis
-    setTimeout(() => {
-      const ragResult = ragEngine.answer(text);
+    const aiResult = await askPortfolioAI(text, history);
 
-      const assistantMsg: ChatMessage = {
-        id: `assistant-${Date.now()}`,
-        role: "assistant",
-        title: ragResult.title,
-        content: ragResult.response,
-        actions: ragResult.actions,
-        suggestedQuestions: ragResult.suggestedQuestions,
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      };
+    const assistantMsg: ChatMessage = {
+      id: `assistant-${Date.now()}`,
+      role: "assistant",
+      title: aiResult.title,
+      content: aiResult.response,
+      actions: aiResult.actions,
+      suggestedQuestions: aiResult.suggestedQuestions,
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
 
-      setMessages((prev) => [...prev, assistantMsg]);
-      setIsTyping(false);
-    }, 450);
-  }, [input, isTyping]);
+    setMessages((prev) => [...prev, assistantMsg]);
+    setIsTyping(false);
+  }, [input, isTyping, messages]);
 
-  // Auto-scroll on new message
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => inputRef.current?.focus(), 150);
+      setTimeout(() => inputRef.current?.focus(), 120);
     }
   }, [messages, isOpen, isTyping]);
 
-  // Handle initial query if provided
   useEffect(() => {
     if (isOpen && initialQuery) {
       handleSend(initialQuery);
     }
   }, [isOpen, initialQuery, handleSend]);
 
-  // Keyboard shortcut: Escape to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -147,7 +144,7 @@ Feel free to ask any question or select a topic below!`,
           const top = Math.max(el.getBoundingClientRect().top + window.scrollY - 70, 0);
           window.scrollTo({ top, behavior: "smooth" });
         }
-      }, 200);
+      }, 150);
     }
   };
 
@@ -162,11 +159,11 @@ Feel free to ask any question or select a topic below!`,
       {
         id: `welcome-${Date.now()}`,
         role: "assistant",
-        title: "Chat Reset",
-        content: "Chat history cleared. What would you like to explore next about Dhruval's portfolio or SARIV?",
+        title: "Assistant",
+        content: "Conversation reset. What would you like to explore regarding Dhruval's background or SARIV?",
         actions: [
-          { label: "Explore SARIV", url: "#sariv" },
-          { label: "View Projects", url: "#projects" },
+          { label: "SARIV Platform", url: "#sariv" },
+          { label: "Projects", url: "#projects" },
         ],
         suggestedQuestions: STARTER_PROMPTS.map((p) => p.query),
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -178,33 +175,29 @@ Feel free to ask any question or select a topic below!`,
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-black/60 backdrop-blur-md">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/40 backdrop-blur-md">
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 16 }}
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.94, y: 16 }}
-          transition={{ type: "spring", damping: 26, stiffness: 320 }}
-          className="relative flex flex-col w-full max-w-3xl h-[88vh] max-h-[820px] rounded-[1.75rem] border border-black/10 bg-white/95 text-gray-950 shadow-[0_25px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl overflow-hidden"
+          exit={{ opacity: 0, scale: 0.96, y: 12 }}
+          transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+          className="relative flex flex-col w-full max-w-3xl h-[86vh] max-h-[800px] rounded-[18px] border border-[#e0e0e0] bg-[#ffffff] text-[#1d1d1f] shadow-2xl overflow-hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="AI Portfolio Assistant"
+          aria-label="Dhruval AI Assistant"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 bg-white/80 backdrop-blur-xl">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#f0f0f0] bg-[#ffffff]">
             <div className="flex items-center gap-3">
-              <div className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-500 text-white shadow-md">
-                <Bot className="h-5 w-5" />
-                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+              <div className="grid h-8 w-8 place-items-center rounded-full bg-[#1d1d1f] text-white">
+                <Bot className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-gray-950 flex items-center gap-1.5">
-                  Dhruval AI Guide
-                  <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700">
-                    RAG v2.5
-                  </span>
+                <h3 className="text-[17px] font-semibold text-[#1d1d1f] tracking-[-0.374px] leading-tight">
+                  Portfolio Assistant
                 </h3>
-                <p className="text-xs text-gray-500">
-                  Full context on Dhruval Bhinsara & SARIV Ecosystem
+                <p className="text-[12px] text-[#7a7a7a] tracking-[-0.12px]">
+                  Answers from portfolio data
                 </p>
               </div>
             </div>
@@ -213,16 +206,15 @@ Feel free to ask any question or select a topic below!`,
               <button
                 type="button"
                 onClick={handleResetChat}
-                className="grid h-8 w-8 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
-                title="Reset chat"
-                aria-label="Reset chat"
+                className="grid h-8 w-8 place-items-center rounded-full text-[#7a7a7a] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] transition apple-press"
+                title="Reset conversation"
               >
                 <RefreshCw className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="grid h-8 w-8 place-items-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+                className="grid h-8 w-8 place-items-center rounded-full text-[#7a7a7a] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] transition apple-press"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -230,39 +222,39 @@ Feel free to ask any question or select a topic below!`,
             </div>
           </div>
 
-          {/* Chat Messages Body */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 bg-gradient-to-b from-gray-50/50 via-white to-gray-50/30 [scrollbar-width:thin]">
+          {/* Messages Body */}
+          <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 bg-[#fafafc]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && (
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gray-950 text-white shadow-sm mt-0.5">
-                    <Sparkles className="h-4 w-4 text-amber-400" />
+                  <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1d1d1f] text-white mt-1">
+                    <Bot className="h-3.5 w-3.5" />
                   </div>
                 )}
 
                 <div
-                  className={`max-w-[85%] sm:max-w-[80%] rounded-2xl p-4 sm:p-5 shadow-sm text-sm leading-relaxed ${
+                  className={`max-w-[85%] sm:max-w-[80%] rounded-[18px] p-4 text-[15px] sm:text-[16px] leading-[1.47] tracking-[-0.374px] ${
                     msg.role === "user"
-                      ? "bg-gray-950 text-white rounded-br-none"
-                      : "bg-white border border-black/10 text-gray-800 rounded-bl-none ring-1 ring-black/5"
+                      ? "bg-[#0066cc] text-white rounded-br-[4px]"
+                      : "bg-[#ffffff] border border-[#e0e0e0] text-[#1d1d1f] rounded-bl-[4px]"
                   }`}
                 >
                   {msg.role === "assistant" && msg.title && (
-                    <div className="flex items-center justify-between gap-2 border-b border-black/5 pb-2 mb-3">
-                      <span className="font-bold text-xs uppercase tracking-wider text-gray-500">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#f0f0f0] pb-2 mb-2">
+                      <span className="font-semibold text-[12px] uppercase tracking-[0.12em] text-[#7a7a7a]">
                         {msg.title}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCopyMessage(msg.id, msg.content)}
-                        className="text-gray-400 hover:text-gray-700 transition"
-                        title="Copy response"
+                        className="text-[#7a7a7a] hover:text-[#1d1d1f] transition"
+                        title="Copy text"
                       >
                         {copiedMsgId === msg.id ? (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#0066cc]" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
@@ -270,20 +262,20 @@ Feel free to ask any question or select a topic below!`,
                     </div>
                   )}
 
-                  {/* Render content paragraphs & basic markdown */}
-                  <div className="space-y-2 whitespace-pre-wrap font-normal">
-                    {msg.content}
-                  </div>
+                  <div
+                    className="space-y-1.5 font-normal [&_strong]:font-semibold [&_ul]:text-[14px] [&_p]:text-[15px] [&_p]:leading-[1.47] [&_li]:leading-[1.47]"
+                    dangerouslySetInnerHTML={{ __html: renderSimpleMarkdown(msg.content) }}
+                  />
 
-                  {/* Action Link Pills */}
+                  {/* Actions */}
                   {msg.actions && msg.actions.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-black/5">
+                    <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-[#f0f0f0]">
                       {msg.actions.map((act, i) => (
                         <button
                           key={i}
                           type="button"
                           onClick={() => handleActionClick(act)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-gray-950 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-gray-800 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#0066cc] hover:bg-[#0071e3] text-white px-3.5 py-1.5 text-[13px] font-normal tracking-[-0.224px] transition apple-press"
                         >
                           {act.label}
                           {act.external ? (
@@ -296,11 +288,11 @@ Feel free to ask any question or select a topic below!`,
                     </div>
                   )}
 
-                  {/* Suggested Follow-up Questions */}
+                  {/* Suggested questions */}
                   {msg.suggestedQuestions && msg.suggestedQuestions.length > 0 && (
-                    <div className="mt-4 pt-3 border-t border-black/5">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">
-                        Suggested Inquiries:
+                    <div className="mt-4 pt-3 border-t border-[#f0f0f0]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7a7a7a] mb-2">
+                        Related Inquiries
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {msg.suggestedQuestions.map((q, idx) => (
@@ -308,7 +300,7 @@ Feel free to ask any question or select a topic below!`,
                             key={idx}
                             type="button"
                             onClick={() => handleSend(q)}
-                            className="text-left rounded-lg border border-black/10 bg-gray-50 hover:bg-gray-100 hover:border-gray-400 px-2.5 py-1 text-xs text-gray-700 transition cursor-pointer"
+                            className="text-left rounded-full border border-[#e0e0e0] bg-[#fafafc] hover:bg-[#f5f5f7] px-3 py-1 text-[13px] text-[#1d1d1f] transition apple-press"
                           >
                             {q}
                           </button>
@@ -316,15 +308,11 @@ Feel free to ask any question or select a topic below!`,
                       </div>
                     </div>
                   )}
-
-                  <div className="mt-2 text-[10px] text-gray-400 text-right">
-                    {msg.timestamp}
-                  </div>
                 </div>
 
                 {msg.role === "user" && (
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-amber-500 text-gray-950 font-bold text-xs shadow-sm mt-0.5">
-                    <User className="h-4 w-4" />
+                  <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#f5f5f7] text-[#1d1d1f] mt-1">
+                    <User className="h-3.5 w-3.5" />
                   </div>
                 )}
               </div>
@@ -332,12 +320,12 @@ Feel free to ask any question or select a topic below!`,
 
             {isTyping && (
               <div className="flex items-center gap-3">
-                <div className="grid h-8 w-8 place-items-center rounded-xl bg-gray-950 text-white shadow-sm">
-                  <Sparkles className="h-4 w-4 text-amber-400 animate-spin" />
+                <div className="grid h-7 w-7 place-items-center rounded-full bg-[#1d1d1f] text-white">
+                  <Bot className="h-3.5 w-3.5" />
                 </div>
-                <div className="rounded-2xl rounded-bl-none border border-black/10 bg-white p-4 shadow-sm text-xs text-gray-500 flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-                  <span>Searching SARIV & Dhruval knowledge base...</span>
+                <div className="rounded-[18px] rounded-bl-[4px] border border-[#e0e0e0] bg-[#ffffff] px-4 py-2.5 text-[13px] text-[#7a7a7a] flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0066cc] animate-pulse" />
+                  <span>Thinking...</span>
                 </div>
               </div>
             )}
@@ -345,18 +333,18 @@ Feel free to ask any question or select a topic below!`,
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Starter Prompts Strip */}
-          <div className="px-4 py-2 border-t border-black/5 bg-gray-50/70 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Quick Starter Chips */}
+          <div className="px-5 py-2.5 border-t border-[#f0f0f0] bg-[#f5f5f7] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider shrink-0">
-                Quick:
+              <span className="text-[11px] font-semibold text-[#7a7a7a] uppercase tracking-wider shrink-0">
+                Suggested:
               </span>
               {STARTER_PROMPTS.map((prompt) => (
                 <button
                   key={prompt.label}
                   type="button"
                   onClick={() => handleSend(prompt.query)}
-                  className="whitespace-nowrap rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-950 hover:text-gray-950 transition shadow-2xs cursor-pointer"
+                  className="whitespace-nowrap rounded-full border border-[#e0e0e0] bg-[#ffffff] px-3 py-1 text-[13px] text-[#1d1d1f] hover:border-[#0066cc] transition apple-press"
                 >
                   {prompt.label}
                 </button>
@@ -365,7 +353,7 @@ Feel free to ask any question or select a topic below!`,
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 sm:p-4 border-t border-black/10 bg-white">
+          <div className="p-4 border-t border-[#f0f0f0] bg-[#ffffff]">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -378,23 +366,19 @@ Feel free to ask any question or select a topic below!`,
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about SARIV, CivicOS, ML projects, iOS, or contact..."
+                placeholder="Ask about SARIV, CivicOS, ML research, iOS, or contact..."
                 maxLength={300}
-                className="flex-1 bg-gray-100/80 border border-black/10 rounded-xl px-4 py-3 text-sm text-gray-950 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"
+                className="flex-1 bg-[#f5f5f7] border border-[#e0e0e0] rounded-full px-5 py-2.5 text-[15px] text-[#1d1d1f] placeholder:text-[#7a7a7a] focus:outline-none focus:border-[#0066cc] focus:bg-[#ffffff] transition"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isTyping}
-                className="flex items-center justify-center h-11 w-11 rounded-xl bg-gray-950 text-white shadow-md hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
-                aria-label="Send message"
+                className="grid place-items-center h-10 w-10 rounded-full bg-[#0066cc] hover:bg-[#0071e3] text-white disabled:opacity-30 disabled:cursor-not-allowed transition apple-press"
+                aria-label="Send"
               >
                 <Send className="h-4 w-4" />
               </button>
             </form>
-            <div className="flex items-center justify-between px-1 mt-2 text-[11px] text-gray-400">
-              <span>Press Enter to send • Powered by SARIV RAG</span>
-              <span className="hidden sm:inline">Escape to close</span>
-            </div>
           </div>
         </motion.div>
       </div>

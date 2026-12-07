@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, animate, useMotionValue, useScroll, useTransform } from "framer-motion";
 import { Document, Page, pdfjs } from "react-pdf";
-import { Minus, Plus, RotateCcw, RotateCw, Sparkles } from "lucide-react";
-import AppleGradient from "./AppleGradient";
+import { Minus, Plus, RotateCcw, RotateCw } from "lucide-react";
+import { Pill } from "./ui";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -27,64 +27,12 @@ const ResumeSection: React.FC = () => {
   const [baseWidth, setBaseWidth] = useState(0);
   const [scale, setScale] = useState(1);
   const [gestureScale, setGestureScale] = useState(1);
-  const [glowOn, setGlowOn] = useState(false);
   const [orientation, setOrientation] = useState<Orientation>("portrait");
   const [screen, setScreen] = useState({ w: 0, h: 0 });
 
   const sectionRef = useRef<HTMLElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  // Glow chime (amplified via Web Audio). Plays once on first reveal + on manual enable.
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const soundedRef = useRef(false);
-
-  useEffect(() => {
-    const audio = new Audio("/assets/apple_intelligence.mp3");
-    audio.preload = "auto";
-    audio.volume = 1;
-    audioRef.current = audio;
-  }, []);
-
-  const playChime = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (AudioCtx && !audioCtxRef.current) {
-        const ctx = new AudioCtx();
-        const source = ctx.createMediaElementSource(audio);
-        const gain = ctx.createGain();
-        gain.gain.value = 4; // ~+12dB
-        source.connect(gain);
-        gain.connect(ctx.destination);
-        audioCtxRef.current = ctx;
-      }
-      if (audioCtxRef.current?.state === "suspended") void audioCtxRef.current.resume();
-    } catch {
-      /* Web Audio unavailable — element plays at its own volume */
-    }
-    audio.currentTime = 0;
-    void audio.play().catch(() => {});
-  };
-
-  const handleShow = () => {
-    setGlowOn(true);
-    if (!soundedRef.current) {
-      soundedRef.current = true;
-      playChime();
-    }
-  };
-
-  const toggleGlow = () =>
-    setGlowOn((v) => {
-      const next = !v;
-      if (next) playChime();
-      return next;
-    });
 
   // Grow the iPad as the section scrolls into view (default size -> larger).
   const { scrollYProgress } = useScroll({
@@ -140,8 +88,8 @@ const ResumeSection: React.FC = () => {
     const controls = [
       animate(cw, landscape ? screen.h : screen.w, ROTATE_SPRING),
       animate(ch, landscape ? screen.w : screen.h, ROTATE_SPRING),
-      animate(deviceRotate, landscape ? 90 : 0, ROTATE_SPRING),
-      animate(contentRotate, landscape ? -90 : 0, ROTATE_SPRING),
+      animate(deviceRotate, landscape ? -90 : 0, ROTATE_SPRING),
+      animate(contentRotate, landscape ? 90 : 0, ROTATE_SPRING),
     ];
     return () => controls.forEach((c) => c.stop());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -226,12 +174,11 @@ const ResumeSection: React.FC = () => {
     "z-20 inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/90 px-3 py-1.5 text-xs font-medium text-gray-700 shadow-md backdrop-blur transition hover:bg-white";
 
   return (
-    <section ref={sectionRef} id="resume" className="overflow-x-clip py-16 md:py-24 px-6 md:px-12 bg-transparent">
+    <section ref={sectionRef} id="resume" className="overflow-x-clip border-t border-line bg-paper-2 px-5 py-16 md:px-12 md:py-24">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
-        <h2 className="text-3xl md:text-5xl font-bold mb-4 text-center tracking-tight">Resume</h2>
-        <p className="text-lg md:text-2xl text-gray-500 mb-10 text-center">
-          Education, projects, certifications, and the current skill direction in one place
-        </p>
+        <div className="mb-8 flex flex-col items-center text-center">
+          <h2 className="font-display text-[56px] leading-[0.98] tracking-tight md:text-[96px]">Resume</h2>
+        </div>
 
         {/* Stage reserves room for the rotated device. */}
         <div
@@ -245,22 +192,16 @@ const ResumeSection: React.FC = () => {
             className="origin-center"
             style={{ width: "var(--dw)", height: "calc(var(--dw) * 1.4)", rotate: deviceRotate }}
           >
-            <AppleGradient
-              radiusClass="rounded-[2.2rem] md:rounded-[2.6rem]"
-              className="h-full w-full"
-              intensity={22}
-              on={glowOn}
-              triggerOnView
-              onShow={handleShow}
-              onHide={() => setGlowOn(false)}
-            >
+            <div className="relative h-full w-full">
               {/* Side buttons (rotate with the device) */}
-              <div className="absolute right-[-3px] top-20 h-14 w-[3px] rounded-r-sm bg-gray-800" aria-hidden="true" />
-              <div className="absolute left-[-3px] top-16 h-10 w-[3px] rounded-l-sm bg-gray-800" aria-hidden="true" />
-              <div className="absolute left-[-3px] top-28 h-10 w-[3px] rounded-l-sm bg-gray-800" aria-hidden="true" />
+              <div className="absolute right-14 top-[-3px] h-[3px] w-14 rounded-t-sm bg-gray-800" aria-hidden="true" />
+              {/* Hardware buttons turn with the iPad: power on the top edge (right), volume on the right edge (top). */}
+              <div className="absolute right-14 top-[-3px] h-[3px] w-14 rounded-t-sm bg-gray-800" aria-hidden="true" />
+              <div className="absolute right-[-3px] top-16 h-10 w-[3px] rounded-r-sm bg-gray-800" aria-hidden="true" />
+              <div className="absolute right-[-3px] top-28 h-10 w-[3px] rounded-r-sm bg-gray-800" aria-hidden="true" />
 
               {/* Bezel */}
-              <div className="flex h-full w-full rounded-[2.2rem] bg-gray-900 p-2.5 shadow-[0_30px_80px_rgba(15,23,42,0.30)] ring-1 ring-white/10 md:rounded-[2.6rem] md:p-3.5">
+              <div className="flex h-full w-full rounded-[2.2rem] bg-night p-2.5 shadow-[0_40px_100px_-30px_rgba(27,23,19,0.35)] ring-1 ring-white/10 md:rounded-[2.6rem] md:p-3.5">
                 {/* Screen */}
                 <div
                   ref={screenRef}
@@ -280,18 +221,6 @@ const ResumeSection: React.FC = () => {
                     >
                       <RotateCw className="h-3.5 w-3.5 text-gray-500" />
                       <span className="hidden sm:inline">{landscape ? "Portrait" : "Landscape"}</span>
-                    </button>
-
-                    {/* Glow toggle */}
-                    <button
-                      type="button"
-                      onClick={toggleGlow}
-                      aria-pressed={glowOn}
-                      title="Toggle Apple Intelligence glow"
-                      className={`absolute right-3 top-3 ${controlPill}`}
-                    >
-                      <Sparkles className={`h-3.5 w-3.5 ${glowOn ? "text-violet-500" : "text-gray-400"}`} />
-                      <span className="hidden sm:inline">{glowOn ? "Glow on" : "Glow off"}</span>
                     </button>
 
                     <div ref={scrollRef} className="h-full w-full overflow-auto overscroll-contain">
@@ -374,7 +303,7 @@ const ResumeSection: React.FC = () => {
                   />
                 </div>
               </div>
-            </AppleGradient>
+            </div>
           </motion.div>
           </motion.div>
         </div>
@@ -401,13 +330,11 @@ const ResumeSection: React.FC = () => {
           </div>
         )}
 
-        <a
-          href="/assets/Dhruval_Bhinsara_Resume.pdf"
-          download
-          className="mt-6 inline-block rounded-full bg-black px-6 py-2.5 text-sm font-medium text-white shadow-lg transition-opacity hover:opacity-80"
-        >
-          Download PDF
-        </a>
+        <div className="mt-10">
+          <Pill href="/assets/Dhruval_Bhinsara_Resume.pdf" download>
+            Download PDF
+          </Pill>
+        </div>
       </div>
     </section>
   );

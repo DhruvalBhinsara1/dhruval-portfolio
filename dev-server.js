@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
+import chatHandler from './api/chat.js';
 
 dotenv.config({ path: '.env.local' });
 
@@ -240,6 +241,8 @@ app.post('/api/send-email', async (req, res) => {
     res.status(500).json({ error: 'Failed to send email.', details: error.message });
   }
 });
+
+app.post('/api/chat', chatHandler);
 
 app.listen(PORT, () => {
   console.log(`Dev API server running on http://localhost:${PORT}`);

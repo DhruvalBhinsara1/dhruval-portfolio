@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { AlertCircle, ArrowUpRight, CheckCircle2, LoaderCircle, Mail, MessageSquare, Send, User } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, LoaderCircle, Send } from "lucide-react";
+import { Bezel, Pill, Reveal } from "./ui";
 
 type ContactFormData = {
   name: string;
@@ -67,141 +67,130 @@ const ContactForm: React.FC = () => {
     }
   };
 
+  const field =
+    "w-full rounded-[1.1rem] border border-night-line bg-night px-4 text-[15px] text-card outline-none transition-[border-color,background-color] duration-500 ease-fluid placeholder:text-night-mute/70 focus:border-card/40 focus:bg-night";
+
   return (
-    <section id="contact" className="bg-transparent px-6 py-16 md:px-12 md:py-24">
+    <section id="contact" className="border-t border-line px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          viewport={{ once: true }}
-          className="grid gap-6 rounded-[1.75rem] border border-black/10 bg-white/75 p-5 shadow-[0_24px_70px_rgba(15,23,42,0.10)] backdrop-blur-xl md:grid-cols-[0.85fr_1.15fr] md:p-8"
-        >
-          <aside className="flex flex-col justify-between rounded-[1.35rem] bg-gray-950 p-6 text-white md:min-h-[540px] md:p-8">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/55">
-                Contact
-              </p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">
-                Send a focused note.
-              </h2>
-              <p className="mt-5 text-base leading-7 text-white/70">
-                Project feedback, collaboration ideas, portfolio notes, or a simple hello all belong here.
-              </p>
-            </div>
+        <Reveal>
+          <Bezel dark innerClassName="p-8 md:p-14">
+            <div className="grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
+              <div className="flex flex-col justify-between gap-12">
+                <div>
+                  <h2 className="font-display text-[56px] leading-[0.98] tracking-tight text-card md:text-[96px]">Contact</h2>
+                </div>
 
-            <div className="mt-10 space-y-3">
-              <a
-                href="mailto:dhruvalbhinsara460@gmail.com"
-                className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/15"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
-                  dhruvalbhinsara460@gmail.com
-                </span>
-                <ArrowUpRight className="h-4 w-4 flex-none" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/dhruvalbhinsara"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/15"
-              >
-                <span>LinkedIn profile</span>
-                <ArrowUpRight className="h-4 w-4 flex-none" />
-              </a>
-            </div>
-          </aside>
-
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5 p-1 md:p-2">
-            <div className="grid gap-4 md:grid-cols-2">
-              <label className="group block">
-                <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800">
-                  <User className="h-4 w-4 text-gray-500" />
-                  Name
-                </span>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="h-[52px] w-full rounded-2xl border border-black/10 bg-white px-4 text-base text-gray-950 outline-none transition placeholder:text-gray-400 focus:border-gray-950 focus:ring-4 focus:ring-gray-950/10"
-                  placeholder="Your name"
-                  autoComplete="name"
-                  required
-                />
-              </label>
-
-              <label className="group block">
-                <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800">
-                  <Mail className="h-4 w-4 text-gray-500" />
-                  Email
-                </span>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="h-[52px] w-full rounded-2xl border border-black/10 bg-white px-4 text-base text-gray-950 outline-none transition placeholder:text-gray-400 focus:border-gray-950 focus:ring-4 focus:ring-gray-950/10"
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  required
-                />
-              </label>
-            </div>
-
-            <label className="block flex-1">
-              <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800">
-                <MessageSquare className="h-4 w-4 text-gray-500" />
-                Message
-              </span>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={8}
-                className="min-h-[220px] w-full resize-none rounded-2xl border border-black/10 bg-white px-4 py-3 text-base leading-7 text-gray-950 outline-none transition placeholder:text-gray-400 focus:border-gray-950 focus:ring-4 focus:ring-gray-950/10"
-                placeholder="What should I know?"
-                required
-              />
-            </label>
-
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gray-950 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {status === "sending" ? (
-                  <>
-                    <LoaderCircle className="h-4 w-4 animate-spin" />
-                    Sending
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-4 w-4" />
-                    Send message
-                  </>
-                )}
-              </button>
-
-              <div aria-live="polite" className="min-h-6 text-sm">
-                {status === "success" && (
-                  <p className="inline-flex items-center gap-2 font-semibold text-emerald-700">
-                    <CheckCircle2 className="h-4 w-4" />
-                    Message sent. Thank you.
-                  </p>
-                )}
-                {status === "error" && (
-                  <p className="inline-flex items-center gap-2 font-semibold text-red-600">
-                    <AlertCircle className="h-4 w-4" />
-                    {errorMsg}
-                  </p>
-                )}
+                <div className="space-y-2">
+                  <a
+                    href="mailto:dhruvalbhinsara460@gmail.com"
+                    className="group flex items-center justify-between gap-4 border-b border-night-line py-4 text-[15px] text-card transition-colors duration-500 ease-fluid hover:text-[#e08a62]"
+                  >
+                    <span className="truncate">dhruvalbhinsara460@gmail.com</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 flex-none transition-transform duration-500 ease-fluid group-hover:-translate-y-[1px] group-hover:translate-x-1"
+                      strokeWidth={1.5}
+                    />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/dhruvalbhinsara"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4 border-b border-night-line py-4 text-[15px] text-card transition-colors duration-500 ease-fluid hover:text-[#e08a62]"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 flex-none transition-transform duration-500 ease-fluid group-hover:-translate-y-[1px] group-hover:translate-x-1"
+                      strokeWidth={1.5}
+                    />
+                  </a>
+                </div>
               </div>
+
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <div className="grid gap-5 md:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-night-mute">
+                      Name
+                    </span>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className={`${field} h-12`}
+                      placeholder="Your name"
+                      autoComplete="name"
+                      required
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-night-mute">
+                      Email
+                    </span>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className={`${field} h-12`}
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                      required
+                    />
+                  </label>
+                </div>
+
+                <label className="block flex-1">
+                  <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-night-mute">
+                    Message
+                  </span>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={6}
+                    className={`${field} min-h-[10rem] resize-none py-3 leading-[1.6]`}
+                    placeholder="What are you working on?"
+                    required
+                  />
+                </label>
+
+                <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                  <Pill
+                    type="submit"
+                    dark
+                    disabled={status === "sending"}
+                    icon={
+                      status === "sending" ? (
+                        <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+                      ) : (
+                        <Send className="h-4 w-4" strokeWidth={1.5} />
+                      )
+                    }
+                  >
+                    {status === "sending" ? "Sending" : "Send message"}
+                  </Pill>
+
+                  <div aria-live="polite" className="min-h-6 text-[14px]">
+                    {status === "success" && (
+                      <p className="inline-flex items-center gap-2 text-[#9bd3a8]">
+                        <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} />
+                        Message sent. Thank you.
+                      </p>
+                    )}
+                    {status === "error" && (
+                      <p className="inline-flex items-center gap-2 text-[#f09a8a]">
+                        <AlertCircle className="h-4 w-4" strokeWidth={1.5} />
+                        {errorMsg}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </form>
             </div>
-          </form>
-        </motion.div>
+          </Bezel>
+        </Reveal>
       </div>
     </section>
   );

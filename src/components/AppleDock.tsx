@@ -1,36 +1,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
-  Reorder,
   useMotionValue,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import {
-  Bot,
-  Briefcase,
-  FileText,
-  FolderGit2,
-  Github,
-  Home,
-  Layers,
-  Linkedin,
-  Mail,
-  Music,
-  Sparkles,
-  User,
-} from "lucide-react";
-import AIChatbotModal from "./AIChatbotModal";
 
-// macOS-style magnifying dock — a reliable framer-motion build of the
-// "Apple Dock Navigation" Framer component.
 function scrollToSection(id: string) {
   let attempts = 0;
   const scroll = () => {
     const section = document.getElementById(id);
     if (section) {
-      const top = Math.max(section.getBoundingClientRect().top + window.scrollY - 88, 0);
+      const top = Math.max(section.getBoundingClientRect().top + window.scrollY - 64, 0);
       window.scrollTo({ top, behavior: "smooth" });
       return;
     }
@@ -42,81 +24,231 @@ function scrollToSection(id: string) {
   scroll();
 }
 
+/* ── Custom macOS-style Squircle App Icons ── */
+
+function HomeAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-home-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#5eb5ff" />
+          <stop offset="100%" stopColor="#0066cc" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-home-bg)" />
+      <path
+        d="M32 16L14 31h5v16a2 2 0 0 0 2 2h7V37h8v12h7a2 2 0 0 0 2-2V31h5L32 16z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
+function AboutAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-about-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#4a4a4f" />
+          <stop offset="100%" stopColor="#1d1d1f" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-about-bg)" />
+      <circle cx="32" cy="24" r="8.5" fill="#ffffff" />
+      <path
+        d="M17 48c0-7.5 6.7-13 15-13s15 5.5 15 13v2H17v-2z"
+        fill="#ffffff"
+        fillOpacity="0.92"
+      />
+      <circle cx="46" cy="18" r="4" fill="#2997ff" />
+    </svg>
+  );
+}
+
+function ExperienceAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-exp-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f59e0b" />
+          <stop offset="100%" stopColor="#c2410c" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-exp-bg)" />
+      <path
+        d="M25 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3h7a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V27a4 4 0 0 1 4-4h7v-3zm3 0v3h8v-3h-8z"
+        fill="#ffffff"
+      />
+      <rect x="28" y="32" width="8" height="4" rx="1.5" fill="#c2410c" />
+    </svg>
+  );
+}
+
+function ProjectsAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-proj-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#2c2c2e" />
+          <stop offset="100%" stopColor="#141416" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-proj-bg)" />
+      <rect x="10" y="13" width="44" height="38" rx="7" fill="#1d1d1f" stroke="#3a3a3c" strokeWidth="1.5" />
+      <circle cx="17" cy="20" r="2" fill="#ff5f56" />
+      <circle cx="23" cy="20" r="2" fill="#ffbd2e" />
+      <circle cx="29" cy="20" r="2" fill="#27c93f" />
+      <path d="M18 30l6 5-6 5" stroke="#30d158" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <line x1="28" y1="40" x2="39" y2="40" stroke="#2997ff" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ResumeAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-res-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#f5f5f7" />
+          <stop offset="100%" stopColor="#e5e5ea" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-res-bg)" />
+      <path d="M19 14h18l9 9v27a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z" fill="#ffffff" />
+      <path d="M37 14v7a2 2 0 0 0 2 2h7" fill="#d1d1d6" />
+      <rect x="22" y="23" width="12" height="3.5" rx="1.75" fill="#0066cc" />
+      <rect x="22" y="30" width="19" height="2.5" rx="1.25" fill="#8e8e93" />
+      <rect x="22" y="36" width="19" height="2.5" rx="1.25" fill="#8e8e93" />
+      <rect x="22" y="42" width="13" height="2.5" rx="1.25" fill="#aeaeb2" />
+    </svg>
+  );
+}
+
+function ContactAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-mail-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="100%" stopColor="#0066cc" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-mail-bg)" />
+      <rect x="13" y="20" width="38" height="24" rx="4" fill="#ffffff" />
+      <path
+        d="M15 22l17 13 17-13"
+        stroke="#0066cc"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
+function AssistantAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-ai-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#0066cc" />
+          <stop offset="100%" stopColor="#1d1d1f" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-ai-bg)" />
+      <path
+        d="M32 15c1.5 9.5 7.5 15.5 17 17-9.5 1.5-15.5 7.5-17 17-1.5-9.5-7.5-15.5-17-17 9.5-1.5 15.5-7.5 17-17z"
+        fill="#ffffff"
+      />
+      <circle cx="46" cy="18" r="2.5" fill="#2997ff" />
+    </svg>
+  );
+}
+
+function GitHubAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill="#24292f" />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M32 15c-9.4 0-17 7.6-17 17 0 7.5 4.9 13.9 11.6 16.1.9.2 1.2-.4 1.2-.8v-3c-4.7 1-5.7-2-5.7-2-.8-2-1.9-2.5-1.9-2.5-1.5-1 .1-1 .1-1 1.7.1 2.6 1.8 2.6 1.8 1.5 2.6 4 1.8 5 1.4.2-1.1.6-1.8 1.1-2.2-3.8-.4-7.7-1.9-7.7-8.4 0-1.9.7-3.4 1.8-4.6-.2-.4-.8-2.2.2-4.5 0 0 1.4-.5 4.7 1.7a16.4 16.4 0 0 1 8.5 0c3.3-2.2 4.7-1.7 4.7-1.7.9 2.3.3 4.1.2 4.5 1.1 1.2 1.8 2.7 1.8 4.6 0 6.5-4 8-7.8 8.4.6.5 1.2 1.6 1.2 3.2v4.7c0 .5.3 1 1.2.8A17 17 0 0 0 49 32c0-9.4-7.6-17-17-17z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
+function LinkedInAppIcon() {
+  return (
+    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="dock-li-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1e88e5" />
+          <stop offset="100%" stopColor="#0a66c2" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#dock-li-bg)" />
+      <rect x="19" y="27" width="6" height="18" rx="1" fill="#ffffff" />
+      <circle cx="22" cy="21" r="3.4" fill="#ffffff" />
+      <path
+        d="M29 27h5.7v2.5h.1c.8-1.5 2.7-3 5.6-3 6 0 7.1 3.9 7.1 9V45h-6v-8.4c0-2 0-4.6-2.8-4.6s-3.2 2.2-3.2 4.4V45h-6V27z"
+        fill="#ffffff"
+      />
+    </svg>
+  );
+}
+
 type DockEntry = {
   key: string;
   label: string;
   icon: ReactNode;
-  /** CSS gradient for the icon's base layer */
-  gradient: string;
 } & (
   | { kind: "section"; id: string }
   | { kind: "link"; href: string }
   | { kind: "action"; action: "open_chat" }
 );
 
-// Order mirrors how the sections appear on the page
-const sectionIds = ["home", "about", "sariv", "playlists", "experience", "projects", "skills", "resume", "contact"];
+const sectionIds = ["home", "about", "experience", "projects", "resume", "contact"];
 
-const entries: DockEntry[] = [
-  { key: "home", kind: "section", id: "home", label: "Home", icon: <Home />, gradient: "linear-gradient(145deg,#5aa6ff 0%,#1f74f0 55%,#0a55d8 100%)" },
-  { key: "about", kind: "section", id: "about", label: "About", icon: <User />, gradient: "linear-gradient(145deg,#c08bff 0%,#8b46f0 55%,#6d28d9 100%)" },
-  { key: "sariv", kind: "section", id: "sariv", label: "SARIV", icon: <Sparkles />, gradient: "linear-gradient(145deg,#fbbf24 0%,#f59e0b 55%,#d97706 100%)" },
-  { key: "ai_chat", kind: "action", action: "open_chat", label: "AI Chatbot", icon: <Bot />, gradient: "linear-gradient(145deg,#c084fc 0%,#9333ea 55%,#6366f1 100%)" },
-  { key: "music", kind: "section", id: "playlists", label: "Music", icon: <Music />, gradient: "linear-gradient(145deg,#fb5c74 0%,#fa233b 55%,#e21b32 100%)" },
-  { key: "experience", kind: "section", id: "experience", label: "Experience", icon: <Briefcase />, gradient: "linear-gradient(145deg,#ffc46b 0%,#ff921f 55%,#f56a00 100%)" },
-  { key: "projects", kind: "section", id: "projects", label: "Projects", icon: <FolderGit2 />, gradient: "linear-gradient(145deg,#4ee3a6 0%,#13bd86 55%,#059669 100%)" },
-  { key: "skills", kind: "section", id: "skills", label: "Skills", icon: <Layers />, gradient: "linear-gradient(145deg,#48d9ec 0%,#0ea5c4 55%,#0d80b2 100%)" },
-  { key: "resume", kind: "section", id: "resume", label: "Resume", icon: <FileText />, gradient: "linear-gradient(145deg,#ff9d6b 0%,#ff5e3a 55%,#ef3d1c 100%)" },
-  { key: "contact", kind: "section", id: "contact", label: "Contact", icon: <Mail />, gradient: "linear-gradient(145deg,#ff86bd 0%,#ee4d9e 55%,#db2777 100%)" },
-  { key: "github", kind: "link", href: "https://github.com/DhruvalBhinsara1", label: "GitHub", icon: <Github />, gradient: "linear-gradient(145deg,#3a4047 0%,#24292e 55%,#16191d 100%)" },
-  { key: "linkedin", kind: "link", href: "https://www.linkedin.com/in/dhruvalbhinsara", label: "LinkedIn", icon: <Linkedin />, gradient: "linear-gradient(145deg,#2e85d8 0%,#0a66c2 55%,#064a8f 100%)" },
+const navEntries: DockEntry[] = [
+  { key: "home", kind: "section", id: "home", label: "Home", icon: <HomeAppIcon /> },
+  { key: "about", kind: "section", id: "about", label: "About", icon: <AboutAppIcon /> },
+  { key: "experience", kind: "section", id: "experience", label: "Experience", icon: <ExperienceAppIcon /> },
+  { key: "projects", kind: "section", id: "projects", label: "Projects", icon: <ProjectsAppIcon /> },
+  { key: "resume", kind: "section", id: "resume", label: "Resume", icon: <ResumeAppIcon /> },
+  { key: "contact", kind: "section", id: "contact", label: "Contact", icon: <ContactAppIcon /> },
 ];
 
-const entryByKey = Object.fromEntries(entries.map((e) => [e.key, e]));
-const DEFAULT_ORDER = entries.map((e) => e.key);
-const STORAGE_KEY = "dockOrder_v2";
-
-function loadOrder(): string[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_ORDER;
-    const parsed = JSON.parse(raw) as string[];
-    const valid =
-      Array.isArray(parsed) &&
-      parsed.length === DEFAULT_ORDER.length &&
-      parsed.every((k) => k in entryByKey);
-    return valid ? parsed : DEFAULT_ORDER;
-  } catch {
-    return DEFAULT_ORDER;
-  }
-}
+const utilityEntries: DockEntry[] = [
+  { key: "ai_chat", kind: "action", action: "open_chat", label: "Ask AI", icon: <AssistantAppIcon /> },
+  { key: "github", kind: "link", href: "https://github.com/DhruvalBhinsara1", label: "GitHub", icon: <GitHubAppIcon /> },
+  { key: "linkedin", kind: "link", href: "https://www.linkedin.com/in/dhruvalbhinsara", label: "LinkedIn", icon: <LinkedInAppIcon /> },
+];
 
 function DockItem({
-  value,
+  entry,
   mouseX,
   active,
   onOpenChat,
 }: {
-  value: string;
+  entry: DockEntry;
   mouseX: MotionValue<number>;
   active: boolean;
   onOpenChat: () => void;
 }) {
-  const entry = entryByKey[value];
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
 
   const distance = useTransform(mouseX, (x) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
     return x - bounds.x - bounds.width / 2;
   });
 
-  const sizeTransform = useTransform(distance, [-150, 0, 150], [44, 96, 44]);
-  const iconTransform = useTransform(distance, [-150, 0, 150], [20, 48, 20]);
-  const size = useSpring(sizeTransform, { mass: 0.1, stiffness: 170, damping: 14 });
-  const iconSize = useSpring(iconTransform, { mass: 0.1, stiffness: 170, damping: 14 });
+  const sizeTransform = useTransform(distance, [-110, 0, 110], [44, 64, 44]);
+  const size = useSpring(sizeTransform, { mass: 0.12, stiffness: 220, damping: 18 });
 
   const handleActivate = () => {
-    if (!entry) return;
     if (entry.kind === "section") {
       scrollToSection(entry.id);
     } else if (entry.kind === "action" && entry.action === "open_chat") {
@@ -126,96 +258,43 @@ function DockItem({
     }
   };
 
-  if (!entry) return null;
-
   return (
-    <Reorder.Item
-      value={value}
-      as="div"
-      whileDrag={{ scale: 1.08, zIndex: 50 }}
-      className="relative cursor-grab touch-none active:cursor-grabbing"
-    >
-      <motion.div
+    <div className="relative flex flex-col items-center">
+      <motion.button
         ref={ref}
-        style={{
-          width: size,
-          height: size,
-          backgroundImage: entry.gradient,
-          boxShadow:
-            "inset 0 1px 0.5px rgba(255,255,255,0.55), inset 0 -3px 6px rgba(0,0,0,0.28), 0 6px 14px rgba(15,23,42,0.22)",
-        }}
+        type="button"
+        style={{ width: size, height: size }}
+        whileTap={{ scale: 0.88 }}
         onClick={handleActivate}
-        role="button"
-        tabIndex={0}
         aria-label={entry.label}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            handleActivate();
-          }
-        }}
-        className="group relative grid aspect-square place-items-center overflow-hidden rounded-[26%] text-white"
+        className="group relative cursor-pointer rounded-[22%] shadow-[0_4px_12px_rgba(0,0,0,0.16)] ring-1 ring-black/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc]"
       >
-        {/* Top gloss */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[55%] rounded-[inherit] bg-gradient-to-b from-white/40 via-white/10 to-transparent"
-        />
-        {/* Specular highlight */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-1/4 left-1/2 h-1/2 w-[70%] -translate-x-1/2 rounded-full bg-white/35 blur-md"
-        />
-        {/* Inner rim light */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/25"
-        />
-
         {/* Tooltip */}
-        <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
+        <span className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full bg-[#1d1d1f] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-sm transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100">
           {entry.label}
         </span>
 
-        <motion.span
-          style={{ width: iconSize, height: iconSize }}
-          className="relative z-10 grid place-items-center transition-transform duration-200 ease-out group-hover:scale-125 [&>svg]:h-full [&>svg]:w-full [&>svg]:drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]"
-        >
+        <span className="block h-full w-full overflow-hidden rounded-[inherit]">
           {entry.icon}
-        </motion.span>
+        </span>
+      </motion.button>
 
-        {active && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 rounded-[inherit] ring-2 ring-inset ring-white/80"
-          />
-        )}
-      </motion.div>
       {active && (
-        <span className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gray-500" aria-hidden="true" />
+        <span
+          className="absolute -bottom-1.5 h-1 w-1 rounded-full bg-[#1d1d1f]/75"
+          aria-hidden="true"
+        />
       )}
-    </Reorder.Item>
+    </div>
   );
 }
 
 export default function AppleDock() {
   const mouseX = useMotionValue(Infinity);
   const [active, setActive] = useState("home");
-  const [order, setOrder] = useState<string[]>(DEFAULT_ORDER);
-  const [chatOpen, setChatOpen] = useState(false);
 
-  // Load persisted order after mount
-  useEffect(() => {
-    setOrder(loadOrder());
-  }, []);
-
-  const handleReorder = (next: string[]) => {
-    setOrder(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      /* ignore storage failures */
-    }
+  const focusAssistant = () => {
+    window.dispatchEvent(new Event("focus-portfolio-ai"));
   };
 
   useEffect(() => {
@@ -245,34 +324,36 @@ export default function AppleDock() {
     };
   }, []);
 
-  const activeKey = entries.find((e) => e.kind === "section" && e.id === active)?.key;
-
   return (
-    <>
-      <AIChatbotModal isOpen={chatOpen} onClose={() => setChatOpen(false)} />
+    <div className="pointer-events-none fixed inset-x-0 bottom-3.5 z-40 hidden justify-center md:flex">
+      <nav
+        onMouseMove={(e) => mouseX.set(e.clientX)}
+        onMouseLeave={() => mouseX.set(Infinity)}
+        className="pointer-events-auto flex h-[62px] items-end gap-2 rounded-[22px] border border-[#e0e0e0] bg-white/80 px-3 pb-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.12)] backdrop-blur-2xl"
+        aria-label="Dock navigation"
+      >
+        {navEntries.map((entry) => (
+          <DockItem
+            key={entry.key}
+            entry={entry}
+            mouseX={mouseX}
+            active={entry.kind === "section" && entry.id === active}
+            onOpenChat={focusAssistant}
+          />
+        ))}
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 hidden justify-center md:flex">
-        <Reorder.Group
-          as="div"
-          axis="x"
-          values={order}
-          onReorder={handleReorder}
-          onMouseMove={(e) => mouseX.set(e.clientX)}
-          onMouseLeave={() => mouseX.set(Infinity)}
-          className="pointer-events-auto flex h-[68px] items-end gap-2.5 rounded-[1.5rem] border border-black/10 bg-white/70 px-4 pb-3 shadow-[0_18px_55px_rgba(15,23,42,0.18)] backdrop-blur-2xl"
-          aria-label="Dock navigation"
-        >
-          {order.map((key) => (
-            <DockItem
-              key={key}
-              value={key}
-              mouseX={mouseX}
-              active={key === activeKey}
-              onOpenChat={() => setChatOpen(true)}
-            />
-          ))}
-        </Reorder.Group>
-      </div>
-    </>
+        <div className="mx-1 mb-1.5 h-7 w-px bg-[#e0e0e0]" aria-hidden="true" />
+
+        {utilityEntries.map((entry) => (
+          <DockItem
+            key={entry.key}
+            entry={entry}
+            mouseX={mouseX}
+            active={false}
+            onOpenChat={focusAssistant}
+          />
+        ))}
+      </nav>
+    </div>
   );
 }

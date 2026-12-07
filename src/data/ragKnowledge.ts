@@ -13,37 +13,22 @@ export const ragKnowledgeBase: KnowledgeChunk[] = [
   {
     id: "sariv-overview",
     category: "sariv",
-    title: "SARIV — Enterprise Platform & Autonomous Urban AI",
-    tags: ["sariv", "company", "vision", "civicos", "urban ai", "govtech", "platform", "founder"],
-    summary: "SARIV is Dhruval Bhinsara's flagship enterprise technology venture, dedicated to building autonomous municipal operating systems, intelligent urban infrastructure, and high-impact AI agent platforms.",
-    content: `SARIV is the technology venture and innovation lab founded by Dhruval Bhinsara. 
-
-### Mission & Vision
-SARIV focuses on transforming traditional municipal and governmental operations into intelligent, autonomous, and transparent digital infrastructure. SARIV designs systems where modern AI agents, spatial GIS computation, and cryptography converge to solve large-scale real-world public governance challenges.
-
-### Flagship Platforms
-1. **CivicOS**: The next-generation Municipal Operating System that powers city governments to receive, verify, route, and resolve citizen issues with sub-second GIS precision and multimodal AI triage.
-2. **Autonomous Urban Agent Networks**: Multi-agent orchestration systems for cross-departmental coordination, automated SLA escalation, and predictive infrastructure maintenance.
-3. **Privacy-Preserving Resident Tech**: Zero-knowledge resident verification frameworks compliant with India's DPDP Act 2023 and the Aadhaar Act 2016.
-
-### Contact & Official Channels
-- **Official Enterprise Email**: officialsariv@gmail.com
-- **Core Technology Lead**: Dhruval Bhinsara
-- **GitHub**: https://github.com/DhruvalBhinsara1
-- **Focus Areas**: GovTech, Autonomous AI Agents, PostGIS Spatial Computing, Real-Time Mobile Systems.`,
+    title: "SARIV — Independent Projects",
+    tags: ["sariv", "civicos", "freeflow", "projects"],
+    summary: "Independent product engineering projects by Dhruval, including FreeFlow (macOS) and CivicOS (municipal AI platform).",
+    content: `SARIV is Dhruval's independent project label for shipping tools like FreeFlow (native macOS screen recorder) and CivicOS (municipal AI platform).`,
     links: [
-      { label: "SARIV Section", url: "#sariv", external: false },
-      { label: "CivicOS Repository", url: "https://github.com/DhruvalBhinsara1/CivicOS", external: true },
-      { label: "Email SARIV", url: "mailto:officialsariv@gmail.com", external: true }
+      { label: "View Projects", url: "#projects", external: false },
+      { label: "GitHub", url: "https://github.com/DhruvalBhinsara1", external: true }
     ]
   },
   {
     id: "civicos-architecture",
     category: "civicos",
-    title: "CivicOS by SARIV — Municipal AI Operating System",
-    tags: ["civicos", "sariv", "architecture", "fastapi", "nextjs", "postgis", "gemini", "aadhaar", "expo"],
-    summary: "CivicOS is a comprehensive urban governance operating system built with FastAPI, Next.js 15, PostGIS, Gemini 2.5, Redis, and React Native Expo.",
-    content: `**CivicOS** is the flagship municipal operations platform developed under SARIV.
+    title: "CivicOS — Municipal AI Operations Platform",
+    tags: ["civicos", "architecture", "fastapi", "nextjs", "postgis", "gemini", "aadhaar", "expo"],
+    summary: "CivicOS is an urban governance operations system built with FastAPI, Next.js 15, PostGIS, Gemini 2.5, Redis, and React Native Expo.",
+    content: `**CivicOS** is a municipal operations platform built with FastAPI, Next.js 15, PostGIS, and Gemini 2.5.
 
 ### Core Architectural Capabilities
 1. **Multimodal AI Triage Engine**:
@@ -74,20 +59,36 @@ SARIV focuses on transforming traditional municipal and governmental operations 
     ]
   },
 
+  {
+    id: "freeflow-overview",
+    category: "sariv",
+    title: "FreeFlow — Native macOS Product Demo Capture",
+    tags: ["freeflow", "macos", "screen", "recording", "demo", "video", "app", "zoom"],
+    summary: "FreeFlow is a native macOS application engineered to capture and render auto-zooming product demos completely on-device.",
+    content: `### FreeFlow
+- **Type**: Native macOS Application
+- **Purpose**: Captures and renders smooth, auto-zooming product demos.
+- **Key Features**:
+  - **Auto-Zoom & Pan**: Intelligently focuses on user clicks and interactions during capture.
+  - **On-Device & Private**: Completely non-destructive processing with zero cloud data transmission.
+  - **High Performance**: Native macOS architecture ensuring smooth 60fps recording.`,
+    links: [
+      { label: "View Projects", url: "#projects", external: false }
+    ]
+  },
+
   // ── BIO & BACKGROUND ──
   {
     id: "bio-overview",
     category: "bio",
     title: "Dhruval Bhinsara — Profile & Background",
     tags: ["dhruval", "bio", "about", "location", "surat", "gujarat", "developer", "engineer"],
-    summary: "Dhruval Bhinsara is an iOS, ML & AI Developer and Founder of SARIV, based in Surat, Gujarat, India, pursuing a B.Tech in CSE at Parul University.",
-    content: `Dhruval Bhinsara is an **iOS, Machine Learning, and AI Developer** based in **Surat, Gujarat, India**.
+    summary: "Dhruval Bhinsara is an ML and iOS developer based in Surat, Gujarat, studying B.Tech CSE at Parul University (2024–2028).",
+    content: `Dhruval Bhinsara is an **ML, AI, and iOS Developer** based in **Surat, Gujarat, India**.
 
-He is currently pursuing a **B.Tech in Computer Science and Engineering** at **Parul University** (2024–2028, CGPA 7.82).
+He is currently pursuing a **B.Tech in Computer Science and Engineering** at **Parul University** (2024–2028, CGPA 7.52).
 
-Dhruval's engineering journey started with data analytics — using SQL, Python, Excel, Power BI, and Tableau to extract patterns from complex datasets. That deep analytical intuition evolved into training deep learning neural networks (PyTorch), building AI products (FasalVaidya, CivicOS), and engineering native iOS applications with SwiftUI (Covert Defenses).
-
-As the founder and chief architect of **SARIV**, Dhruval is pioneering autonomous urban systems, agentic workflows, and privacy-preserving public infrastructure.`,
+Dhruval's engineering journey started with data analytics — using SQL, Python, Excel, Power BI, and Tableau to find patterns in data. That evolved into training deep learning models (PyTorch, TensorFlow), shipping RAG pipelines (ShivAIverse), and engineering native iOS apps with SwiftUI (Core Defenses).`,
     links: [
       { label: "About Section", url: "#about", external: false },
       { label: "Resume Section", url: "#resume", external: false }
@@ -105,11 +106,26 @@ As the founder and chief architect of **SARIV**, Dhruval is pioneering autonomou
 - **Domain**: Deep Learning & Time-Series Regression
 - **Dataset**: 6,833 real-world charging sessions from Norway merged with hourly traffic flow datasets.
 - **Feature Engineering**: Engineered 26 temporal, spatial, and electrical features (peak hour flags, rolling load averages, temperature approximations, session duration profiles).
-- **Model Architecture**: PyTorch feedforward neural network with Dropout, Batch Normalization, and AdamW optimization.
-- **Results**: Achieved a 5.5% reduction in test Mean Squared Error (MSE) compared to strong Linear Regression and Random Forest baselines.
-- **GitHub**: https://github.com/DhruvalBhinsara1/ev-charging-load-prediction`,
+- **Model Architecture**: PyTorch feedforward neural network (26 -> 56 -> 26 -> 1, ReLU, MSE loss, Adam optimizer).
+- **Results**: Reduced test Mean Squared Error (MSE) to 110.41 compared to 131.42 for a Scikit-learn Linear Regression baseline (~16% error reduction).
+- **GitHub**: https://github.com/DhruvalBhinsara1/Predicting-Electric-Vehicle-Charging-Loads`,
     links: [
-      { label: "View EV Prediction Repo", url: "https://github.com/DhruvalBhinsara1/ev-charging-load-prediction", external: true }
+      { label: "View EV Prediction Repo", url: "https://github.com/DhruvalBhinsara1/Predicting-Electric-Vehicle-Charging-Loads", external: true }
+    ]
+  },
+  {
+    id: "ml-hotel-cancellations",
+    category: "ml_projects",
+    title: "Predicting Hotel Booking Cancellations (PyTorch)",
+    tags: ["pytorch", "classification", "scikit-learn", "pandas", "feature engineering", "hotel", "ml"],
+    summary: "PyTorch binary classifier trained on 40,060 resort-hotel bookings (65 engineered features) achieving 83.9% test accuracy.",
+    content: `### Predicting Hotel Booking Cancellations
+- **Dataset**: 40,060 real resort-hotel bookings (31 raw columns -> 65 engineered numeric features, 80/20 split).
+- **Leakage Prevention**: Dropped target-leaking \`reservation_status\` column for honest evaluation.
+- **Model & Results**: PyTorch binary classifier (65 -> 36 -> 18 -> 1, ReLU/Sigmoid) achieving **83.9% test accuracy** (vs. 72.2% majority baseline), **72% precision**, and **68% recall**.
+- **GitHub**: https://github.com/DhruvalBhinsara1/predicting-hotel-booking-cancellations`,
+    links: [
+      { label: "View Hotel Cancellations Repo", url: "https://github.com/DhruvalBhinsara1/predicting-hotel-booking-cancellations", external: true }
     ]
   },
   {
@@ -149,19 +165,33 @@ As the founder and chief architect of **SARIV**, Dhruval is pioneering autonomou
 
   // ── MOBILE & FULL-STACK PROJECTS ──
   {
-    id: "mobile-covert",
+    id: "mobile-core-defenses",
     category: "experience",
-    title: "Freelance iOS Developer — Covert Defenses",
-    tags: ["ios", "swift", "swiftui", "xcode", "covert defenses", "freelance", "contract"],
-    summary: "Freelance iOS Developer at Covert Defenses (May 2026–Present), building secure iOS features using SwiftUI, Combine, and Xcode under NDA.",
-    content: `### Covert Defenses (USA · Remote)
-- **Role**: Freelance iOS Developer (Contract · Part-Time)
+    title: "Contract Software Engineer / iOS Developer — Core Defenses",
+    tags: ["ios", "swift", "swiftui", "xcode", "core defenses", "freelance", "contract"],
+    summary: "Contract Software Engineer / iOS Developer at Core Defenses (May 2026–Present), building SwiftUI iOS features and the company's production website.",
+    content: `### Core Defenses (USA · Remote)
+- **Role**: Contract Software Engineer / iOS Developer (Part-Time)
 - **Period**: May 2026 – Present
 - **Responsibilities**:
-  - Developing and optimizing native iOS application modules using **SwiftUI**, **Swift**, and **Xcode**.
-  - Implementing reactive state management, custom view modifiers, and responsive animations.
-  - Building secure client-side data persistence and adhering to enterprise NDA security standards.
-  - Maintaining collaborative Git workflows, code reviews, and test builds on TestFlight.`,
+  - Delivering SwiftUI features for an NDA-covered production iOS application through remote Git workflows.
+  - Designed, developed, and deployed the company's production website with direct stakeholder collaboration.`,
+    links: [
+      { label: "Experience Section", url: "#experience", external: false }
+    ]
+  },
+  {
+    id: "exp-shivaiverse",
+    category: "experience",
+    title: "AI/ML Engineer Intern — ShivAIverse",
+    tags: ["shivaiverse", "ai", "ml", "rag", "openai", "pinecone", "langchain", "internship"],
+    summary: "AI/ML Engineer Intern at ShivAIverse (Jul 2026–Sep 2026) in Surat, building production AI features and RAG pipelines for SnapStranger.",
+    content: `### ShivAIverse (Surat, Gujarat · Hybrid)
+- **Role**: AI/ML Engineer Intern
+- **Period**: Jul 2026 – Sep 2026
+- **Responsibilities**:
+  - Built and debugged production AI features for SnapStranger, including prompt workflows and OpenAI API integrations.
+  - Developed embedding-based retrieval (RAG) pipelines using OpenAI Embeddings, Pinecone vector search, and LangChain.`,
     links: [
       { label: "Experience Section", url: "#experience", external: false }
     ]
@@ -187,16 +217,17 @@ As the founder and chief architect of **SARIV**, Dhruval is pioneering autonomou
   {
     id: "web-nexabrew",
     category: "mobile_projects",
-    title: "NexaBrew — Hackathon Full-Stack Web Platform",
-    tags: ["nexabrew", "react", "typescript", "hackathon", "full stack", "tailwind"],
-    summary: "Full-stack web application designed, built, and shipped during a fast-paced hackathon using React, TypeScript, and modern API integrations.",
+    title: "NexaBrew — Real-Time Cafe POS",
+    tags: ["nexabrew", "react", "typescript", "full stack", "pos"],
+    summary: "Real-time cafe POS with live order management, kitchen display, and reporting.",
     content: `### NexaBrew
-- **Domain**: Hackathon Full-Stack Web Application
-- **Features**: Rapid interactive catalog browsing, real-time cart state management, third-party API orchestration, responsive mobile-first UI with smooth micro-animations.
+- **Domain**: Real-Time Point of Sale System
+- **Features**: Live order terminal for counter and kitchen, real-time sync between stations, management reporting, responsive UI.
 - **Stack**: React, TypeScript, Tailwind CSS, REST APIs.
-- **GitHub**: https://github.com/DhruvalBhinsara1/nexabrew`,
+- **Live**: https://nexabrew.vercel.app
+- **GitHub**: https://github.com/DhruvalBhinsara1/NexaBrew`,
     links: [
-      { label: "View NexaBrew Repo", url: "https://github.com/DhruvalBhinsara1/nexabrew", external: true }
+      { label: "View NexaBrew Repo", url: "https://github.com/DhruvalBhinsara1/NexaBrew", external: true }
     ]
   },
 
@@ -254,12 +285,12 @@ As the founder and chief architect of **SARIV**, Dhruval is pioneering autonomou
     category: "education",
     title: "Education & Professional Certifications",
     tags: ["education", "parul university", "degree", "btech", "certifications", "ibm", "oracle", "codecademy"],
-    summary: "B.Tech in CSE at Parul University (2024–2028, CGPA 7.82) with professional certifications in PyTorch, LLMs, OpenAI API, IBM Data Science, and Oracle Java.",
+    summary: "B.Tech in CSE at Parul University (2024–2028, CGPA 7.52) with professional certifications in PyTorch, LLMs, OpenAI API, IBM Data Science, and Oracle Java.",
     content: `### Education
 - **Parul University** (Vadodara, Gujarat)
   - Degree: B.Tech in Computer Science and Engineering (2024 – 2028)
-  - Current CGPA: 7.82
-  - Key Coursework: Data Structures & Algorithms, DBMS, OOP, Machine Learning Fundamentals, Computer Networks, Operating Systems.
+  - Current CGPA: 7.52
+  - Key Coursework: Probability, Statistics & Numerical Methods, Python Programming, Operating Systems, Computer Networks, Data Structures & Algorithms.
 
 ### Professional Certifications
 - **Intro to PyTorch and Neural Networks** — Codecademy (Jun 2026)
@@ -279,20 +310,18 @@ As the founder and chief architect of **SARIV**, Dhruval is pioneering autonomou
     id: "contact-details",
     category: "contact",
     title: "Contact Information & Inquiries",
-    tags: ["contact", "email", "github", "linkedin", "hire", "collaborate", "sariv email"],
-    summary: "Get in touch with Dhruval for mobile/ML development, enterprise inquiries, SARIV collaboration, or technical consultation.",
-    content: `### How to Reach Dhruval & SARIV
+    tags: ["contact", "email", "github", "linkedin", "hire", "collaborate"],
+    summary: "Reach out for internships, engineering roles, or collaboration.",
+    content: `### How to Reach Dhruval
 
-- **Personal / Developer Email**: dhruvalbhinsara460@gmail.com
-- **SARIV Enterprise Inquiries**: officialsariv@gmail.com
+- **Email**: dhruvalbhinsara460@gmail.com
 - **GitHub Profile**: https://github.com/DhruvalBhinsara1
 - **LinkedIn Profile**: https://www.linkedin.com/in/dhruvalbhinsara
-- **Location**: Surat, Gujarat, India (Open to Remote Worldwide)
-- **Availability**: Open for high-impact AI/ML engineering, iOS development roles, SARIV enterprise collaborations, and innovative open-source projects.`,
+- **Location**: Surat, Gujarat, India (Open to Remote & Relocation)
+- **Availability**: Open to Data Science, ML, and Software Engineering internships and projects.`,
     links: [
       { label: "Contact Form", url: "#contact", external: false },
       { label: "Email Dhruval", url: "mailto:dhruvalbhinsara460@gmail.com", external: true },
-      { label: "Email SARIV", url: "mailto:officialsariv@gmail.com", external: true },
       { label: "GitHub", url: "https://github.com/DhruvalBhinsara1", external: true },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/dhruvalbhinsara", external: true }
     ]
@@ -306,7 +335,7 @@ As the founder and chief architect of **SARIV**, Dhruval is pioneering autonomou
     tags: ["hobbies", "interests", "formula 1", "music", "indie rock", "filmmaking", "reading"],
     summary: "When away from the keyboard, Dhruval is an avid Formula 1 fan, indie rock music enthusiast, filmmaker, and curious reader.",
     content: `### Outside the Code Editor
-- **Formula 1**: Passionate motorsport enthusiast, following telemetry, race strategy, aerodynamic engineering, and Grand Prix weekends.
+- **Formula 1**: Watches every race weekend. Into the strategy and engineering side of it.
 - **Indie Rock & Music**: Curates eclectic playlists (e.g. *Indie Mix* and *Male Baddie* on Apple Music), exploring post-punk, dream pop, and classic indie sounds.
 - **Filmmaking & Visual Storytelling**: Exploring cinematography, framing, color grading, and narrative structure.
 - **Reading**: Science fiction, technical architecture papers, systems philosophy, and founder biographies.`,

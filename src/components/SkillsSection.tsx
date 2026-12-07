@@ -14,25 +14,25 @@ const skillIcons: Record<SkillGroup["icon"], React.ElementType> = {
 
 const SkillsSection: React.FC = () => {
   return (
-    <section id="skills" className="bg-transparent px-6 py-16 md:px-12 md:py-24">
-      <div className="mx-auto max-w-7xl">
+    <section id="skills" className="bg-[#ffffff] border-t border-[#e0e0e0] px-6 py-20 md:px-12 md:py-24">
+      <div className="mx-auto max-w-5xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.25 }}
           viewport={{ once: true }}
-          className="mb-12 grid gap-6 md:mb-16 md:grid-cols-[0.75fr_1.25fr] md:items-end"
+          className="mb-12 grid gap-4 md:mb-14 md:grid-cols-[0.75fr_1.25fr] md:items-end"
         >
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-gray-500">
+            <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#7a7a7a]">
               Capabilities
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-black md:text-5xl">
-              A practical stack for data, models, and mobile apps.
+            <h2 className="text-[32px] md:text-[40px] font-semibold tracking-[-0.28px] leading-[1.1] text-[#1d1d1f]">
+              What I work with
             </h2>
           </div>
-          <p className="text-lg leading-8 text-gray-600">
-            The skill set is moving from analysis-only work toward product-shaped systems: data understanding, model experiments, mobile interfaces, and the APIs that connect them.
+          <p className="text-[17px] leading-[1.47] tracking-[-0.224px] text-[#7a7a7a]">
+            Started in data analytics, now building full products — models, mobile apps, and the backends for them.
           </p>
         </motion.div>
 
@@ -43,33 +43,33 @@ const SkillsSection: React.FC = () => {
             return (
               <motion.div
                 key={group.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: index * 0.05 }}
+                transition={{ duration: 0.25, delay: index * 0.04 }}
                 viewport={{ once: true }}
-                className="grid gap-5 rounded-[1.5rem] border border-black/10 bg-white/65 p-5 shadow-sm backdrop-blur-md md:grid-cols-[240px_1fr] md:items-center"
+                className="grid gap-5 rounded-[18px] border border-[#e0e0e0] bg-[#fafafc] p-6 md:grid-cols-[220px_1fr] md:items-center"
               >
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-950 text-white">
-                    <Icon className="h-6 w-6" />
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[12px] border border-[#e0e0e0] bg-[#ffffff] text-[#1d1d1f]">
+                    <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-gray-950">{group.title}</h3>
-                    <p className="mt-1 text-sm leading-6 text-gray-600 md:hidden">
+                    <h3 className="text-[18px] font-semibold tracking-[-0.224px] text-[#1d1d1f]">{group.title}</h3>
+                    <p className="mt-1 text-[13px] leading-[1.45] text-[#7a7a7a] md:hidden">
                       {group.summary}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <p className="hidden text-sm leading-6 text-gray-600 md:block">
+                  <p className="hidden text-[14px] leading-[1.5] text-[#7a7a7a] md:block">
                     {group.summary}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full border border-black/10 bg-white px-3 py-1.5 text-sm font-medium text-gray-800"
+                        className="rounded-full border border-[#e0e0e0] bg-[#ffffff] px-3 py-1 text-[13px] font-medium text-[#333333]"
                       >
                         {skill}
                       </span>

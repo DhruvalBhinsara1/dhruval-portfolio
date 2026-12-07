@@ -72,22 +72,32 @@ export interface GuideResponse {
 }
 
 export const guidePrompts: GuidePrompt[] = [
-  { label: "✨ SARIV & CivicOS", query: "Tell me about SARIV and CivicOS", intent: "sariv" },
-  { label: "Deep Learning & AI", query: "Show ML and AI work", intent: "ml" },
+  { label: "ML & PyTorch", query: "Show Dhruval's PyTorch and machine learning projects", intent: "ml" },
+  { label: "Experience", query: "Tell me about ShivAIverse and Core Defenses", intent: "featured" },
+  { label: "CivicOS", query: "Tell me about CivicOS architecture", intent: "civicos" },
   { label: "iOS & Mobile", query: "iOS and mobile apps", intent: "mobile" },
-  { label: "Best Project to Review", query: "Best project to review", intent: "featured" },
   { label: "Skills & Stack", query: "skills", intent: "skills" },
   { label: "Open Resume", query: "Open resume", intent: "resume" },
 ];
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    title: "CivicOS by SARIV",
-    category: "Municipal AI · GovTech OS",
+    title: "CivicOS",
+    category: "Civic tech",
     description:
-      "Autonomous Municipal Operating System empowering city administrations to receive, verify, spatial-route, and resolve citizen issues. Features Google Gemini 2.5 multimodal triage, GeoAlchemy PostGIS spatial routing, and DPDP Act 2023 zero-knowledge Aadhaar verification.",
+      "A complaint system for city governments. A resident reports a problem with a photo, Gemini classifies it and routes it to the right department, PostGIS finds the ward, and a hashed Aadhaar check blocks duplicate accounts without storing the number.",
     tags: ["FastAPI", "Next.js 15", "PostGIS", "Gemini 2.5", "React Native", "DPDP 2023"],
     url: "https://github.com/DhruvalBhinsara1/CivicOS",
+    priority: "featured",
+    domain: "ml",
+  },
+  {
+    title: "Predicting Hotel Booking Cancellations",
+    category: "Deep learning",
+    description:
+      "A PyTorch classifier for resort-hotel cancellations, trained on 40,060 bookings with 65 engineered features and leakage-free evaluation. Test accuracy is 83.9% against a 72.2% baseline (72% precision, 68% recall).",
+    tags: ["PyTorch", "Scikit-learn", "Pandas", "Feature Engineering"],
+    url: "https://github.com/DhruvalBhinsara1/predicting-hotel-booking-cancellations",
     priority: "featured",
     domain: "ml",
   },
@@ -95,9 +105,9 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Predicting EV Charging Loads",
     category: "Deep learning",
     description:
-      "PyTorch feedforward neural network predicting EV charging demand from 6,833 real-world Norwegian charging sessions. Engineered 26 features by merging charging logs with hourly traffic data and cut test error 5.5% over a linear-regression baseline.",
+      "A PyTorch regression network that predicts home EV charging load (kWh) from 6,833 Norwegian sessions plus traffic data. Test MSE is 110.41 against 131.42 for linear regression, about 16% lower.",
     tags: ["PyTorch", "Neural Networks", "Pandas", "Scikit-learn"],
-    url: "https://github.com/DhruvalBhinsara1/ev-charging-load-prediction",
+    url: "https://github.com/DhruvalBhinsara1/Predicting-Electric-Vehicle-Charging-Loads",
     priority: "featured",
     domain: "ml",
   },
@@ -105,8 +115,8 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "FasalVaidya",
     category: "AI product",
     description:
-      "AI crop-health app that reads leaf images to detect NPK nutrient deficiencies, supports 9 crops and 43 deficiency classes, and pairs model output with practical recommendations.",
-    tags: ["React Native", "Expo", "Flask", "Machine Learning"],
+      "Crop health diagnosis on a phone. MobileNetV2 on TensorFlow Lite with a Flask backend, covering 9 crops and 43 deficiency classes. Accuracy is 72.5% overall and 89.7% top-3, with inference under 500 ms.",
+    tags: ["TensorFlow Lite", "React Native", "Flask", "MobileNetV2"],
     url: "https://github.com/DhruvalBhinsara1/FasalVaidya",
     priority: "featured",
     domain: "ml",
@@ -115,9 +125,9 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "NexaBrew",
     category: "Full-stack · Hackathon",
     description:
-      "Full-stack web app built and deployed during a hackathon with React and TypeScript, integrating external APIs with a focus on a responsive user experience.",
+      "A cafe point-of-sale built at a hackathon: live orders, a kitchen display and sales reporting.",
     tags: ["React", "TypeScript", "Full Stack", "REST APIs"],
-    url: "https://github.com/DhruvalBhinsara1/nexabrew",
+    url: "https://github.com/DhruvalBhinsara1/NexaBrew",
     priority: "featured",
     domain: "mobile",
   },
@@ -125,7 +135,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Traveloop",
     category: "Mobile app",
     description:
-      "Mobile-first travel planner with multi-city trips, itinerary scheduling, collaborative budgets, public sharing, friend groups, and a Postgres-backed API.",
+      "A trip planner for groups: multi-city itineraries, shared plans and split costs. A React Native app on an Express and Postgres backend.",
     tags: ["React Native", "TypeScript", "Express", "Postgres"],
     url: "https://github.com/DhruvalBhinsara1/traveloop",
     priority: "featured",
@@ -135,7 +145,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Machine Learning Journey",
     category: "Learning system",
     description:
-      "Structured ML study repo covering preprocessing, regression, classification, clustering, PCA, pipelines, cross-validation, metrics, and model persistence.",
+      "My ML study notes, written as code: preprocessing, regression, classification, clustering, PCA and pipelines.",
     tags: ["Python", "Scikit-learn", "Jupyter", "ML"],
     url: "https://github.com/DhruvalBhinsara1/machine-learning-journey",
     priority: "foundation",
@@ -145,8 +155,8 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "E-commerce Funnel Analysis",
     category: "Analytics case study",
     description:
-      "Customer journey analysis across a large e-commerce funnel, using SQL and Python to study conversion, cart behavior, and drop-off points.",
-    tags: ["Python", "SQL", "Pandas", "Analytics"],
+      "40.7M+ views, 926K+ carts and 742K+ purchases analyzed with SQL Server and Python. 2.3% of views became carts and 80.2% of carts became purchases.",
+    tags: ["Python", "SQL", "Pandas", "Seaborn"],
     url: "https://github.com/DhruvalBhinsara1/E-commerce-Funnel-Analysis",
     priority: "foundation",
     domain: "analytics",
@@ -155,7 +165,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Influencer & Platform Data Analysis",
     category: "Analytics case study",
     description:
-      "Exploratory analysis of influencer marketing data, focused on engagement, revenue movement, outliers, and budget insights.",
+      "Exploratory analysis of influencer marketing data: engagement rates, revenue patterns, outliers and budget takeaways.",
     tags: ["Python", "Pandas", "Seaborn", "EDA"],
     url: "https://github.com/DhruvalBhinsara1/Influencer-and-Platform-Data-Analysis",
     priority: "foundation",
@@ -165,7 +175,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Power BI Dashboards",
     category: "Dashboard work",
     description:
-      "Business intelligence dashboards focused on data modeling, DAX measures, and clear visual reporting.",
+      "Business dashboards with data modeling and DAX measures.",
     tags: ["Power BI", "DAX", "Reporting"],
     url: "https://github.com/DhruvalBhinsara1/PortfolioProjects/tree/main/Power%20BI%20Project",
     priority: "foundation",
@@ -175,7 +185,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "SQL Data Analysis",
     category: "Data querying",
     description:
-      "SQL analysis practice using joins, CTEs, window functions, and structured reporting queries.",
+      "Joins, CTEs, window functions and reporting queries.",
     tags: ["SQL", "CTEs", "Window Functions"],
     url: "https://github.com/DhruvalBhinsara1/PortfolioProjects/tree/main/SQL%20Projects",
     priority: "foundation",
@@ -185,7 +195,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Python Automation",
     category: "Python practice",
     description:
-      "Python scripts for data cleaning, web scraping, and workflow automation with practical data tasks.",
+      "Scripts for data cleaning, web scraping and repetitive data tasks.",
     tags: ["Python", "Automation", "Scraping"],
     url: "https://github.com/DhruvalBhinsara1/PortfolioProjects/tree/main/Python%20Project",
     priority: "foundation",
@@ -195,7 +205,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Excel Analytics",
     category: "Spreadsheet analysis",
     description:
-      "Excel analytics work with pivot tables, lookup formulas, structured summaries, and business reporting basics.",
+      "Pivot tables, lookup formulas and business reporting.",
     tags: ["Excel", "Pivot Tables", "Reporting"],
     url: "https://github.com/DhruvalBhinsara1/PortfolioProjects/tree/main/EXCEL%20Project",
     priority: "foundation",
@@ -205,7 +215,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Tableau Visualizations",
     category: "Dashboard work",
     description:
-      "Tableau dashboards for data exploration, business intelligence, and visual storytelling practice.",
+      "Dashboards for exploring data with charts.",
     tags: ["Tableau", "Dashboards", "Visualization"],
     url: "https://github.com/DhruvalBhinsara1/PortfolioProjects/tree/main/Tableau%20Project",
     priority: "foundation",
@@ -215,27 +225,35 @@ export const portfolioProjects: PortfolioProject[] = [
 
 export const experienceItems: ExperienceItem[] = [
   {
-    role: "Founder & Chief Systems Architect",
-    company: "SARIV",
-    location: "India · Global",
-    employment: "Enterprise & Venture",
-    period: "2025 – Present",
+    role: "AI/ML Engineer Intern",
+    company: "ShivAIverse",
+    location: "Surat, Gujarat",
+    employment: "Internship · Hybrid",
+    period: "Jul 2026 – Sep 2026",
     points: [
-      "Architect and lead development of CivicOS — an autonomous urban governance operating system with PostGIS and Gemini 2.5.",
-      "Design zero-knowledge resident verification systems compliant with UIDAI standards and India's DPDP Act 2023.",
-      "Direct technical strategy, AI agent orchestration pipelines, and public infrastructure APIs (officialsariv@gmail.com).",
+      "Built and debugged production AI features for SnapStranger: prompt workflows and OpenAI API integrations.",
+      "Built retrieval (RAG) pipelines with OpenAI Embeddings, Pinecone and LangChain.",
     ],
   },
   {
-    role: "Freelance iOS Developer",
-    company: "Covert Defenses",
+    role: "Contract Software Engineer / iOS Developer",
+    company: "Core Defenses",
     location: "USA · Remote",
     employment: "Contract · Part-Time",
     period: "May 2026 – Present",
     points: [
-      "Develop and maintain iOS application features using SwiftUI and Xcode in a remote contract environment.",
-      "Collaborate on secure mobile workflows and feature delivery while adhering to NDA requirements.",
-      "Manage source control and collaborative development using Git and GitHub.",
+      "Building iOS features in SwiftUI for a production app under NDA.",
+      "Designed, built and deployed the company's production website, working directly with stakeholders.",
+    ],
+  },
+  {
+    role: "Product Engineer",
+    company: "SARIV (Independent Projects)",
+    location: "India · Remote",
+    employment: "Independent",
+    period: "2025 – Present",
+    points: [
+      "Built FreeFlow (a native macOS screen recorder), CivicOS (an AI and PostGIS platform for municipal complaints) and NexaBrew.",
     ],
   },
 ];
@@ -247,7 +265,7 @@ export const educationItems: EducationItem[] = [
     location: "Vadodara, Gujarat",
     period: "2024 – 2028",
     detail:
-      "CGPA 7.82. Coursework: Data Structures & Algorithms, DBMS, Object-Oriented Programming, Machine Learning Fundamentals, Computer Networks.",
+      "CGPA 7.52. Coursework: Probability, Statistics & Numerical Methods, Python Programming, Operating Systems, Computer Networks, Data Structures & Algorithms.",
   },
 ];
 
@@ -265,35 +283,35 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "ML & AI Systems",
     icon: "ml",
-    summary: "Training neural networks, evaluating deep learning models, and building agentic RAG systems with Gemini & OpenAI.",
+    summary: "PyTorch models, Gemini/OpenAI APIs, and the RAG system powering this site.",
     skills: ["PyTorch", "Scikit-learn", "Neural Networks", "Google Gemini API", "LLMs", "RAG Systems", "Feature Engineering", "OpenAI API"],
     domain: "ml",
   },
   {
     title: "Mobile & iOS Engineering",
     icon: "mobile",
-    summary: "Building native iOS experiences with SwiftUI and cross-platform apps with React Native & Expo.",
+    summary: "Native iOS with SwiftUI, cross-platform with React Native and Expo.",
     skills: ["Swift", "SwiftUI", "Xcode", "Combine", "React Native", "Expo SDK", "iOS Architecture"],
     domain: "mobile",
   },
   {
     title: "Backend, Cloud & Spatial GIS",
     icon: "backend",
-    summary: "High-performance asynchronous backends, PostGIS spatial computation, and robust REST APIs.",
+    summary: "FastAPI backends, Postgres/PostGIS databases, and the APIs that connect everything.",
     skills: ["FastAPI", "Python", "PostgreSQL", "PostGIS / GeoAlchemy", "Next.js 15", "Express", "Supabase", "Redis", "Docker"],
     domain: "backend",
   },
   {
     title: "Analytics & Data Modeling",
     icon: "analytics",
-    summary: "Finding structure in complex data, statistical modeling, and executive KPI reporting.",
+    summary: "SQL, Python, dashboards — finding patterns in data and reporting on them.",
     skills: ["SQL", "Pandas", "NumPy", "Power BI (DAX)", "Tableau", "Excel", "Data Analysis", "EDA"],
     domain: "analytics",
   },
   {
     title: "Languages & Developer Tooling",
     icon: "tools",
-    summary: "Core programming languages and engineering tooling used to build, test, and ship high-impact software.",
+    summary: "The languages and tools I use daily.",
     skills: ["Python", "Swift", "TypeScript", "JavaScript", "Java", "Git", "GitHub", "Jupyter", "VS Code"],
     domain: "tools",
   },

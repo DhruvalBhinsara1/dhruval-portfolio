@@ -31,7 +31,7 @@ export default function MemojiScreen({ open, onClose }: MemojiScreenProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-white/70 backdrop-blur-2xl"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-paper/80 backdrop-blur-2xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

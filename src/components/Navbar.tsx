@@ -1,242 +1,203 @@
-import { useEffect, useRef, useState } from "react";
-import { Bot, FileText, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Github, Linkedin } from "lucide-react";
 import MemojiScreen from "./MemojiScreen";
-import AIChatbotModal from "./AIChatbotModal";
+import { goMore, goSection, useIsMore } from "./ui";
 
-const navLinks = [
-  { name: "Home", id: "home" },
+const resumeHref = "/assets/Dhruval_Bhinsara_Resume.pdf";
+
+const navLinks: { name: string; id: string; href?: string }[] = [
   { name: "About", id: "about" },
-  { name: "SARIV", id: "sariv", isHighlight: true },
-  { name: "Music", id: "playlists" },
   { name: "Experience", id: "experience" },
   { name: "Projects", id: "projects" },
-  { name: "Skills", id: "skills" },
-  { name: "Resume", id: "resume" },
+  { name: "Resume", id: "resume", href: resumeHref },
+  { name: "More", id: "more" },
   { name: "Contact", id: "contact" },
 ];
 
-function scrollToSection(id: string) {
-  let attempts = 0;
-
-  const scroll = () => {
-    const section = document.getElementById(id);
-
-    if (section) {
-      const top = Math.max(section.getBoundingClientRect().top + window.scrollY - 56, 0);
-      window.scrollTo({ top, behavior: "smooth" });
-      return;
-    }
-
-    if (attempts < 20) {
-      attempts += 1;
-      window.setTimeout(scroll, 50);
-    }
-  };
-
-  scroll();
-}
-
-function AppleLogo() {
-  return (
-    <svg viewBox="0 0 814 1000" aria-hidden="true" className="h-3.5 w-3.5 fill-current">
-      <path d="M747 803c-14 32-30 61-49 88-25 37-46 62-62 76-25 23-52 35-81 36-21 0-46-6-75-18s-56-18-80-18c-25 0-52 6-82 18s-54 19-72 19c-28 1-55-12-82-36-17-15-39-41-65-78-28-40-51-86-69-139-19-57-29-112-29-165 0-61 13-113 39-156 21-35 48-62 82-82s71-31 111-31c21 0 49 7 84 20s58 20 68 20c8 0 33-8 76-23 40-14 74-20 102-17 75 6 132 36 169 90-67 41-100 98-99 171 1 57 22 104 62 142 18 17 38 31 60 40-5 14-10 27-15 39zM565 19c0 15-3 30-8 45-7 19-19 36-35 52-13 14-30 25-49 33-6 2-15 4-27 6-1-3-1-7-1-12 0-15 3-30 9-44 6-15 16-29 29-42 8-8 19-15 32-21s25-9 36-10c0 8 1 14 1 14z" />
-    </svg>
-  );
-}
-
-function MenuClock() {
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 15_000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const date = now.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  const time = now
-    .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })
-    .replace(/\s/g, " ");
-
-  return (
-    <span className="hidden items-center gap-2 tabular-nums lg:inline-flex">
-      <span>{date}</span>
-      <span>{time}</span>
-    </span>
-  );
-}
+const ids = ["home", "about", "experience", "projects", "contact"];
 
 export default function Navbar() {
-  const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setActive] = useState("home");
+  const isMore = useIsMore();
+  const active = isMore ? "more" : scrolled;
+  const [open, setOpen] = useState(false);
   const [memojiOpen, setMemojiOpen] = useState(false);
-  const [chatOpen, setChatOpen] = useState(false);
-  const navScrollerRef = useRef<HTMLDivElement>(null);
-  const navButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
-    let animationFrame = 0;
-
-    const updateActiveSection = () => {
+    const update = () => {
       const anchor = window.scrollY + window.innerHeight * 0.35;
-      let currentSection = navLinks[0].id;
-
-      navLinks.forEach((link) => {
-        const section = document.getElementById(link.id);
-        if (!section) {
-          return;
-        }
-
-        const top = section.offsetTop;
-        const bottom = top + section.offsetHeight;
-
-        if (anchor >= top && anchor < bottom) {
-          currentSection = link.id;
-        }
+      let current = "home";
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && anchor >= el.offsetTop && anchor < el.offsetTop + el.offsetHeight) current = id;
       });
-
-      setActiveSection(currentSection);
+      setActive(current);
     };
-
-    const handleScroll = () => {
-      window.cancelAnimationFrame(animationFrame);
-      animationFrame = window.requestAnimationFrame(updateActiveSection);
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
     };
-
-    updateActiveSection();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      window.cancelAnimationFrame(animationFrame);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
   useEffect(() => {
-    const activeButton = navButtonRefs.current[activeSection];
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-    if (!activeButton || !navScrollerRef.current) {
-      return;
-    }
+  const go = (id: string) => {
+    setOpen(false);
+    // Wait for the overlay to release the scroll lock before scrolling.
+    window.setTimeout(() => (id === "more" ? goMore() : goSection(id)), open ? 50 : 0);
+  };
 
-    activeButton.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "center",
-    });
-  }, [activeSection]);
+  const iconBtn =
+    "grid h-9 w-9 place-items-center rounded-full text-ink-2 transition-colors duration-500 ease-fluid hover:bg-ink/[0.07] hover:text-ink";
 
   return (
     <>
       <MemojiScreen open={memojiOpen} onClose={() => setMemojiOpen(false)} />
-      <AIChatbotModal isOpen={chatOpen} onClose={() => setChatOpen(false)} />
 
-      <header className="fixed inset-x-0 top-0 z-50 h-8 bg-black/60 text-white backdrop-blur-2xl border-b border-white/10">
-        <div className="flex h-full items-center justify-between gap-3 px-2 text-[13px] sm:px-3">
-          {/* Left: Apple logo + brand + section menus */}
-          <div className="flex min-w-0 flex-1 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setMemojiOpen(true)}
-              aria-label="Open memoji"
-              className="grid h-6 w-7 place-items-center rounded transition-colors hover:bg-white/15 cursor-pointer"
-            >
-              <AppleLogo />
-            </button>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-5">
+        <nav
+          aria-label="Primary"
+          className="pointer-events-auto flex w-max max-w-full items-center gap-1 rounded-full bg-card/75 p-1.5 ring-1 ring-line backdrop-blur-2xl"
+        >
+          <button
+            type="button"
+            onClick={() => setMemojiOpen(true)}
+            aria-label="Open memoji"
+            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full bg-ink font-mono text-[11px] font-medium text-card transition-transform duration-500 ease-fluid hover:scale-105 active:scale-95"
+          >
+            DB
+          </button>
+          <button
+            type="button"
+            onClick={() => go("home")}
+            className="cursor-pointer px-3 text-[15px] font-medium text-ink"
+          >
+            Dhruval
+          </button>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("home")}
-              className="rounded px-2 py-0.5 font-semibold transition-colors hover:bg-white/15 cursor-pointer"
-            >
-              Dhruval
-            </button>
-
-            <div
-              ref={navScrollerRef}
-              className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              <ul className="flex items-center gap-1">
-                {navLinks.slice(1).map((link) => {
-                  const isActive = activeSection === link.id;
-                  const isHighlight = link.isHighlight;
-                  return (
-                    <li key={link.id}>
-                      <button
-                        ref={(node) => {
-                          navButtonRefs.current[link.id] = node;
-                        }}
-                        type="button"
-                        onClick={() => scrollToSection(link.id)}
-                        className={`flex items-center gap-1 whitespace-nowrap rounded px-2 py-0.5 transition-colors cursor-pointer ${
-                          isActive
-                            ? "bg-white/25 font-medium text-white"
-                            : isHighlight
-                            ? "text-amber-300 font-semibold hover:bg-amber-500/20"
-                            : "text-white/85 hover:bg-white/15 hover:text-white"
-                        }`}
-                      >
-                        {isHighlight && <Sparkles className="h-3 w-3 text-amber-400" />}
-                        {link.name}
-                      </button>
-                    </li>
+          <ul className="hidden items-center md:flex">
+            {navLinks.map((link) => (
+              <li key={link.id}>
+                {(() => {
+                  const cls = `block cursor-pointer rounded-full px-3.5 py-1.5 text-[14px] transition-[background-color,color] duration-500 ease-fluid ${
+                    active === link.id ? "bg-ink text-card" : "text-ink-2 hover:bg-ink/[0.07] hover:text-ink"
+                  }`;
+                  return link.href ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                      {link.name}
+                    </a>
+                  ) : (
+                    <button type="button" onClick={() => go(link.id)} className={cls}>
+                      {link.name}
+                    </button>
                   );
-                })}
-              </ul>
-            </div>
-          </div>
+                })()}
+              </li>
+            ))}
+          </ul>
 
-          {/* Right: status icons + AI Chat trigger + clock */}
-          <div className="flex flex-none items-center gap-1 text-white/90">
-            <button
-              type="button"
-              onClick={() => setChatOpen(true)}
-              aria-label="Open AI Assistant"
-              className="flex items-center gap-1 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-2 py-0.5 text-xs font-semibold text-amber-300 transition cursor-pointer"
-            >
-              <Bot className="h-3.5 w-3.5 text-amber-400" />
-              <span className="hidden sm:inline">AI Chat</span>
-            </button>
+          <span className="mx-1 hidden h-4 w-px bg-line md:block" />
 
-            <a
-              href="/assets/Dhruval_Bhinsara_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open resume PDF"
-              className="hidden h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15 sm:flex"
-            >
-              <FileText className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="mailto:dhruvalbhinsara460@gmail.com"
-              aria-label="Email Dhruval"
-              className="hidden h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15 sm:flex"
-            >
-              <Mail className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="https://github.com/DhruvalBhinsara1"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15"
-            >
-              <Github className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/dhruvalbhinsara"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex h-6 w-6 items-center justify-center rounded transition-colors hover:bg-white/15"
-            >
-              <Linkedin className="h-3.5 w-3.5" />
-            </a>
-            <div className="mx-1 hidden h-3.5 w-px bg-white/20 lg:block" />
-            <MenuClock />
-          </div>
-        </div>
+          <a
+            href="https://github.com/DhruvalBhinsara1"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className={`${iconBtn} hidden md:grid`}
+          >
+            <Github className="h-4 w-4" strokeWidth={1.25} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/dhruvalbhinsara"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className={`${iconBtn} hidden md:grid`}
+          >
+            <Linkedin className="h-4 w-4" strokeWidth={1.25} />
+          </a>
+
+          {/* Hamburger morphs into an X */}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="relative ml-1 h-9 w-9 cursor-pointer rounded-full bg-ink/[0.07] md:hidden"
+          >
+            <span
+              className={`absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 bg-ink transition-transform duration-700 ease-fluid ${
+                open ? "translate-y-0 rotate-45" : "-translate-y-[3px]"
+              }`}
+            />
+            <span
+              className={`absolute left-1/2 top-1/2 h-px w-4 -translate-x-1/2 bg-ink transition-transform duration-700 ease-fluid ${
+                open ? "translate-y-0 -rotate-45" : "translate-y-[3px]"
+              }`}
+            />
+          </button>
+        </nav>
       </header>
+
+      {/* Full-screen menu */}
+      <div
+        aria-hidden={!open}
+        className={`fixed inset-0 z-30 flex flex-col justify-center bg-paper/85 px-8 backdrop-blur-3xl transition-opacity duration-700 ease-fluid md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <ul className="flex flex-col gap-1">
+          {[{ name: "Home", id: "home", href: undefined as string | undefined }, ...navLinks].map((link, i) => {
+            const cls = `block cursor-pointer font-display text-[56px] leading-[1.05] tracking-tight transition-[transform,opacity] duration-700 ease-fluid ${
+              open ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
+            } ${active === link.id ? "text-accent" : "text-ink"}`;
+            const style = { transitionDelay: open ? `${100 + i * 50}ms` : "0ms" };
+            return (
+              <li key={link.id} className="overflow-hidden">
+                {link.href ? (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} style={style} className={cls}>
+                    {link.name}
+                  </a>
+                ) : (
+                  <button type="button" tabIndex={open ? 0 : -1} onClick={() => go(link.id)} style={style} className={cls}>
+                    {link.name}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <div
+          style={{ transitionDelay: open ? "450ms" : "0ms" }}
+          className={`mt-10 flex items-center gap-2 transition-[transform,opacity] duration-700 ease-fluid ${
+            open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          }`}
+        >
+          <a href="https://github.com/DhruvalBhinsara1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconBtn}>
+            <Github className="h-5 w-5" strokeWidth={1.25} />
+          </a>
+          <a href="https://www.linkedin.com/in/dhruvalbhinsara" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconBtn}>
+            <Linkedin className="h-5 w-5" strokeWidth={1.25} />
+          </a>
+        </div>
+      </div>
     </>
   );
 }

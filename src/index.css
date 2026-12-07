@@ -1,11 +1,33 @@
 @import "tailwindcss";
 
+/* Editorial Luxury: warm paper, espresso ink, one sienna accent. */
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f3eee5;
+  --color-paper-2: #ebe4d6;
+  --color-card: #fbf8f2;
+  --color-ink: #1b1713;
+  --color-ink-2: #3d362e;
+  --color-mute: #6b6256;
+  --color-line: rgb(27 23 19 / 0.1);
+  --color-accent: #b4512a;
+  --color-accent-hover: #9a4120;
+  --color-night: #16120e;
+  --color-night-2: #1f1a15;
+  --color-night-line: rgb(243 238 229 / 0.1);
+  --color-night-mute: #a79d8f;
+
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 :root {
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color: rgba(0, 0, 0, 0.87);
-  background-color: #ffffff;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,25 +38,48 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0 !important;
   padding: 0 !important;
   width: 100%;
   overflow-x: hidden;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
 #root {
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-body {
-  margin: 0 !important;
-  min-width: 320px;
-  min-height: 100vh;
+::selection {
+  background: var(--color-accent);
+  color: var(--color-card);
 }
 
-/* Skeleton loading shimmer */
+/* Film grain on a fixed, non-interactive layer so it never repaints with scroll. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Press feedback shared by small controls. */
+.apple-press {
+  transition: transform 0.5s var(--ease-fluid), background-color 0.5s var(--ease-fluid),
+    border-color 0.5s var(--ease-fluid), color 0.5s var(--ease-fluid);
+}
+
+.apple-press:active {
+  transform: scale(0.97);
+}
+
+/* Skeleton loading, tuned to the paper palette. */
 @keyframes skeleton-shimmer {
   0% { background-position: 150% 0; }
   100% { background-position: -150% 0; }
@@ -43,14 +88,14 @@ body {
 .skeleton {
   position: relative;
   overflow: hidden;
-  background-color: rgba(15, 23, 42, 0.07);
+  background-color: rgb(27 23 19 / 0.06);
   background-image: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.45) 20%,
-    rgba(255, 255, 255, 0.75) 50%,
-    rgba(255, 255, 255, 0.45) 80%,
-    rgba(255, 255, 255, 0) 100%
+    rgb(251 248 242 / 0) 0%,
+    rgb(251 248 242 / 0.5) 20%,
+    rgb(251 248 242 / 0.8) 50%,
+    rgb(251 248 242 / 0.5) 80%,
+    rgb(251 248 242 / 0) 100%
   );
   background-size: 220% 100%;
   background-repeat: no-repeat;
@@ -63,34 +108,5 @@ body {
   .skeleton {
     animation: none;
     background-image: none;
-  }
-}
-
-/* Apple Intelligence-style gradient glow (skiper86-inspired).
-   Animated with hue-rotate on a static conic gradient — no transform,
-   no @property and no clipping, so it renders identically across browsers
-   (Safari included). The element never moves, so corners can't spill out. */
-@keyframes apple-ai-hue {
-  from { filter: hue-rotate(0deg); }
-  to { filter: hue-rotate(360deg); }
-}
-
-.apple-ai-gradient {
-  background: conic-gradient(
-    from 0deg,
-    #ff6b6b,
-    #f7b733,
-    #4ecdc4,
-    #5b8def,
-    #b16cea,
-    #ff6b6b
-  );
-  animation: apple-ai-hue 6s linear infinite;
-  will-change: filter;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .apple-ai-gradient {
-    animation: none;
   }
 }
