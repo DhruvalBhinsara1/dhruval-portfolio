@@ -59,8 +59,7 @@ const HeroSection: React.FC = () => {
               transition={{ duration: 0.9, delay: 0.3, ease }}
               className="mt-10 max-w-xl text-[17px] leading-[1.6] text-ink-2 md:text-[19px]"
             >
-              I'm Dhruval Bhinsara, a CS undergrad. I write SwiftUI for a production app at Core Defenses, and I built
-              CivicOS, a complaint system for city governments.
+              CS undergrad and contract iOS developer at Core Defenses.
             </motion.p>
 
             <motion.div

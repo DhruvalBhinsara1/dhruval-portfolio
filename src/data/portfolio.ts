@@ -85,7 +85,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "CivicOS",
     category: "Civic tech",
     description:
-      "A complaint system for city governments. A resident reports a problem with a photo, Gemini classifies it and routes it to the right department, PostGIS finds the ward, and a hashed Aadhaar check blocks duplicate accounts without storing the number.",
+      "An AI platform for routing civic complaints, built for municipal operations. A resident reports a problem with a photo, Gemini classifies it and routes it to the right department, PostGIS finds the ward, and a hashed Aadhaar check blocks duplicate accounts without storing the number.",
     tags: ["FastAPI", "Next.js 15", "PostGIS", "Gemini 2.5", "React Native", "DPDP 2023"],
     url: "https://github.com/DhruvalBhinsara1/CivicOS",
     priority: "featured",

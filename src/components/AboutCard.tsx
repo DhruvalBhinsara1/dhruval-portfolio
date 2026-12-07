@@ -25,8 +25,8 @@ const AboutCard: React.FC = () => {
             </p>
             <p>
               Machine learning came next: PyTorch networks on real tabular data, compared against plain baselines. Then
-              LLM work with the OpenAI API, embeddings and retrieval (RAG). From there I moved to whole products: an AI/ML internship at ShivAIverse, SwiftUI work for Core
-              Defenses, and CivicOS, which I built on my own.
+              LLM work with the OpenAI API, embeddings and retrieval (RAG). From there I moved to whole products: an AI/ML internship at ShivAIverse and SwiftUI work for
+              Core Defenses.
             </p>
             <p className="text-mute">Away from the keyboard: Formula 1, filmmaking, reading, indie rock.</p>
           </Reveal>
