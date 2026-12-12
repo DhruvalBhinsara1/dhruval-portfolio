@@ -26,34 +26,36 @@ const Footer: React.FC = () => {
   return (
     <footer className="overflow-hidden border-t border-line px-5 pb-10 pt-16 md:px-12 md:pt-20">
       <div className="mx-auto max-w-6xl">
-        <div className="relative inline-block">
-          {/* Memoji peeking & popping from behind the name */}
-          <motion.button
-            type="button"
-            onClick={() => setMemojiIdx((i) => nextMemoji(i))}
-            aria-label="Shuffle memoji"
-            initial={{ opacity: 0, y: 48, scale: 0.72, rotate: -10 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1, rotate: -6 }}
-            whileHover={{ y: -8, scale: 1.06, rotate: -2 }}
-            whileTap={{ scale: 0.94 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ type: "spring", stiffness: 260, damping: 18 }}
-            className="pointer-events-auto absolute -right-10 -top-6 z-0 h-28 w-28 cursor-pointer select-none sm:-right-14 sm:-top-8 sm:h-36 sm:w-36 md:-right-20 md:-top-10 md:h-48 md:w-48 lg:h-56 lg:w-56"
-          >
-            <img
-              src={memojiImages[memojiIdx]}
-              alt="Dhruval Bhinsara memoji"
-              className="h-full w-full object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.12)]"
-              loading="lazy"
-            />
-          </motion.button>
-
-          <p className="relative z-10 font-display text-[clamp(3.5rem,13vw,11rem)] leading-[0.9] tracking-[-0.03em] text-ink">
-            Dhruval
-            <br />
-            <em className="text-accent">Bhinsara</em>
-          </p>
-        </div>
+        <p className="font-display text-[clamp(3.5rem,13vw,11rem)] leading-[0.9] tracking-[-0.03em] text-ink">
+          <span className="relative inline-block">
+            Dhruva
+            <span className="relative inline-block">
+              <span className="relative z-10">l</span>
+              {/* Memoji peeking out from behind the 'l' */}
+              <motion.button
+                type="button"
+                onClick={() => setMemojiIdx((i) => nextMemoji(i))}
+                aria-label="Shuffle memoji"
+                initial={{ opacity: 0, x: -24, scale: 0.78, rotate: -10 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1, rotate: 4 }}
+                whileHover={{ x: 6, y: -4, scale: 1.05, rotate: 8 }}
+                whileTap={{ scale: 0.94 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ type: "spring", stiffness: 260, damping: 18 }}
+                className="pointer-events-auto absolute left-[0.02em] top-[-0.08em] z-0 h-[1.05em] w-[1.05em] cursor-pointer select-none"
+              >
+                <img
+                  src={memojiImages[memojiIdx]}
+                  alt="Dhruval Bhinsara memoji"
+                  className="h-full w-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.12)]"
+                  loading="lazy"
+                />
+              </motion.button>
+            </span>
+          </span>
+          <br />
+          <em className="relative z-10 text-accent">Bhinsara</em>
+        </p>
 
         <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <span />
