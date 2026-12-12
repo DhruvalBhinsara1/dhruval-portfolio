@@ -84,7 +84,7 @@ const ContactForm: React.FC = () => {
                 <div className="space-y-2">
                   <a
                     href="mailto:dhruvalbhinsara460@gmail.com"
-                    className="group flex items-center justify-between gap-4 border-b border-night-line py-4 text-[15px] text-card transition-colors duration-500 ease-fluid hover:text-[#e08a62]"
+                    className="group flex items-center justify-between gap-4 border-b border-night-line py-4 text-[15px] text-card transition-colors duration-500 ease-fluid hover:text-[#2997ff]"
                   >
                     <span className="truncate">dhruvalbhinsara460@gmail.com</span>
                     <ArrowUpRight
@@ -96,7 +96,7 @@ const ContactForm: React.FC = () => {
                     href="https://www.linkedin.com/in/dhruvalbhinsara"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 border-b border-night-line py-4 text-[15px] text-card transition-colors duration-500 ease-fluid hover:text-[#e08a62]"
+                    className="group flex items-center justify-between gap-4 border-b border-night-line py-4 text-[15px] text-card transition-colors duration-500 ease-fluid hover:text-[#2997ff]"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight
