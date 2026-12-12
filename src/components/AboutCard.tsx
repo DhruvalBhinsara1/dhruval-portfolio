@@ -3,7 +3,7 @@ import { Reveal } from "./ui";
 
 const AboutCard: React.FC = () => {
   return (
-    <section id="about" className="border-t border-line px-5 py-16 md:px-12 md:py-24">
+    <section id="about" className="border-t border-line px-5 py-12 md:px-12 md:py-16">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
         <Reveal className="md:sticky md:top-32 md:self-start">
           <div className="mx-auto max-w-sm md:mx-0 md:-rotate-2">

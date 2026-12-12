@@ -1,16 +1,13 @@
 import { useEffect, useState } from "react";
 import { Github, Linkedin } from "lucide-react";
 import MemojiScreen from "./MemojiScreen";
-import { goMore, goSection, useIsMore } from "./ui";
+import { goSection, navigate, useRoute } from "@/lib/router";
 
-const resumeHref = "/assets/Dhruval_Bhinsara_Resume.pdf";
-
-const navLinks: { name: string; id: string; href?: string }[] = [
+const navLinks: { name: string; id: string }[] = [
   { name: "About", id: "about" },
   { name: "Experience", id: "experience" },
   { name: "Projects", id: "projects" },
-  { name: "Resume", id: "resume", href: resumeHref },
-  { name: "More", id: "more" },
+  { name: "Resume", id: "resume" },
   { name: "Contact", id: "contact" },
 ];
 
@@ -18,12 +15,13 @@ const ids = ["home", "about", "experience", "projects", "contact"];
 
 export default function Navbar() {
   const [scrolled, setActive] = useState("home");
-  const isMore = useIsMore();
-  const active = isMore ? "more" : scrolled;
+  const route = useRoute();
+  const active = route === "/resume" ? "resume" : route === "/projects" ? "projects" : scrolled;
   const [open, setOpen] = useState(false);
   const [memojiOpen, setMemojiOpen] = useState(false);
 
   useEffect(() => {
+    if (route !== "/") return;
     const update = () => {
       const anchor = window.scrollY + window.innerHeight * 0.35;
       let current = "home";
@@ -46,7 +44,7 @@ export default function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [route]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -60,8 +58,14 @@ export default function Navbar() {
 
   const go = (id: string) => {
     setOpen(false);
-    // Wait for the overlay to release the scroll lock before scrolling.
-    window.setTimeout(() => (id === "more" ? goMore() : goSection(id)), open ? 50 : 0);
+    // Wait for the overlay to release the scroll lock before navigating/scrolling.
+    window.setTimeout(() => {
+      if (id === "resume") {
+        navigate("/resume");
+      } else {
+        goSection(id);
+      }
+    }, open ? 50 : 0);
   };
 
   const iconBtn =
@@ -95,20 +99,15 @@ export default function Navbar() {
           <ul className="hidden items-center md:flex">
             {navLinks.map((link) => (
               <li key={link.id}>
-                {(() => {
-                  const cls = `block cursor-pointer rounded-full px-3.5 py-1.5 text-[14px] transition-[background-color,color] duration-500 ease-fluid ${
+                <button
+                  type="button"
+                  onClick={() => go(link.id)}
+                  className={`block cursor-pointer rounded-full px-3.5 py-1.5 text-[14px] transition-[background-color,color] duration-500 ease-fluid ${
                     active === link.id ? "bg-ink text-card" : "text-ink-2 hover:bg-ink/[0.07] hover:text-ink"
-                  }`;
-                  return link.href ? (
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
-                      {link.name}
-                    </a>
-                  ) : (
-                    <button type="button" onClick={() => go(link.id)} className={cls}>
-                      {link.name}
-                    </button>
-                  );
-                })()}
+                  }`}
+                >
+                  {link.name}
+                </button>
               </li>
             ))}
           </ul>
@@ -164,22 +163,16 @@ export default function Navbar() {
         }`}
       >
         <ul className="flex flex-col gap-1">
-          {[{ name: "Home", id: "home", href: undefined as string | undefined }, ...navLinks].map((link, i) => {
+          {[{ name: "Home", id: "home" }, ...navLinks].map((link, i) => {
             const cls = `block cursor-pointer font-display text-[56px] leading-[1.05] tracking-tight transition-[transform,opacity] duration-700 ease-fluid ${
               open ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
             } ${active === link.id ? "text-accent" : "text-ink"}`;
             const style = { transitionDelay: open ? `${100 + i * 50}ms` : "0ms" };
             return (
               <li key={link.id} className="overflow-hidden">
-                {link.href ? (
-                  <a href={link.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} style={style} className={cls}>
-                    {link.name}
-                  </a>
-                ) : (
-                  <button type="button" tabIndex={open ? 0 : -1} onClick={() => go(link.id)} style={style} className={cls}>
-                    {link.name}
-                  </button>
-                )}
+                <button type="button" tabIndex={open ? 0 : -1} onClick={() => go(link.id)} style={style} className={cls}>
+                  {link.name}
+                </button>
               </li>
             );
           })}

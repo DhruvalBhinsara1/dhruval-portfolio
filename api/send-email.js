@@ -91,12 +91,19 @@ export default async function handler(req, res) {
     message: escapeHtml(form.message).replace(/\n/g, '<br>'),
   };
 
+  const gmailUser = process.env.GMAIL_USER || process.env.SMTP_EMAIL;
+  const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASSWORD;
+
+  if (!gmailUser || !gmailPass) {
+    return res.status(503).json({ error: 'Email service is not configured yet.' });
+  }
+
   try {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
+        user: gmailUser,
+        pass: gmailPass,
       },
     });
 

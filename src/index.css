@@ -43,7 +43,7 @@ body {
   margin: 0 !important;
   padding: 0 !important;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--color-paper);
   color: var(--color-ink);
 }
@@ -56,6 +56,17 @@ body {
 ::selection {
   background: var(--color-accent);
   color: #ffffff;
+}
+
+/* Keep dark contact inputs dark when browser autofill applies */
+#contact input:-webkit-autofill,
+#contact input:-webkit-autofill:hover,
+#contact input:-webkit-autofill:focus,
+#contact textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #1d1d1f inset;
+  -webkit-text-fill-color: #fafafc;
+  caret-color: #2997ff;
+  transition: background-color 9999s ease-out 0s;
 }
 
 /* Press feedback shared by small controls. */

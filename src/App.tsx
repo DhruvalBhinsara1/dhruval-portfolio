@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import Navbar from './components/Navbar';
-import { useIsMore } from './components/ui';
+import { useRoute } from './lib/router';
 import HeroSection from './components/HeroSection';
 import { Suspense, lazy } from 'react';
 import {
@@ -14,26 +14,33 @@ import {
 const ProjectsGrid = lazy(() => import('./components/ProjectsGrid'));
 const AboutCard = lazy(() => import('./components/AboutCard'));
 const ExperienceSection = lazy(() => import('./components/ExperienceSection'));
-const MorePage = lazy(() => import('./components/MorePage'));
+const ProjectsPage = lazy(() => import('./components/ProjectsPage'));
+const ResumePage = lazy(() => import('./components/ResumePage'));
 const ContactForm = lazy(() => import('./components/ContactForm'));
 const Footer = lazy(() => import('./components/Footer'));
 const BackToTopButton = lazy(() => import('./components/BackToTopButton'));
 
 function App() {
-  const isMore = useIsMore();
+  const route = useRoute();
 
-  // Scroll to top on load and when switching between the home and More pages
+  // Scroll to top on initial load and when switching top-level routes
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [isMore]);
+    if (route !== '/') {
+      window.scrollTo(0, 0);
+    }
+  }, [route]);
 
   return (
     <div className="relative min-h-[100dvh] bg-paper text-ink">
       <Navbar />
       <main className="relative z-10">
-        {isMore ? (
+        {route === '/projects' ? (
           <Suspense fallback={null}>
-            <MorePage />
+            <ProjectsPage />
+          </Suspense>
+        ) : route === '/resume' ? (
+          <Suspense fallback={null}>
+            <ResumePage />
           </Suspense>
         ) : (
           <>

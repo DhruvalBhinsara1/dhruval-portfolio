@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -136,48 +135,4 @@ export function Pill({
       {inner}
     </button>
   );
-}
-
-export function scrollToSection(id: string) {
-  let attempts = 0;
-  const scroll = () => {
-    const el = document.getElementById(id);
-    if (el) {
-      const top = Math.max(el.getBoundingClientRect().top + window.scrollY - 24, 0);
-      window.scrollTo({ top, behavior: "smooth" });
-      return;
-    }
-    if (attempts < 20) {
-      attempts += 1;
-      window.setTimeout(scroll, 50);
-    }
-  };
-  scroll();
-}
-
-// ponytail: hash route (#/more) instead of a router dependency; needs no server rewrites.
-const isMoreRoute = () => window.location.hash === "#/more";
-
-export function useIsMore() {
-  const [more, setMore] = useState(isMoreRoute);
-  useEffect(() => {
-    const sync = () => setMore(isMoreRoute());
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
-  return more;
-}
-
-export function goMore() {
-  window.location.hash = "#/more";
-}
-
-/** Scroll to a home section, leaving the More page first if needed. */
-export function goSection(id: string) {
-  if (isMoreRoute()) {
-    window.location.hash = "";
-    window.setTimeout(() => scrollToSection(id), 150);
-  } else {
-    scrollToSection(id);
-  }
 }

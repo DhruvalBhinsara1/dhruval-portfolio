@@ -1,44 +1,49 @@
 import React from "react";
 import { Bezel, Reveal } from "./ui";
+import HorizontalDeck from "./HorizontalDeck";
 import { certifications, educationItems, experienceItems } from "@/data/portfolio";
 
 const ExperienceSection: React.FC = () => {
   return (
-    <section id="experience" className="border-t border-line px-5 py-16 md:px-12 md:py-24">
-      <div className="mx-auto max-w-6xl">
-        <Reveal className="max-w-3xl">
-          <h2 className="font-display text-[56px] leading-[0.98] tracking-tight md:text-[96px]">Experience</h2>
-        </Reveal>
+    <HorizontalDeck
+      id="experience"
+      title={
+        <h2 className="font-display text-[48px] leading-[0.98] tracking-tight md:text-[72px]">
+          Experience
+        </h2>
+      }
+    >
+      {experienceItems.map((item, idx) => (
+        <article
+          key={`${item.company}-${item.role}`}
+          className={`flex w-[82vw] flex-none snap-start flex-col justify-between sm:w-[380px] md:w-[440px] ${
+            idx < experienceItems.length - 1 ? "border-r border-line pr-8 md:pr-10" : "pr-4"
+          }`}
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
+              {item.period}
+            </p>
+            <h3 className="mt-3 font-display text-[30px] leading-[1.05] tracking-tight md:text-[38px]">
+              {item.company}
+            </h3>
+            <p className="mt-2 text-[15px] font-medium text-ink">{item.role}</p>
+            <p className="mt-0.5 text-[13px] text-mute">
+              {item.location} · {item.employment}
+            </p>
+          </div>
 
-        <div className="mt-10 border-t border-line md:mt-14">
-          {experienceItems.map((item) => (
-            <Reveal key={`${item.company}-${item.role}`}>
-              <article className="grid gap-6 border-b border-line py-8 md:grid-cols-[11rem_1fr_1.1fr] md:gap-10 md:py-10">
-                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-mute">{item.period}</p>
-                <div>
-                  <h3 className="font-display text-[34px] leading-[1.05] tracking-tight md:text-[44px]">
-                    {item.company}
-                  </h3>
-                  <p className="mt-3 text-[16px] font-medium text-ink">{item.role}</p>
-                  <p className="mt-1 text-[14px] text-mute">
-                    {item.location} · {item.employment}
-                  </p>
-                </div>
-                <ul className="space-y-3 text-[15px] leading-[1.6] text-ink-2">
-                  {item.points.map((point) => (
-                    <li key={point} className="flex gap-3">
-                      <span className="mt-[0.7em] h-px w-4 flex-none bg-accent" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-      </div>
-    </section>
+          <ul className="mt-6 space-y-2.5 text-[14px] leading-[1.6] text-ink-2">
+            {item.points.map((point) => (
+              <li key={point} className="flex gap-2.5">
+                <span className="mt-[0.68em] h-px w-3.5 flex-none bg-accent" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </HorizontalDeck>
   );
 };
 

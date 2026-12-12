@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { memojiImages, nextMemoji } from "../data/memoji";
-import { goMore, goSection } from "./ui";
+import { goSection, navigate } from "@/lib/router";
 
 const footerLinks = [
   { label: "About", target: "about" },
@@ -68,8 +68,13 @@ const Footer: React.FC = () => {
               </li>
             ))}
             <li>
-              <button type="button" onClick={goMore} className={linkClass}>
-                More
+              <button type="button" onClick={() => navigate("/projects")} className={linkClass}>
+                All projects
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={() => navigate("/resume")} className={linkClass}>
+                Resume
               </button>
             </li>
           </ul>

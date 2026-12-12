@@ -14,6 +14,7 @@ import type { ConversationTurn } from "@/lib/aiClient";
 import { ragEngine } from "@/lib/ragEngine";
 import type { RAGAction } from "@/lib/ragEngine";
 import { renderSimpleMarkdown } from "@/lib/simpleMarkdown";
+import { goSection, navigate } from "@/lib/router";
 import { Bezel } from "./ui";
 
 interface EmbeddedMessage {
@@ -138,13 +139,14 @@ export default function AISearch() {
       return;
     }
 
+    if (action.url === "#resume") {
+      navigate("/resume");
+      return;
+    }
+
     if (action.url.startsWith("#")) {
       const sectionId = action.url.replace("#", "");
-      const el = document.getElementById(sectionId);
-      if (el) {
-        const top = Math.max(el.getBoundingClientRect().top + window.scrollY - 64, 0);
-        window.scrollTo({ top, behavior: "smooth" });
-      }
+      goSection(sectionId);
     }
   };
 

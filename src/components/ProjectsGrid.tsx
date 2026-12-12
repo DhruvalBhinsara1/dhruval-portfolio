@@ -1,6 +1,8 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import { Pill, Reveal, goMore } from "./ui";
+import { Pill, Reveal } from "./ui";
+import HorizontalDeck from "./HorizontalDeck";
+import { navigate } from "@/lib/router";
 import { portfolioProjects } from "@/data/portfolio";
 import type { PortfolioProject } from "@/data/portfolio";
 
@@ -53,27 +55,97 @@ function ProjectRow({ project, index }: { project: PortfolioProject; index: numb
   );
 }
 
-const ProjectsGrid: React.FC = () => {
-  return (
-    <section id="projects" className="border-t border-line px-5 py-16 md:px-12 md:py-24">
-      <div className="mx-auto max-w-6xl">
-        <Reveal className="max-w-3xl">
-          <h2 className="font-display text-[56px] leading-[0.98] tracking-tight md:text-[96px]">Projects</h2>
-        </Reveal>
+function ProjectSlide({
+  project,
+  index,
+  isLast,
+}: {
+  project: PortfolioProject;
+  index: number;
+  isLast: boolean;
+}) {
+  const num = String(index + 1).padStart(2, "0");
 
-        <div className="mt-10 border-t border-line md:mt-14">
-          {homeProjects.map((project, index) => (
-            <ProjectRow key={project.title} project={project} index={index} />
-          ))}
+  return (
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${project.title} on GitHub`}
+      className={`group flex w-[82vw] flex-none snap-start flex-col justify-between sm:w-[380px] md:w-[430px] ${
+        !isLast ? "border-r border-line pr-8 md:pr-10" : "pr-4"
+      }`}
+    >
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
+            {num} · {project.category}
+          </p>
+          <ArrowUpRight
+            className="h-4 w-4 text-mute transition-transform duration-300 ease-fluid group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+            strokeWidth={1.75}
+          />
         </div>
 
-        <Reveal className="mt-12">
-          <Pill onClick={goMore} variant="ghost">
-            More work
-          </Pill>
-        </Reveal>
+        <h3 className="mt-4 font-display text-[28px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink transition-colors duration-300 group-hover:text-accent md:text-[34px]">
+          {project.title}
+        </h3>
+
+        <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 md:text-[15px]">
+          {project.description}
+        </p>
       </div>
-    </section>
+
+      <p className="mt-6 text-[13px] text-mute">
+        {project.tags.join(" · ")}
+      </p>
+    </a>
+  );
+}
+
+const ProjectsGrid: React.FC<{ showAllLink?: boolean; hideHeading?: boolean }> = ({
+  showAllLink = true,
+  hideHeading = false,
+}) => {
+  if (hideHeading) {
+    return (
+      <section id="projects" className="border-t border-line px-5 py-12 md:px-12 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="border-t border-line">
+            {homeProjects.map((project, index) => (
+              <ProjectRow key={project.title} project={project} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <HorizontalDeck
+      id="projects"
+      title={
+        <h2 className="font-display text-[48px] leading-[0.98] tracking-tight md:text-[72px]">
+          Projects
+        </h2>
+      }
+      footerAction={
+        showAllLink ? (
+          <Pill onClick={() => navigate("/projects")} variant="ghost">
+            View all projects
+          </Pill>
+        ) : undefined
+      }
+    >
+      {homeProjects.map((project, index) => (
+        <ProjectSlide
+          key={project.title}
+          project={project}
+          index={index}
+          isLast={index === homeProjects.length - 1}
+        />
+      ))}
+    </HorizontalDeck>
   );
 };
 

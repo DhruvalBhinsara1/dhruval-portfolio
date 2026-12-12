@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Pill, ease, scrollToSection } from "./ui";
+import { Pill, ease } from "./ui";
+import { scrollToSection } from "@/lib/router";
 import { memojiImages, nextMemoji } from "../data/memoji";
 
 function MemojiAvatar() {
