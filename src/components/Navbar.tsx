@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-import { Github, Linkedin } from "lucide-react";
 import MemojiScreen from "./MemojiScreen";
 import { goSection, navigate, useRoute } from "@/lib/router";
 
 const navLinks: { name: string; id: string }[] = [
-  { name: "About", id: "about" },
-  { name: "Experience", id: "experience" },
   { name: "Projects", id: "projects" },
   { name: "Resume", id: "resume" },
   { name: "Contact", id: "contact" },
@@ -68,9 +65,6 @@ export default function Navbar() {
     }, open ? 50 : 0);
   };
 
-  const iconBtn =
-    "grid h-9 w-9 place-items-center rounded-full text-ink-2 transition-colors duration-500 ease-fluid hover:bg-ink/[0.07] hover:text-ink";
-
   return (
     <>
       <MemojiScreen open={memojiOpen} onClose={() => setMemojiOpen(false)} />
@@ -112,27 +106,6 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <span className="mx-1 hidden h-4 w-px bg-line md:block" />
-
-          <a
-            href="https://github.com/DhruvalBhinsara1"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className={`${iconBtn} hidden md:grid`}
-          >
-            <Github className="h-4 w-4" strokeWidth={1.25} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/dhruvalbhinsara"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className={`${iconBtn} hidden md:grid`}
-          >
-            <Linkedin className="h-4 w-4" strokeWidth={1.25} />
-          </a>
-
           {/* Hamburger morphs into an X */}
           <button
             type="button"
@@ -163,7 +136,7 @@ export default function Navbar() {
         }`}
       >
         <ul className="flex flex-col gap-1">
-          {[{ name: "Home", id: "home" }, ...navLinks].map((link, i) => {
+          {navLinks.map((link, i) => {
             const cls = `block cursor-pointer font-display text-[56px] leading-[1.05] tracking-tight transition-[transform,opacity] duration-700 ease-fluid ${
               open ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
             } ${active === link.id ? "text-accent" : "text-ink"}`;
@@ -177,19 +150,6 @@ export default function Navbar() {
             );
           })}
         </ul>
-        <div
-          style={{ transitionDelay: open ? "450ms" : "0ms" }}
-          className={`mt-10 flex items-center gap-2 transition-[transform,opacity] duration-700 ease-fluid ${
-            open ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          <a href="https://github.com/DhruvalBhinsara1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconBtn}>
-            <Github className="h-5 w-5" strokeWidth={1.25} />
-          </a>
-          <a href="https://www.linkedin.com/in/dhruvalbhinsara" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={iconBtn}>
-            <Linkedin className="h-5 w-5" strokeWidth={1.25} />
-          </a>
-        </div>
       </div>
     </>
   );

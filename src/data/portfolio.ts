@@ -85,7 +85,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "FileKahan",
     category: "Student tool · Live",
     description:
-      "Shows where a stuck National Scholarship Portal application is: who has the file, how many days are left and what letter to send. It also explains officer remarks with AI, checks documents in the browser, and runs as an MCP server.",
+      "Finds a stuck scholarship application: who has it, days left, and the letter to send. Also an MCP server.",
     tags: ["Cloudflare Workers", "MCP", "Workers AI", "JavaScript"],
     url: "https://filekahan.ai-mcp-server.workers.dev/",
     priority: "featured",
@@ -95,7 +95,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "CivicOS",
     category: "Civic tech",
     description:
-      "An AI platform for routing civic complaints, built for municipal operations. A resident reports a problem with a photo, Gemini classifies it and routes it to the right department, PostGIS finds the ward, and a hashed Aadhaar check blocks duplicate accounts without storing the number.",
+      "Routes civic complaints: Gemini reads the photo, PostGIS finds the ward, hashed Aadhaar blocks duplicates.",
     tags: ["FastAPI", "Next.js 15", "PostGIS", "Gemini 2.5", "React Native", "DPDP 2023"],
     url: "https://github.com/DhruvalBhinsara1/CivicOS",
     priority: "featured",
@@ -105,7 +105,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Predicting Hotel Booking Cancellations",
     category: "Deep learning",
     description:
-      "A PyTorch classifier for resort-hotel cancellations, trained on 40,060 bookings with 65 engineered features and leakage-free evaluation. Test accuracy is 83.9% against a 72.2% baseline (72% precision, 68% recall).",
+      "Predicts hotel cancellations from 40,060 bookings. 83.9% test accuracy against a 72.2% baseline.",
     tags: ["PyTorch", "Scikit-learn", "Pandas", "Feature Engineering"],
     url: "https://github.com/DhruvalBhinsara1/predicting-hotel-booking-cancellations",
     priority: "featured",
@@ -115,7 +115,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Predicting EV Charging Loads",
     category: "Deep learning",
     description:
-      "A PyTorch regression network that predicts home EV charging load (kWh) from 6,833 Norwegian sessions plus traffic data. Test MSE is 110.41 against 131.42 for linear regression, about 16% lower.",
+      "Predicts home EV charging load from 6,833 sessions. About 16% less error than linear regression.",
     tags: ["PyTorch", "Neural Networks", "Pandas", "Scikit-learn"],
     url: "https://github.com/DhruvalBhinsara1/Predicting-Electric-Vehicle-Charging-Loads",
     priority: "featured",
@@ -125,7 +125,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "FasalVaidya",
     category: "AI product",
     description:
-      "Crop health diagnosis on a phone. MobileNetV2 on TensorFlow Lite with a Flask backend, covering 9 crops and 43 deficiency classes. Accuracy is 72.5% overall and 89.7% top-3, with inference under 500 ms.",
+      "Diagnoses crop health on a phone: 9 crops, 43 deficiencies, 89.7% top-3 accuracy, under 500 ms.",
     tags: ["TensorFlow Lite", "React Native", "Flask", "MobileNetV2"],
     url: "https://github.com/DhruvalBhinsara1/FasalVaidya",
     priority: "featured",
@@ -135,7 +135,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "NexaBrew",
     category: "Full-stack · Hackathon",
     description:
-      "A cafe point-of-sale built at a hackathon: live orders, a kitchen display and sales reporting.",
+      "A hackathon cafe POS: live orders, kitchen display, sales reports.",
     tags: ["React", "TypeScript", "Full Stack", "REST APIs"],
     url: "https://github.com/DhruvalBhinsara1/NexaBrew",
     priority: "featured",
@@ -145,7 +145,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Traveloop",
     category: "Mobile app",
     description:
-      "A trip planner for groups: multi-city itineraries, shared plans and split costs. A React Native app on an Express and Postgres backend.",
+      "A group trip planner with shared multi-city plans and split costs.",
     tags: ["React Native", "TypeScript", "Express", "Postgres"],
     url: "https://github.com/DhruvalBhinsara1/traveloop",
     priority: "featured",
@@ -155,7 +155,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "Machine Learning Journey",
     category: "Learning system",
     description:
-      "My ML study notes, written as code: preprocessing, regression, classification, clustering, PCA and pipelines.",
+      "ML study notes, written as code.",
     tags: ["Python", "Scikit-learn", "Jupyter", "ML"],
     url: "https://github.com/DhruvalBhinsara1/machine-learning-journey",
     priority: "foundation",

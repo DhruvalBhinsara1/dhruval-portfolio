@@ -21,15 +21,12 @@ const ExperienceSection: React.FC = () => {
           }`}
         >
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
-              {item.period}
-            </p>
-            <h3 className="mt-3 font-display text-[30px] leading-[1.05] tracking-tight md:text-[38px]">
+            <h3 className="font-display text-[30px] leading-[1.05] tracking-tight md:text-[38px]">
               {item.company}
             </h3>
             <p className="mt-2 text-[15px] font-medium text-ink">{item.role}</p>
             <p className="mt-0.5 text-[13px] text-mute">
-              {item.location} · {item.employment}
+              {item.period} · {item.location} · {item.employment}
             </p>
           </div>
 

@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
             </span>
           </span>
           <br />
-          <em className="relative z-10 text-accent">Bhinsara</em>
+          <span className="relative z-10 text-accent">Bhinsara</span>
         </p>
 
         <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1.4fr_1fr_1fr]">

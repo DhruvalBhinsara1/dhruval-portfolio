@@ -14,9 +14,7 @@ const homeProjects = portfolioProjects
 // Most projects link to their code; a live one links to the site itself.
 const isRepo = (url: string) => url.startsWith("https://github.com/");
 
-function ProjectRow({ project, index }: { project: PortfolioProject; index: number }) {
-  const num = String(index + 1).padStart(2, "0");
-
+function ProjectRow({ project }: { project: PortfolioProject }) {
   return (
     <Reveal>
       <a
@@ -24,15 +22,8 @@ function ProjectRow({ project, index }: { project: PortfolioProject; index: numb
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${project.title} ${isRepo(project.url) ? "on GitHub" : "live site"}`}
-        className="group grid gap-4 border-b border-line py-8 transition-colors duration-300 ease-fluid hover:bg-paper-2/70 md:grid-cols-[88px_1fr_1.15fr_auto] md:items-baseline md:gap-8 md:px-4 md:py-10"
+        className="group grid gap-4 border-b border-line py-8 transition-colors duration-300 ease-fluid hover:bg-paper-2/70 md:grid-cols-[1fr_1.15fr_auto] md:items-baseline md:gap-8 md:px-4 md:py-10"
       >
-        <div className="flex items-baseline gap-3 md:block">
-          <span className="font-mono text-[12px] tracking-[0.14em] text-mute">{num}</span>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute md:mt-1.5">
-            {project.category}
-          </p>
-        </div>
-
         <div>
           <h3 className="font-display text-[26px] font-semibold leading-[1.1] tracking-[-0.025em] text-ink transition-colors duration-300 group-hover:text-accent md:text-[32px]">
             {project.title}
@@ -58,41 +49,27 @@ function ProjectRow({ project, index }: { project: PortfolioProject; index: numb
   );
 }
 
-function ProjectSlide({
-  project,
-  index,
-  isLast,
-}: {
-  project: PortfolioProject;
-  index: number;
-  isLast: boolean;
-}) {
-  const num = String(index + 1).padStart(2, "0");
-
+function ProjectSlide({ project, isLast }: { project: PortfolioProject; isLast: boolean }) {
   return (
     <a
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${project.title} ${isRepo(project.url) ? "on GitHub" : "live site"}`}
-      className={`group flex w-[82vw] flex-none snap-start flex-col justify-between sm:w-[380px] md:w-[430px] ${
+      className={`group flex w-[82vw] flex-none snap-start flex-col justify-between sm:w-[340px] md:w-[360px] ${
         !isLast ? "border-r border-line pr-8 md:pr-10" : "pr-4"
       }`}
     >
       <div>
-        <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
-            {num} · {project.category}
-          </p>
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-[28px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink transition-colors duration-300 group-hover:text-accent md:text-[34px]">
+            {project.title}
+          </h3>
           <ArrowUpRight
-            className="h-4 w-4 text-mute transition-transform duration-300 ease-fluid group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+            className="mt-2 h-4 w-4 flex-none text-mute transition-transform duration-300 ease-fluid group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
             strokeWidth={1.75}
           />
         </div>
-
-        <h3 className="mt-4 font-display text-[28px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink transition-colors duration-300 group-hover:text-accent md:text-[34px]">
-          {project.title}
-        </h3>
 
         <p className="mt-3 text-[14px] leading-[1.6] text-ink-2 md:text-[15px]">
           {project.description}
@@ -115,8 +92,8 @@ const ProjectsGrid: React.FC<{ showAllLink?: boolean; hideHeading?: boolean }> =
       <section id="projects" className="border-t border-line px-5 py-12 md:px-12 md:py-16">
         <div className="mx-auto max-w-6xl">
           <div className="border-t border-line">
-            {homeProjects.map((project, index) => (
-              <ProjectRow key={project.title} project={project} index={index} />
+            {homeProjects.map((project) => (
+              <ProjectRow key={project.title} project={project} />
             ))}
           </div>
         </div>
@@ -144,7 +121,6 @@ const ProjectsGrid: React.FC<{ showAllLink?: boolean; hideHeading?: boolean }> =
         <ProjectSlide
           key={project.title}
           project={project}
-          index={index}
           isLast={index === homeProjects.length - 1}
         />
       ))}
