@@ -82,6 +82,16 @@ export const guidePrompts: GuidePrompt[] = [
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    title: "FileKahan",
+    category: "Student tool · Live",
+    description:
+      "Shows where a stuck National Scholarship Portal application is: who has the file, how many days are left and what letter to send. It also explains officer remarks with AI, checks documents in the browser, and runs as an MCP server.",
+    tags: ["Cloudflare Workers", "MCP", "Workers AI", "JavaScript"],
+    url: "https://filekahan.ai-mcp-server.workers.dev/",
+    priority: "featured",
+    domain: "ml",
+  },
+  {
     title: "CivicOS",
     category: "Civic tech",
     description:

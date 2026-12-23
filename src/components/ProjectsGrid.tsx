@@ -6,10 +6,13 @@ import { navigate } from "@/lib/router";
 import { portfolioProjects } from "@/data/portfolio";
 import type { PortfolioProject } from "@/data/portfolio";
 
-// Home shows four equal projects. CivicOS and the rest live on the More page.
+// Home shows five equal projects. CivicOS and the rest live on the More page.
 const homeProjects = portfolioProjects
   .filter((p) => p.priority === "featured" && p.title !== "CivicOS")
-  .slice(0, 4);
+  .slice(0, 5);
+
+// Most projects link to their code; a live one links to the site itself.
+const isRepo = (url: string) => url.startsWith("https://github.com/");
 
 function ProjectRow({ project, index }: { project: PortfolioProject; index: number }) {
   const num = String(index + 1).padStart(2, "0");
@@ -20,7 +23,7 @@ function ProjectRow({ project, index }: { project: PortfolioProject; index: numb
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${project.title} on GitHub`}
+        aria-label={`${project.title} ${isRepo(project.url) ? "on GitHub" : "live site"}`}
         className="group grid gap-4 border-b border-line py-8 transition-colors duration-300 ease-fluid hover:bg-paper-2/70 md:grid-cols-[88px_1fr_1.15fr_auto] md:items-baseline md:gap-8 md:px-4 md:py-10"
       >
         <div className="flex items-baseline gap-3 md:block">
@@ -44,7 +47,7 @@ function ProjectRow({ project, index }: { project: PortfolioProject; index: numb
         </p>
 
         <span className="inline-flex items-center gap-1 text-[14px] font-medium text-accent md:justify-end">
-          <span className="md:hidden">View repository</span>
+          <span className="md:hidden">{isRepo(project.url) ? "View repository" : "Visit site"}</span>
           <ArrowUpRight
             className="h-4 w-4 transition-transform duration-300 ease-fluid group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             strokeWidth={1.75}
@@ -71,7 +74,7 @@ function ProjectSlide({
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${project.title} on GitHub`}
+      aria-label={`${project.title} ${isRepo(project.url) ? "on GitHub" : "live site"}`}
       className={`group flex w-[82vw] flex-none snap-start flex-col justify-between sm:w-[380px] md:w-[430px] ${
         !isLast ? "border-r border-line pr-8 md:pr-10" : "pr-4"
       }`}

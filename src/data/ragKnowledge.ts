@@ -215,6 +215,23 @@ Dhruval's engineering journey started with data analytics — using SQL, Python,
     ]
   },
   {
+    id: "web-filekahan",
+    category: "mobile_projects",
+    title: "FileKahan — Scholarship Status Helper",
+    tags: ["filekahan", "scholarship", "nsp", "mcp", "cloudflare", "workers ai", "students"],
+    summary: "A free web app and MCP server that helps students whose National Scholarship Portal application is stuck.",
+    content: `### FileKahan
+- **Problem**: A scholarship status like "Pending at institute" does not say who has the file or how long is left.
+- **Features**: Who holds the application and days left, follow-up letter, AI explanation of officer remarks, document size and name checks in the browser.
+- **Stack**: JavaScript, Cloudflare Workers, Workers AI, Workers KV, Model Context Protocol.
+- **Live**: https://filekahan.ai-mcp-server.workers.dev/
+- **GitHub**: https://github.com/DhruvalBhinsara1/filekahan`,
+    links: [
+      { label: "Open FileKahan", url: "https://filekahan.ai-mcp-server.workers.dev/", external: true },
+      { label: "View FileKahan Repo", url: "https://github.com/DhruvalBhinsara1/filekahan", external: true }
+    ]
+  },
+  {
     id: "web-nexabrew",
     category: "mobile_projects",
     title: "NexaBrew — Real-Time Cafe POS",
