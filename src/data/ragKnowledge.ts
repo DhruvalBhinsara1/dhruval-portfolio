@@ -215,20 +215,21 @@ Dhruval's engineering journey started with data analytics — using SQL, Python,
     ]
   },
   {
-    id: "web-filekahan",
+    id: "web-vuelta",
     category: "mobile_projects",
-    title: "FileKahan — Scholarship Status Helper",
-    tags: ["filekahan", "scholarship", "nsp", "mcp", "cloudflare", "workers ai", "students"],
-    summary: "A free web app and MCP server that helps students whose National Scholarship Portal application is stuck.",
-    content: `### FileKahan
-- **Problem**: A scholarship status like "Pending at institute" does not say who has the file or how long is left.
-- **Features**: Who holds the application and days left, follow-up letter, AI explanation of officer remarks, document size and name checks in the browser.
-- **Stack**: JavaScript, Cloudflare Workers, Workers AI, Workers KV, Model Context Protocol.
-- **Live**: https://filekahan.ai-mcp-server.workers.dev/
-- **GitHub**: https://github.com/DhruvalBhinsara1/filekahan`,
+    title: "Vuelta — Failed Payment Refund Helper",
+    tags: ["vuelta", "upi", "failed payment", "refund", "rbi", "bank", "mcp", "chatgpt", "cloudflare", "durable objects", "websockets"],
+    summary: "A free web app and MCP server that works out what a bank owes in India when a payment fails, and helps get it back.",
+    content: `### Vuelta
+- **Problem**: When a payment fails but the money is debited, RBI rules give the bank a deadline, then ₹100 for every late day.
+- **Features**: Amount owed and days late, letter to the bank, 30-day and 90-day RBI deadlines, complaint for the RBI Ombudsman.
+- **AI control**: Tell ChatGPT, Claude or another MCP app what happened and the open website updates live.
+- **Stack**: JavaScript, Cloudflare Workers, Durable Objects (SQLite), WebSockets, Model Context Protocol.
+- **Live**: https://vuelta.ai-mcp-server.workers.dev/
+- **GitHub**: https://github.com/DhruvalBhinsara1/vuelta`,
     links: [
-      { label: "Open FileKahan", url: "https://filekahan.ai-mcp-server.workers.dev/", external: true },
-      { label: "View FileKahan Repo", url: "https://github.com/DhruvalBhinsara1/filekahan", external: true }
+      { label: "Open Vuelta", url: "https://vuelta.ai-mcp-server.workers.dev/", external: true },
+      { label: "View Vuelta Repo", url: "https://github.com/DhruvalBhinsara1/vuelta", external: true }
     ]
   },
   {

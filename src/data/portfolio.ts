@@ -82,12 +82,12 @@ export const guidePrompts: GuidePrompt[] = [
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    title: "FileKahan",
-    category: "Student tool · Live",
+    title: "Vuelta",
+    category: "Payments tool · Live",
     description:
-      "Finds a stuck scholarship application: who has it, days left, and the letter to send. Also an MCP server.",
-    tags: ["Cloudflare Workers", "MCP", "Workers AI", "JavaScript"],
-    url: "https://filekahan.ai-mcp-server.workers.dev/",
+      "Works out what your bank owes when a payment fails, and writes the letter. Tell ChatGPT and the site updates itself.",
+    tags: ["MCP", "Cloudflare Workers", "Durable Objects", "WebSockets", "JavaScript"],
+    url: "https://vuelta.ai-mcp-server.workers.dev/",
     priority: "featured",
     domain: "ml",
   },
