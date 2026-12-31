@@ -82,6 +82,16 @@ export const guidePrompts: GuidePrompt[] = [
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    title: "CiteSlip",
+    category: "RAG & voice · Live",
+    description:
+      "Ask PDFs, slides, Word docs, Pages, and notes with page citations. Files stay in your browser.",
+    tags: ["React", "Cloudflare Workers", "IndexedDB", "Groq", "FastAPI", "ChromaDB"],
+    url: "https://citeslip.ai-mcp-server.workers.dev/",
+    priority: "featured",
+    domain: "ml",
+  },
+  {
     title: "Vuelta",
     category: "Payments tool · Live",
     description:

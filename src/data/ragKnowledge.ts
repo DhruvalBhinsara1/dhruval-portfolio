@@ -232,6 +232,24 @@ Dhruval's engineering journey started with data analytics — using SQL, Python,
     ]
   },
   {
+    id: "web-citeslip",
+    category: "ml_projects",
+    title: "CiteSlip — Private Document & Voice RAG Assistant",
+    tags: ["citeslip", "rag", "pdf", "citations", "voice", "indexeddb", "bm25", "cloudflare", "groq", "fastapi", "chromadb", "livekit"],
+    summary: "A document and voice assistant that answers from PDFs, slides, Word docs, Pages, and notes with page citations. In cloud mode, files stay in your browser's IndexedDB.",
+    content: `### CiteSlip
+- **Problem**: Finding answers across long PDFs, slide decks, and notes is slow, and answers without page citations are hard to verify.
+- **Features**: Multi-format upload (PDF, PPTX with speaker notes, DOCX, Apple Pages, ODF, Markdown, CSV, HTML, code), inline preview jumping straight to the cited page or slide, command palette (⌘K), workspace settings, MCP JSON config manager, and a 6-step interactive tour.
+- **Privacy & Security**: Cloud mode parses and stores files in the visitor's own browser IndexedDB (zero server file storage) with BM25 retrieval and a stateless Cloudflare Worker. Hardened against prompt injection, verbatim context dumping, and accidental secret leaks.
+- **Stack**: React 19, Vite, Tailwind CSS, pdf.js, JSZip, Cloudflare Workers, Groq; plus local mode with Python 3.11, FastAPI, ChromaDB, MiniLM embeddings, LiveKit, and Piper TTS.
+- **Live**: https://citeslip.ai-mcp-server.workers.dev/
+- **GitHub**: https://github.com/DhruvalBhinsara1/citeslip`,
+    links: [
+      { label: "Open CiteSlip", url: "https://citeslip.ai-mcp-server.workers.dev/", external: true },
+      { label: "View CiteSlip Repo", url: "https://github.com/DhruvalBhinsara1/citeslip", external: true }
+    ]
+  },
+  {
     id: "web-vuelta",
     category: "mobile_projects",
     title: "Vuelta — Failed Payment Refund Helper",
