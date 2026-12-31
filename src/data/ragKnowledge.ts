@@ -215,6 +215,23 @@ Dhruval's engineering journey started with data analytics — using SQL, Python,
     ]
   },
   {
+    id: "ai-inbox-assistant",
+    category: "ml_projects",
+    title: "AI Client Inbox Assistant — n8n Agent Workflow",
+    tags: ["n8n", "automation", "workflow", "agent", "agents", "chatbot", "inbox", "openrouter", "tool calling", "prompt injection"],
+    summary: "An n8n workflow that sorts client email with an LLM, drafts replies for a person to approve, and answers questions about the inbox in chat.",
+    content: `### AI Client Inbox Assistant
+- **Problem**: A small business inbox mixes urgent client problems with messages that can wait.
+- **Features**: Labels each message by category and priority, logs a one-sentence summary to Google Sheets, and drafts replies to work messages.
+- **Chatbot**: A tool-calling agent that reads the log, searches the web, and saves drafts on request.
+- **Safety**: It can only create drafts, never send. Testing covered prompt injection and an invented recipient address, which was fixed.
+- **Stack**: n8n, OpenRouter, Gmail API, Google Sheets.
+- **GitHub**: https://github.com/DhruvalBhinsara1/ai-client-inbox-assistant`,
+    links: [
+      { label: "View Inbox Assistant Repo", url: "https://github.com/DhruvalBhinsara1/ai-client-inbox-assistant", external: true }
+    ]
+  },
+  {
     id: "web-vuelta",
     category: "mobile_projects",
     title: "Vuelta — Failed Payment Refund Helper",

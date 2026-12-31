@@ -92,6 +92,16 @@ export const portfolioProjects: PortfolioProject[] = [
     domain: "ml",
   },
   {
+    title: "AI Client Inbox Assistant",
+    category: "AI agent",
+    description:
+      "Sorts client email, drafts replies for a person to approve, and answers questions about the inbox in chat.",
+    tags: ["n8n", "AI Agents", "Tool Calling", "OpenRouter", "Gmail API"],
+    url: "https://github.com/DhruvalBhinsara1/ai-client-inbox-assistant",
+    priority: "featured",
+    domain: "ml",
+  },
+  {
     title: "CivicOS",
     category: "Civic tech",
     description:

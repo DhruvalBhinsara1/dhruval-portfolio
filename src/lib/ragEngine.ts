@@ -109,6 +109,8 @@ function calculateChunkScore(queryTokens: string[], chunk: KnowledgeChunk): numb
   if (tokenSet.has("freeflow") && chunk.id === "freeflow-overview") score += 50;
   if (tokenSet.has("civicos") && (chunk.id === "civicos-architecture" || chunk.category === "civicos")) score += 45;
   if (tokenSet.has("nexabrew") && chunk.id === "web-nexabrew") score += 45;
+  // Large boost: "ai" in a query expands to many ML terms and scores those chunks near 400.
+  if (["n8n", "inbox", "chatbot", "agent", "agents"].some((w) => tokenSet.has(w)) && chunk.id === "ai-inbox-assistant") score += 500;
   if ((tokenSet.has("sariv") || tokenSet.has("studio")) && !tokenSet.has("freeflow") && !tokenSet.has("civicos") && !tokenSet.has("nexabrew") && chunk.id === "sariv-overview") score += 45;
   if ((tokenSet.has("ev") || tokenSet.has("charging")) && chunk.id === "ml-ev-charging") score += 40;
   if ((tokenSet.has("fasalvaidya") || tokenSet.has("crop")) && chunk.id === "ml-fasalvaidya") score += 40;
