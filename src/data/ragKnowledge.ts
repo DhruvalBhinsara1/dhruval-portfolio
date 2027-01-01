@@ -14,9 +14,9 @@ export const ragKnowledgeBase: KnowledgeChunk[] = [
     id: "sariv-overview",
     category: "sariv",
     title: "SARIV — Independent Projects",
-    tags: ["sariv", "civicos", "freeflow", "projects"],
-    summary: "Independent product engineering projects by Dhruval, including FreeFlow (macOS) and CivicOS (municipal AI platform).",
-    content: `SARIV is Dhruval's independent project label for shipping tools like FreeFlow (native macOS screen recorder) and CivicOS (municipal AI platform).`,
+    tags: ["sariv", "civicos", "rivacut", "freeflow", "citeslip", "vuelta", "projects"],
+    summary: "Independent product engineering projects by Dhruval, including CiteSlip, Rivacut (macOS), Vuelta, and CivicOS (municipal AI platform).",
+    content: `SARIV is Dhruval's independent product studio in Surat, shipping tools like CiteSlip (local-first RAG & voice assistant), Rivacut (native macOS screen recorder & smart editor), Vuelta (RBI failed-payment calculator with MCP), and CivicOS (municipal AI platform).`,
     links: [
       { label: "View Projects", url: "#projects", external: false },
       { label: "GitHub", url: "https://github.com/DhruvalBhinsara1", external: true }
@@ -62,17 +62,19 @@ export const ragKnowledgeBase: KnowledgeChunk[] = [
   {
     id: "freeflow-overview",
     category: "sariv",
-    title: "FreeFlow — Native macOS Product Demo Capture",
-    tags: ["freeflow", "macos", "screen", "recording", "demo", "video", "app", "zoom"],
-    summary: "FreeFlow is a native macOS application engineered to capture and render auto-zooming product demos completely on-device.",
-    content: `### FreeFlow
+    title: "Rivacut — Native macOS Screen Recorder & Smart Editor",
+    tags: ["rivacut", "freeflow", "macos", "screen", "recording", "demo", "video", "app", "zoom", "mcp"],
+    summary: "Rivacut (formerly FreeFlow) is a native macOS screen recorder and smart editor that cuts pauses, tracks typing, writes on-device Hindi/English subtitles, and exposes 66 MCP tools.",
+    content: `### Rivacut
 - **Type**: Native macOS Application
-- **Purpose**: Captures and renders smooth, auto-zooming product demos.
+- **Purpose**: Records your Mac screen and outputs an already-edited product demo.
 - **Key Features**:
-  - **Auto-Zoom & Pan**: Intelligently focuses on user clicks and interactions during capture.
-  - **On-Device & Private**: Completely non-destructive processing with zero cloud data transmission.
-  - **High Performance**: Native macOS architecture ensuring smooth 60fps recording.`,
+  - **Smart Auto-Edit**: Trims idle pauses, zooms into clicks, and follows your typing caret in-frame.
+  - **On-Device & Private**: Speech subtitles (including mixed Hindi/English) are transcribed locally on the Mac.
+  - **AI / MCP Ready**: Exposes 66 tools so AI assistants can edit, zoom, and verify frames live.
+  - **Three Exports**: Wide, square, and tall formats in one go.`,
     links: [
+      { label: "See Rivacut", url: "https://sariv-web.vercel.app/products/rivacut", external: true },
       { label: "View Projects", url: "#projects", external: false }
     ]
   },

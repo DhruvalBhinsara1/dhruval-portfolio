@@ -283,7 +283,7 @@ export const experienceItems: ExperienceItem[] = [
     employment: "Independent",
     period: "2025 – Present",
     points: [
-      "Built FreeFlow (a native macOS screen recorder), CivicOS (an AI and PostGIS platform for municipal complaints) and NexaBrew.",
+      "Built Rivacut (a native macOS screen recorder & smart editor), CivicOS (an AI and PostGIS platform for municipal complaints) and NexaBrew.",
     ],
   },
 ];

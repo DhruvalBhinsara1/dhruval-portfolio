@@ -47,7 +47,7 @@ export default function AIChatbotModal({ isOpen, onClose, initialQuery }: AIChat
       id: "welcome-msg",
       role: "assistant",
       title: "Assistant",
-      content: `Hey! I can answer questions about Dhruval's background, his studio **SARIV** (FreeFlow, CivicOS), ML projects like the **EV charging load model**, and **iOS development** work.
+      content: `Hey! I can answer questions about Dhruval's background, his studio **SARIV** (CiteSlip, Rivacut, Vuelta, CivicOS), ML projects like the **EV charging load model**, and **iOS development** work.
 
 What would you like to explore?`,
       actions: [
